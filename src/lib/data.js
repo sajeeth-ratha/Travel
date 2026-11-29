@@ -773,10 +773,11 @@ export function canCancelBooking(booking) {
 export function createBooking(data) {
   const bookings = getBookings()
   const randomNum = Math.floor(1000 + Math.random() * 9000)
+  const year = new Date().getFullYear()
   const newBooking = {
     ...data,
     id: 'bkg-' + Date.now(),
-    bookingRef: `TRV-2026-${randomNum}`,
+    bookingRef: `TRV-${year}-${randomNum}`,
     bookingDate: new Date().toISOString().split('T')[0],
     status: 'Confirmed'
   }
@@ -848,15 +849,14 @@ export function validatePromoCode(code) {
 export function addReview(packageId, reviewData) {
   const packages = getPackages()
   const pkg = packages.find(p => p.id === packageId)
-  if (pkg) {
-    // Recalculate average rating
-    const currentTotal = pkg.rating * pkg.reviewCount
-    const newCount = pkg.reviewCount + 1
-    const newRating = Number(((currentTotal + reviewData.rating) / newCount).toFixed(1))
-    pkg.rating = newRating
-    pkg.reviewCount = newCount
-    localStorage.setItem(KEYS.PACKAGES, JSON.stringify(packages))
-  }
+  if (!pkg) return false
+
+  const currentTotal = pkg.rating * pkg.reviewCount
+  const newCount = pkg.reviewCount + 1
+  const newRating = Number(((currentTotal + reviewData.rating) / newCount).toFixed(1))
+  pkg.rating = newRating
+  pkg.reviewCount = newCount
+  localStorage.setItem(KEYS.PACKAGES, JSON.stringify(packages))
   return true
 }
 
@@ -884,6 +884,11 @@ export function exportDataJSON() {
 export function importDataJSON(jsonString) {
   try {
     const data = JSON.parse(jsonString)
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return false
+    if (data.packages !== undefined && !Array.isArray(data.packages)) return false
+    if (data.bookings !== undefined && !Array.isArray(data.bookings)) return false
+    if (data.wishlist !== undefined && !Array.isArray(data.wishlist)) return false
+
     if (data.packages) localStorage.setItem(KEYS.PACKAGES, JSON.stringify(data.packages))
     if (data.bookings) localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(data.bookings))
     if (data.wishlist) localStorage.setItem(KEYS.WISHLIST, JSON.stringify(data.wishlist))

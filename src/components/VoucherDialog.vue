@@ -28,7 +28,7 @@ function printReceipt() {
       </a>
       <span class="voucher-status-badge">
         <span class="check-icon">✓</span>
-        <span>Reservation Confirmed</span>
+        <span>{{ booking.status === 'Cancelled' ? 'Reservation Cancelled' : 'Reservation Confirmed' }}</span>
       </span>
     </div>
 
@@ -39,7 +39,7 @@ function printReceipt() {
       </div>
       <div>
         <span style="display:inline-block;padding:5px 9px;border-radius:4px;background:#e0f2fe;color:#0369a1;font-size:11px;font-weight:700;">
-          Dummy Payment Approved
+          {{ booking.paymentStatus || 'Demo payment recorded' }}
         </span>
       </div>
     </div>
@@ -86,9 +86,17 @@ function printReceipt() {
           <span>Base Price</span>
           <span>{{ money(booking.basePrice * (booking.nights || booking.adults || 1)) }}</span>
         </div>
+        <div v-if="booking.serviceFee">
+          <span>Service fee</span>
+          <span>{{ money(booking.serviceFee) }}</span>
+        </div>
         <div v-if="booking.discountAmount" style="color:#047857;">
           <span>Total Discount (Promo &amp; Rewards)</span>
           <span>−{{ money(booking.discountAmount) }}</span>
+        </div>
+        <div v-if="booking.scheduleChangeFee">
+          <span>Schedule change fee</span>
+          <span>{{ money(booking.scheduleChangeFee) }}</span>
         </div>
         <div class="total-row">
           <span>Amount Paid (Demo)</span>

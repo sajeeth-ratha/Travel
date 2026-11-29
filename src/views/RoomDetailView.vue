@@ -48,53 +48,56 @@ function finishVoucher() {
       <a href="rooms.html">Browse available rooms</a>
     </div>
     <div v-else>
-      <a href="rooms.html" class="back">← All rooms</a>
+      <a href="rooms.html" class="back">← All stays</a>
       <section class="room-detail-heading">
         <div>
-          <div class="eyebrow">{{ room.property }} · {{ room.type }}</div>
+          <div class="eyebrow">{{ room.type }} · {{ room.property }}</div>
           <h1>{{ room.name }}</h1>
           <div class="detail-meta">
             <span>⌖ {{ room.destination }}, {{ room.country }}</span>
-            <span>★ {{ room.rating }} · {{ room.reviewCount }} guest reviews</span>
-            <span>Up to {{ room.guests }} guests · {{ room.beds }}</span>
+            <span class="room-review-chip">★ {{ room.rating }} · {{ room.reviewCount }} guest reviews</span>
+            <span>{{ room.guests }} guests · {{ room.beds }}</span>
           </div>
         </div>
-        <button class="button outline room-detail-favorite" type="button" @click="wish">
-          {{ saved ? '♥ Saved to wishlist' : '♡ Save to wishlist' }}
-        </button>
       </section>
-      <section class="detail-gallery room-gallery" :aria-label="`Photos of ${room.name}`">
-        <div
-          v-for="(photo, index) in photos.slice(0, 3)"
-          :key="photo"
-          class="gallery-photo"
-          :class="{ 'gallery-main': index === 0 }"
-        >
-          <img
-            :src="photo"
-            :alt="`${room.name}, photo ${index + 1}`"
-            :loading="index ? 'lazy' : undefined"
-            :fetchpriority="index ? undefined : 'high'"
+      <div class="room-hero-layout">
+        <section class="detail-gallery room-gallery" :aria-label="`Photos of ${room.name}`">
+          <div
+            v-for="(photo, index) in photos.slice(0, 3)"
+            :key="photo"
+            class="gallery-photo"
+            :class="{ 'gallery-main': index === 0 }"
           >
-        </div>
-      </section>
-      <div class="room-detail-grid">
-        <section class="room-description">
-          <div class="eyebrow">A PLACE TO SETTLE IN</div>
-          <h2>Room details</h2>
-          <p>{{ room.description }}</p>
-          <div class="room-amenities">
-            <span v-for="item in room.amenities" :key="item">✓ {{ item }}</span>
+            <img
+              :src="photo"
+              :alt="`${room.name}, photo ${index + 1}`"
+              :loading="index ? 'lazy' : undefined"
+              :fetchpriority="index ? undefined : 'high'"
+            >
           </div>
         </section>
         <aside class="room-booking-box">
+          <div class="room-booking-rating"><span>★ {{ room.rating }}</span><small>{{ room.reviewCount }} guest reviews</small></div>
           <div class="room-price"><strong>{{ money(room.price) }}</strong><span> / night</span></div>
-          <p>Book this room on its own. No travel package required.</p>
+          <div class="room-booking-facts">
+            <div><span class="room-fact-icon">⌂</span><span><b>{{ room.type }}</b><small>{{ room.property }}</small></span></div>
+            <div><span class="room-fact-icon">♙</span><span><b>Up to {{ room.guests }} guests</b><small>{{ room.beds }}</small></span></div>
+            <div><span class="room-fact-icon">⌖</span><span><b>{{ room.destination }}</b><small>{{ room.country }}</small></span></div>
+          </div>
           <p class="room-date-window">{{ dateWindow }}</p>
-          <div class="room-capacity">Sleeps up to {{ room.guests }} · {{ room.beds }}</div>
-          <button class="button" @click="checkoutOpen = true">Choose dates</button>
-          <small>Card payment options are shown at checkout</small>
+          <button class="button" @click="checkoutOpen = true">Choose dates <span>→</span></button>
+          <button class="button outline" type="button" @click="wish">{{ saved ? '♥ Saved to wishlist' : '♡ Save this stay' }}</button>
+          <small class="room-booking-note">Book this room on its own. Demo payment options appear at checkout.</small>
         </aside>
+      </div>
+      <div class="room-detail-grid">
+        <section class="room-description">
+          <div class="eyebrow">A PLACE TO SETTLE IN</div>
+          <h2>Make yourself at home</h2>
+          <p>{{ room.description }}</p>
+          <div class="room-amenities-heading"><div><div class="eyebrow">COMFORTS &amp; DETAILS</div><h3>What this stay includes</h3></div><span>{{ room.amenities.length }} amenities</span></div>
+          <div class="room-amenities"><span v-for="item in room.amenities" :key="item"><i>✓</i>{{ item }}</span></div>
+        </section>
       </div>
       <div id="room-checkout-slot">
         <RoomCheckout

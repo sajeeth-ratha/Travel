@@ -37,3 +37,13 @@ export function getLoyaltyPoints(bookings) {
 export function localDate(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
+
+export function getUpcomingDepartureDates(trip, from = new Date()) {
+  const today = localDate(from)
+  const listedDates = (trip?.departureDates || []).filter(date => date >= today)
+  if (listedDates.length) return listedDates
+  return [30, 60, 90, 120].map(days => {
+    const date = new Date(from.getFullYear(), from.getMonth(), from.getDate() + days)
+    return localDate(date)
+  })
+}

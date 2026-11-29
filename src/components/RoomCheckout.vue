@@ -46,6 +46,7 @@ const checkOutMin = computed(() => {
   next.setDate(next.getDate() + 1)
   return localDate(next)
 })
+const checkOutMax = computed(() => props.room.availableTo || '')
 
 const form = reactive({
   name: currentUser.value?.name || '',
@@ -151,8 +152,16 @@ function validCard() {
 
 async function submit() {
   error.value = ''
-  if (!totals.value.nights || totals.value.nights < 1) {
-    error.value = 'Choose a check-out date after your check-in date.'
+  if (form.checkIn < checkInMin.value || !totals.value.nights || totals.value.nights < 1) {
+    error.value = 'Choose valid check-in and check-out dates.'
+    return
+  }
+  if (props.room.availableTo && form.checkOut > props.room.availableTo) {
+    error.value = 'Choose a check-out date within this room’s availability.'
+    return
+  }
+  if (!form.adults || Number(form.adults) > Number(props.room.guests)) {
+    error.value = `This room allows up to ${props.room.guests} guests.`
     return
   }
 
@@ -160,33 +169,30 @@ async function submit() {
   let isNewAccount = false
 
   if (!accountUser) {
-    if (form.createAccount) {
-      if ((form.password || '').length < 6) {
-        error.value = 'Please choose a password with at least 6 characters to create your account.'
-        return
-      }
-      try {
-        accountUser = createAccount(form.name.trim(), form.email.trim().toLowerCase(), form.password, form.phone.trim())
-        isNewAccount = true
-        refreshUser()
-      } catch (err) {
-        error.value = err.message + ' You can uncheck "Create account" to continue as guest or log in.'
-        return
-      }
-    } else {
-      accountUser = {
-        id: 'guest-' + Date.now(),
-        name: form.name.trim(),
-        email: form.email.trim().toLowerCase(),
-        phone: form.phone.trim(),
-        role: 'traveler'
-      }
+    if (!form.createAccount) {
+      error.value = 'Create an account or log in before continuing to payment.'
+      return
+    }
+    if ((form.password || '').length < 6) {
+      error.value = 'Please choose a password with at least 6 characters to create your account.'
+      return
     }
   }
 
   if (form.paymentMethod === 'Card' && !validCard()) {
     error.value = 'Please check the cardholder name, card number, expiration date, and CVC (or click Autofill Demo Card).'
     return
+  }
+
+  if (!accountUser) {
+    try {
+      accountUser = createAccount(form.name.trim(), form.email.trim().toLowerCase(), form.password, form.phone.trim())
+      isNewAccount = true
+      refreshUser()
+    } catch (err) {
+      error.value = `${err.message} Log in if you already have an account.`
+      return
+    }
   }
 
   paying.value = true
@@ -288,7 +294,7 @@ async function submit() {
               <input v-model="form.checkIn" type="date" :min="checkInMin" :max="room.availableTo || undefined" required>
             </label>
             <label>Check-out
-              <input v-model="form.checkOut" type="date" :min="checkOutMin" required>
+              <input v-model="form.checkOut" type="date" :min="checkOutMin" :max="checkOutMax || undefined" required>
             </label>
             <label>Guests
               <select v-model="form.adults">
@@ -309,7 +315,7 @@ async function submit() {
           <h3>Payment details</h3>
           <template v-if="showCardFields">
             <div class="demo-card-helper" style="margin-bottom:10px;">
-              <button type="button" class="button outline small" @click="autofillCard">⚡ Autofill Demo Card</button>
+              <button type="button" class="button outline small" @click="autofillCard">Autofill Demo Card</button>
               <span class="card-hint">4242 •••• •••• 4242 · 12/28 · 123</span>
             </div>
             <div class="room-form-grid">

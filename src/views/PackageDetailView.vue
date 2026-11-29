@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter.vue'
 import CheckoutDialog from '../components/CheckoutDialog.vue'
 import VoucherDialog from '../components/VoucherDialog.vue'
 import { getPackageById } from '../lib/data.js'
-import { savedIds, toggleSaved } from '../lib/store.js'
+import { currentUser, savedIds, toggleSaved } from '../lib/store.js'
 import { money } from '../lib/ui.js'
 
 const id = new URLSearchParams(location.search).get('id')
@@ -20,6 +20,7 @@ const photoDialog = ref(null)
 const activePhoto = ref(0)
 const checkoutOpen = ref(false)
 const voucher = ref(null)
+const requestedBooking = new URLSearchParams(location.search)
 
 function showPhoto(index) {
   activePhoto.value = (index + photos.value.length) % photos.value.length
@@ -46,6 +47,15 @@ function booked(result) {
 function finishVoucher() {
   window.location.href = 'bookings.html'
 }
+
+function openCheckout() {
+  if (!currentUser.value) {
+    const next = `package.html?id=${trip.id}&date=${requestedBooking.get('date') || ''}&adults=${requestedBooking.get('adults') || '2'}`
+    window.location.href = `login.html?next=${encodeURIComponent(next)}`
+    return
+  }
+  checkoutOpen.value = true
+}
 </script>
 
 <template>
@@ -66,18 +76,38 @@ function finishVoucher() {
           <span>{{ trip.duration }} days · {{ trip.groupSize || 'Small group' }}</span>
         </div>
       </section>
-      <section class="detail-gallery" :aria-label="`Photos of ${trip.destination}`">
-        <button class="gallery-photo gallery-main" aria-label="Open photo 1" @click="openPhoto(0)">
-          <img :src="galleryPhotos[0]" :alt="`${trip.destination} travel photo`" fetchpriority="high">
-        </button>
-        <button class="gallery-photo" aria-label="Open photo 2" @click="openPhoto(1)">
-          <img :src="galleryPhotos[1] || galleryPhotos[0]" :alt="`${trip.destination} scenery`" loading="lazy">
-        </button>
-        <button class="gallery-photo gallery-last" aria-label="Open photo 3" @click="openPhoto(2)">
-          <img :src="galleryPhotos[2] || galleryPhotos[0]" :alt="`${trip.destination} experience`" loading="lazy">
-          <span class="gallery-all">View all {{ photos.length }} photos</span>
-        </button>
-      </section>
+      <div class="detail-hero-layout">
+        <section class="detail-gallery" :aria-label="`Photos of ${trip.destination}`">
+          <button class="gallery-photo gallery-main" aria-label="Open photo 1" @click="openPhoto(0)">
+            <img :src="galleryPhotos[0]" :alt="`${trip.destination} travel photo`" fetchpriority="high">
+          </button>
+          <button class="gallery-photo" aria-label="Open photo 2" @click="openPhoto(1)">
+            <img :src="galleryPhotos[1] || galleryPhotos[0]" :alt="`${trip.destination} scenery`" loading="lazy">
+          </button>
+          <button class="gallery-photo gallery-last" aria-label="Open photo 3" @click="openPhoto(2)">
+            <img :src="galleryPhotos[2] || galleryPhotos[0]" :alt="`${trip.destination} experience`" loading="lazy">
+            <span class="gallery-all">View all {{ photos.length }} photos</span>
+          </button>
+        </section>
+        <aside class="detail-booking-box">
+          <div class="booking-card-top">
+            <span class="booking-score">★ {{ trip.rating }}</span>
+            <span>{{ trip.reviewCount }} traveler reviews</span>
+          </div>
+          <div class="detail-price">
+            <div><span>From</span><strong>{{ money(trip.price) }}</strong><small>per person</small></div>
+            <span v-if="saving" class="detail-saving">Save {{ money(saving) }}</span>
+          </div>
+          <div class="booking-facts">
+            <div><span class="booking-fact-icon">◷</span><span><b>{{ trip.duration }} days</b><small>Curated itinerary</small></span></div>
+            <div><span class="booking-fact-icon">♧</span><span><b>{{ trip.groupSize || 'Small group' }}</b><small>Travel together</small></span></div>
+            <div><span class="booking-fact-icon">⌖</span><span><b>{{ trip.destination }}</b><small>{{ trip.country }}</small></span></div>
+          </div>
+          <button class="button" @click="openCheckout">{{ currentUser ? 'Choose date & book' : 'Log in to book' }} <span>→</span></button>
+          <button class="button outline" @click="wish">{{ saved ? '♥ Saved to wishlist' : '♡ Save this trip' }}</button>
+          <small class="booking-caption">Departure dates and traveler count are selected at checkout. Demo payment only.</small>
+        </aside>
+      </div>
       <div class="detail-content-grid">
         <div class="detail-main-column">
           <section class="detail-overview">
@@ -124,20 +154,6 @@ function finishVoucher() {
             </div>
           </section>
         </div>
-        <aside class="detail-booking-box">
-          <div class="booking-card-top">
-            <span class="booking-score">★ {{ trip.rating }}</span>
-            <span>{{ trip.reviewCount }} reviews</span>
-          </div>
-          <div class="detail-price">
-            <div><span>From</span><strong>{{ money(trip.price) }}</strong><small>per person</small></div>
-            <span v-if="saving" class="detail-saving">Save {{ money(saving) }}</span>
-          </div>
-          <small class="availability-note">A thoughtfully planned {{ trip.duration }}-day journey</small>
-          <button class="button" @click="checkoutOpen = true">Check availability <span>→</span></button>
-          <button class="button outline" @click="wish">{{ saved ? '♥ Saved' : '♡ Save trip' }}</button>
-          <small class="booking-caption">No payment is taken until you confirm your booking.</small>
-        </aside>
       </div>
 
       <dialog ref="photoDialog" class="photo-dialog">
@@ -153,7 +169,7 @@ function finishVoucher() {
   </main>
   <SiteFooter />
 
-  <CheckoutDialog v-if="checkoutOpen && trip" :trip="trip" @booked="booked" @close="checkoutOpen = false" />
+  <CheckoutDialog v-if="checkoutOpen && trip" :trip="trip" :requested-date="requestedBooking.get('date')" :requested-travelers="requestedBooking.get('adults')" @booked="booked" @close="checkoutOpen = false" />
   <VoucherDialog
     v-if="voucher"
     :booking="voucher.booking"

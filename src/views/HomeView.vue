@@ -13,6 +13,9 @@ const slides = [
     kicker: 'A SLOWER KIND OF ESCAPE · ITALY',
     lines: ['Find your place', 'in the sun.'],
     text: 'Coastal villages, long lunches and views worth taking the longer way for.',
+    cardImage: 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=85',
+    cardTitle: 'The Italian Riviera',
+    cardNote: '7 days · Small group',
     linkText: 'Explore the coast',
     query: 'Italy'
   },
@@ -22,6 +25,9 @@ const slides = [
     kicker: 'CULTURE, AT YOUR OWN PACE · JAPAN',
     lines: ['Take the scenic', 'way through Kyoto.'],
     text: 'Quiet temple paths, small tea houses and a city that rewards curiosity.',
+    cardImage: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85',
+    cardTitle: 'Kyoto in bloom',
+    cardNote: '9 days · Culture',
     linkText: 'Discover Kyoto',
     query: 'Kyoto'
   },
@@ -31,6 +37,9 @@ const slides = [
     kicker: 'A LITTLE MORE BLUE · THE ISLANDS',
     lines: ['Let the days', 'open up.'],
     text: 'Warm water, open skies and room to make the trip your own.',
+    cardImage: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85',
+    cardTitle: 'Island days await',
+    cardNote: '7 days · By the sea',
     linkText: 'See island trips',
     query: 'Beach'
   }
@@ -67,6 +76,9 @@ const destinations = trips.slice(0, 4)
 const currentSlide = ref(0)
 const paused = ref(false)
 const destination = ref('')
+const checkIn = ref('')
+const checkOut = ref('')
+const guestCount = ref('2')
 let slideTimer = null
 
 function showSlide(index) {
@@ -97,39 +109,24 @@ function resume() {
 }
 
 function searchStays() {
-  window.location.href = `packages.html?q=${encodeURIComponent(destination.value)}`
+  const params = new URLSearchParams()
+  if (destination.value.trim()) params.set('q', destination.value.trim())
+  if (checkIn.value) params.set('checkIn', checkIn.value)
+  if (checkOut.value) params.set('checkOut', checkOut.value)
+  params.set('guests', guestCount.value)
+  window.location.href = `rooms.html?${params.toString()}`
 }
 
 function wish(id) {
   toggleSaved(id)
 }
 
-let observer = null
-
 onMounted(() => {
   playSlides()
-  const items = document.querySelectorAll('[data-home-reveal]')
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(item => item.classList.add('is-visible'))
-    return
-  }
-  observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
-      }
-    })
-  }, { threshold: 0.12 })
-  items.forEach((item, index) => {
-    item.style.setProperty('--reveal-delay', `${(index % 5) * 70}ms`)
-    observer.observe(item)
-  })
 })
 
 onBeforeUnmount(() => {
   clearInterval(slideTimer)
-  observer?.disconnect()
 })
 </script>
 
@@ -137,6 +134,10 @@ onBeforeUnmount(() => {
   <SiteHeader active="home" />
   <main>
     <section class="home-carousel" aria-label="Featured destinations" @mouseenter="pause" @mouseleave="resume">
+      <div class="hero-side-note hero-side-note-left" aria-hidden="true">
+        <span>WANDERLUST JOURNEYS</span>
+        <i></i>
+      </div>
       <article
         v-for="(slide, index) in slides"
         :key="slide.alt"
@@ -154,9 +155,21 @@ onBeforeUnmount(() => {
             {{ slide.linkText }} <span>↗</span>
           </a>
         </div>
+        <aside class="hero-postcard" aria-label="Featured journey">
+          <img :src="slide.cardImage" :alt="slide.cardTitle" loading="lazy">
+          <div class="postcard-body">
+            <span class="postcard-label"><i></i> A JOURNEY TO REMEMBER</span>
+            <h2>{{ slide.cardTitle }}</h2>
+            <div class="postcard-footer"><span>{{ slide.cardNote }}</span><span aria-hidden="true">↗</span></div>
+          </div>
+        </aside>
       </article>
       <button class="slide-arrow previous" aria-label="Previous slide" @click="goTo(currentSlide - 1)">←</button>
       <button class="slide-arrow next" aria-label="Next slide" @click="goTo(currentSlide + 1)">→</button>
+      <div class="hero-side-note hero-side-note-right" aria-hidden="true">
+        <i></i>
+        <span>TAKE THE SCENIC WAY</span>
+      </div>
       <div class="slide-footer">
         <span>0{{ currentSlide + 1 }} / 0{{ slides.length }}</span>
         <div class="slide-dots" aria-label="Choose a slide">
@@ -175,22 +188,37 @@ onBeforeUnmount(() => {
       <div class="search-box">
         <div class="search-heading">
           <div>
-            <div class="eyebrow">YOUR NEXT STAY STARTS HERE</div>
-            <h2>Where to?</h2>
+            <div class="eyebrow">START PLANNING YOUR GETAWAY</div>
+            <h2>Find your next trip</h2>
           </div>
-          <span>Thoughtfully planned trips, made easy.</span>
+          <span>Tell us where and when you’d like to go.</span>
         </div>
         <div class="search-fields">
           <label>Destination
             <input v-model="destination" placeholder="City, country, or experience" @keydown.enter="searchStays">
           </label>
-          <label>Check-in<input type="date"></label>
-          <label>Check-out<input type="date"></label>
+          <label>Start date<input v-model="checkIn" type="date"></label>
+          <label>End date<input v-model="checkOut" type="date" :min="checkIn || undefined"></label>
           <label>Guests
-            <select><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option></select>
+            <select v-model="guestCount"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6+ guests</option></select>
           </label>
           <button class="button" @click="searchStays">Search stays <span>→</span></button>
         </div>
+      </div>
+    </section>
+
+    <section class="home-trust-strip wrap" aria-label="Ways to plan your trip">
+      <div class="home-trust-item">
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+        <div><strong>Choose your dates</strong><small>See trip departures before booking.</small></div>
+      </div>
+      <div class="home-trust-item">
+        <span class="material-symbols-outlined" aria-hidden="true">bed</span>
+        <div><strong>Book a trip or a stay</strong><small>Pick a package or book a room on its own.</small></div>
+      </div>
+      <div class="home-trust-item">
+        <span class="material-symbols-outlined" aria-hidden="true">luggage</span>
+        <div><strong>Keep it together</strong><small>Find bookings and saved places in your account.</small></div>
       </div>
     </section>
 
@@ -206,9 +234,9 @@ onBeforeUnmount(() => {
     <section class="wrap home-discovery">
       <div class="section-heading discovery-heading">
         <div>
-          <div class="eyebrow">A GOOD PLACE TO BEGIN</div>
-          <h2>Choose your kind of trip</h2>
-          <p>Start with the feeling you’re after, or pick a part of the world.</p>
+          <div class="eyebrow">FIND A TRIP THAT FEELS LIKE YOU</div>
+          <h2>What kind of getaway are you dreaming of?</h2>
+          <p>Browse by the experience you want, then explore the places that bring it to life.</p>
         </div>
       </div>
       <div class="category-options">
@@ -216,7 +244,6 @@ onBeforeUnmount(() => {
           v-for="option in categoryOptions"
           :key="option.name"
           class="category-option"
-          data-home-reveal
           :href="`packages.html?q=${encodeURIComponent(option.name)}`"
         >
           <img :src="option.image" :alt="`${option.name} travel idea`" loading="lazy">
@@ -236,11 +263,9 @@ onBeforeUnmount(() => {
       </div>
       <div class="region-options">
         <a
-          v-for="(region, index) in regions"
+          v-for="region in regions"
           :key="region.name"
           class="region-option"
-          data-home-reveal
-          :style="{ '--region-delay': `${index * -3}s` }"
           :href="`packages.html?q=${encodeURIComponent(region.name)}`"
         >
           <img :src="region.image" alt="" loading="lazy">
@@ -256,12 +281,12 @@ onBeforeUnmount(() => {
           <h3>Popular places</h3>
         </div>
       </div>
+      <p class="home-section-note">A few places to spark your imagination. Open any destination to see its itinerary, included experiences, and available dates.</p>
       <div class="destination-options">
         <a
           v-for="trip in destinations"
           :key="trip.id"
           class="destination-option"
-          data-home-reveal
           :style="{ '--destination-image': `url('${trip.coverImage}')` }"
           :href="`package.html?id=${trip.id}`"
         >
@@ -275,8 +300,9 @@ onBeforeUnmount(() => {
     <section class="wrap home-featured">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">HAND PICKED FOR YOU</div>
-          <h2>Popular journeys</h2>
+          <div class="eyebrow">TRIPS WORTH LOOKING FORWARD TO</div>
+          <h2>Handpicked journeys</h2>
+          <p class="home-section-note">Small-group itineraries with stays, local experiences, and the practical details brought together.</p>
         </div>
         <a href="packages.html">See all trips →</a>
       </div>
@@ -289,12 +315,12 @@ onBeforeUnmount(() => {
           @wish="wish(trip.id)"
         />
       </div>
-      <section class="discount-banner" data-home-reveal aria-labelledby="discount-title">
+      <section class="discount-banner" aria-labelledby="discount-title">
         <img class="discount-photo" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" alt="A sunny resort pool surrounded by palm trees" loading="lazy">
         <div class="discount-copy">
           <div class="eyebrow">A LITTLE SOMETHING FOR YOUR NEXT TRIP</div>
           <h2 id="discount-title">Make your next getaway a little sweeter.</h2>
-          <p>Take 10% off your trip with this welcome offer.</p>
+          <p>Save 10% on an eligible package when you enter the code at checkout.</p>
           <div class="discount-code"><span>WELCOME10</span><small>Enter this code at checkout</small></div>
           <a class="button" href="packages.html">Browse trips <span>→</span></a>
         </div>
@@ -305,9 +331,9 @@ onBeforeUnmount(() => {
           <div class="eyebrow">TRAVEL WITH EASE</div>
           <h2>Your trip, thoughtfully planned.</h2>
         </div>
-        <p>Browse a hand-picked collection of places, choose the trip that suits you and keep your booking details in one place. No real payment is taken.</p>
+          <p>Compare package details before you book, keep your reservations together, and come back to your saved places whenever you need a little inspiration. This demo site does not process real payments.</p>
       </section>
-      <section class="home-story" data-home-reveal>
+      <section class="home-story">
         <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85" alt="Bali rice terraces and tropical greenery" loading="lazy">
         <div class="story-copy">
           <div class="eyebrow">A BETTER WAY TO GET AWAY</div>

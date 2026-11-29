@@ -11,6 +11,7 @@ const showLoginPassword = ref(false)
 const showRegisterPassword = ref(false)
 
 const nextPage = new URLSearchParams(location.search).get('next')
+if (new URLSearchParams(location.search).get('mode') === 'register') mode.value = 'register'
 
 const login = reactive({ email: '', password: '' })
 const register = reactive({ name: '', email: '', phone: '', password: '' })
@@ -56,7 +57,7 @@ function submitRegister() {
 }
 
 onMounted(() => {
-  if (currentUser.value) {
+  if (currentUser.value && !nextPage) {
     window.location.href = 'panel.html'
   }
 })

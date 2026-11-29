@@ -46,6 +46,7 @@ export function getSignedInUser() {
   return {
     ...session,
     phone: savedUser?.phone || session.phone || '',
+    avatarUrl: savedUser?.avatarUrl || session.avatarUrl || '',
     role: savedUser?.role || session.role || 'traveler'
   }
 }
@@ -75,6 +76,7 @@ export function createAccount(name, email, password, phone = '') {
     email: cleanEmail,
     password,
     phone: cleanPhone,
+    avatarUrl: '',
     role: 'traveler'
   }
   users.push(user)
@@ -93,6 +95,7 @@ export function signIn(email, password) {
     name: user.name,
     email: user.email,
     phone: user.phone || '',
+    avatarUrl: user.avatarUrl || '',
     role: user.role || 'traveler'
   }
   localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser))
@@ -108,12 +111,14 @@ export function updateAccountProfile(userId, nameOrData, maybeEmail, maybePhone,
   let cleanName = ''
   let cleanEmail = ''
   let cleanPhone = user.phone || ''
+  let avatarUrl = user.avatarUrl || ''
   let newPassword = null
 
   if (typeof nameOrData === 'object' && nameOrData !== null) {
     cleanName = (nameOrData.name || '').trim()
     cleanEmail = (nameOrData.email || '').trim().toLowerCase()
     if (nameOrData.phone !== undefined) cleanPhone = (nameOrData.phone || '').trim()
+    if (nameOrData.avatarUrl !== undefined) avatarUrl = nameOrData.avatarUrl || ''
     if (nameOrData.password) newPassword = nameOrData.password
   } else {
     cleanName = (nameOrData || '').trim()
@@ -134,6 +139,7 @@ export function updateAccountProfile(userId, nameOrData, maybeEmail, maybePhone,
   user.name = cleanName
   user.email = cleanEmail
   user.phone = cleanPhone
+  user.avatarUrl = avatarUrl
   localStorage.setItem(USERS_KEY, JSON.stringify(users))
 
   const session = {
@@ -141,6 +147,7 @@ export function updateAccountProfile(userId, nameOrData, maybeEmail, maybePhone,
     name: user.name,
     email: user.email,
     phone: user.phone,
+    avatarUrl: user.avatarUrl,
     role: user.role || 'traveler'
   }
   localStorage.setItem(SESSION_KEY, JSON.stringify(session))
