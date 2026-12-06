@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import TripCard from '../components/TripCard.vue'
+import PackageFilters from '../components/PackageFilters.vue'
 import { getPackages } from '../lib/data.js'
 import { savedIds, toggleSaved } from '../lib/store.js'
 
@@ -16,6 +17,24 @@ const maxPrice = ref(Number(params.get('maxPrice')) || Math.max(...trips.map(tri
 const minDuration = ref(Number(params.get('minDuration')) || 1)
 const topRated = ref(params.get('rating') === '4.5')
 const sort = ref(params.get('sort') || 'recommended')
+const filters = computed({
+  get: () => ({
+    country: country.value,
+    region: region.value,
+    category: category.value,
+    maxPrice: maxPrice.value,
+    minDuration: minDuration.value,
+    topRated: topRated.value
+  }),
+  set: value => {
+    country.value = value.country
+    region.value = value.region
+    category.value = value.category
+    maxPrice.value = value.maxPrice
+    minDuration.value = value.minDuration
+    topRated.value = value.topRated
+  }
+})
 
 const regions = [...new Set(trips.map(trip => trip.continent).filter(Boolean))].sort()
 const categories = [...new Set(trips.map(trip => trip.category).filter(Boolean))].sort()
@@ -78,9 +97,10 @@ function clearFilters() {
   updateFilters()
 }
 
-watch([search, region, category, maxPrice, minDuration, topRated, sort], updateFilters)
+// Keep the address bar in sync so filtered trip pages can be shared or refreshed.
+watch([search, country, region, category, maxPrice, minDuration, topRated, sort], updateFilters)
 
-function wish(id) {
+function toggleFavorite(id) {
   toggleSaved(id)
 }
 </script>
@@ -118,60 +138,19 @@ function wish(id) {
         </label>
       </div>
       <div class="package-results-layout">
-        <aside class="package-filters" aria-label="Filter trips">
-          <div class="package-filter-top">
-            <div><b>Filter trips</b><span>{{ matches.length }} available</span></div>
-            <button type="button" @click="clearFilters">Reset</button>
-          </div>
-          <section class="package-filter-section package-country-section">
-            <h3>Country or territory</h3>
-            <select v-model="country" aria-label="Choose a country or territory">
-              <option value="">Anywhere</option>
-              <option v-for="place in countryChoices" :key="place" :value="place">{{ place }}</option>
-            </select>
-            <small>Choose from {{ countryChoices.length }} destinations</small>
-          </section>
-          <section class="package-filter-section">
-            <h3>Destination or region</h3>
-            <label v-for="place in regions" :key="place" class="package-filter-option">
-              <input v-model="region" type="radio" name="trip-region" :value="place">
-              <span>{{ place }}</span>
-              <small>{{ trips.filter(trip => trip.continent === place).length }}</small>
-            </label>
-            <label class="package-filter-option">
-              <input v-model="region" type="radio" name="trip-region" value="">
-              <span>All regions</span>
-            </label>
-          </section>
-          <section class="package-filter-section">
-            <h3>Travel style</h3>
-            <label v-for="style in categories" :key="style" class="package-filter-option">
-              <input v-model="category" type="radio" name="trip-style" :value="style">
-              <span>{{ style }}</span>
-              <small>{{ trips.filter(trip => trip.category === style).length }}</small>
-            </label>
-            <label class="package-filter-option">
-              <input v-model="category" type="radio" name="trip-style" value="">
-              <span>All styles</span>
-            </label>
-          </section>
-          <section class="package-filter-section">
-            <h3>Maximum price per person</h3>
-            <div class="package-range-values"><span>$0</span><b>{{ new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(maxPrice) }}</b></div>
-            <input v-model.number="maxPrice" class="package-range" type="range" min="0" :max="highestPrice" step="50">
-          </section>
-          <section class="package-filter-section">
-            <h3>Trip length</h3>
-            <div class="package-range-values"><span>At least</span><b>{{ minDuration }} days</b></div>
-            <input v-model.number="minDuration" class="package-range" type="range" min="1" :max="longestTrip" step="1">
-            <label class="package-filter-option package-rating-option"><input v-model="topRated" type="checkbox"><span>Top rated: 4.5+</span></label>
-          </section>
-          <a class="package-open-source-photo" href="https://commons.wikimedia.org/wiki/File:Cinque_Terre_Italy.jpg" target="_blank" rel="noreferrer">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Cinque_Terre_Italy.jpg/960px-Cinque_Terre_Italy.jpg" alt="Cinque Terre coastal villages in Italy" loading="lazy">
-            <span>Travel inspiration</span>
-            <small>Cinque Terre, Italy · Salwa Farwaneh · Wikimedia Commons · CC0</small>
-          </a>
-        </aside>
+        <PackageFilters
+          v-model="filters"
+          :regions="regions"
+          :categories="categories"
+          :trips="trips"
+          :country-choices="countryChoices"
+          :max-price="maxPrice"
+          :highest-price="highestPrice"
+          :min-duration="minDuration"
+          :longest-trip="longestTrip"
+          :result-count="matches.length"
+          @reset="clearFilters"
+        />
 
         <div class="cards package-cards">
         <TripCard
@@ -179,7 +158,7 @@ function wish(id) {
           :key="trip.id"
           :trip="trip"
           :saved="savedIds.includes(trip.id)"
-          @wish="wish(trip.id)"
+          @toggle-wishlist="toggleFavorite(trip.id)"
         />
           <div v-if="!matches.length" class="package-empty-results">
             <b>No trips match these filters.</b>

@@ -19,7 +19,7 @@
 .room-results { min-width: 0; }
 .results-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 1px 0 14px; }
 .results-heading .eyebrow { font-size: 9px; letter-spacing: 1.4px; }
-.results-heading h1 { margin: 5px 0 3px; color: var(--navy); font: 500 29px/1.1 Georgia, serif; }
+.results-heading h1 { margin: 5px 0 3px; color: var(--navy); font: 500 29px/1.1 var(--heading-font); }
 .results-heading p { margin: 0; color: #687987; font-size: 11px; }
 .sort-control { display: flex; align-items: center; gap: 6px; color: #657583; font-size: 10px; white-space: nowrap; }
 .sort-control select { width: auto; max-width: 165px; padding: 8px 9px; border: 1px solid #cbd6e0; border-radius: 18px; color: #263c50; font-size: 10px; }
@@ -106,11 +106,11 @@
 .room-inspiration { display: grid; gap: 14px; }
 .inspiration-card { position: relative; display: flex; min-height: 300px; align-items: end; overflow: hidden; border-radius: 5px; color: white; background-position: center; background-size: cover; }
 .inspiration-card::before { position: absolute; inset: 0; content: ""; background-color: rgba(6, 27, 55, 0.65); }
-.inspiration-island { background-image: url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=500&q=85'); }
-.inspiration-city { min-height: 220px; background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=500&q=85'); }
+.inspiration-island { background-image: url('/images/travel/photo-1500375592092-40eb2168fd21.jpg'); }
+.inspiration-city { min-height: 220px; background-image: url('/images/travel/photo-1516483638261-f4dbaf036963.jpg'); }
 .inspiration-card > div { position: relative; display: grid; gap: 8px; padding: 13px; }
 .inspiration-card small { font-size: 8px; font-weight: 700; letter-spacing: 1px; }
-.inspiration-card b { font: 500 17px/1.15 Georgia, serif; }
+.inspiration-card b { font: 500 17px/1.15 var(--heading-font); }
 .inspiration-card a { color: white; font-size: 9px; font-weight: 700; }
 
 @media (max-width: 1120px) {

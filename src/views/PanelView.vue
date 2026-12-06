@@ -23,7 +23,6 @@ const activeTab = ref('trips')
 const tripFilter = ref('upcoming') // 'upcoming', 'completed', 'cancelled'
 
 const voucher = ref(null)
-const copyFeedback = ref('')
 const bookingMessage = ref('')
 const settingsProfileStatus = reactive({ text: '', type: '' })
 const settingsPasswordStatus = reactive({ text: '', type: '' })
@@ -88,11 +87,6 @@ function loadData() {
   settingsForm.phone = user.value.phone || ''
 }
 
-const memberId = computed(() => {
-  if (!user.value) return ''
-  return `#WL-${new Date().getFullYear()}-${(user.value.id || 'TRAVELER').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase()}`
-})
-const firstName = computed(() => user.value?.name?.trim().split(/\s+/)[0] || 'traveler')
 const accountRole = computed(() => user.value?.role === 'admin' ? 'Administrator' : 'Traveler')
 
 const myBookings = computed(() => {
@@ -103,17 +97,8 @@ const myBookings = computed(() => {
 
 const upcomingBookings = computed(() => myBookings.value.filter(booking =>
   booking.status !== 'Cancelled' && booking.travelDate >= today))
-const nextBooking = computed(() => [...upcomingBookings.value]
-  .sort((a, b) => (a.travelDate || '').localeCompare(b.travelDate || ''))[0] || null)
-const welcomeImage = computed(() => {
-  if (nextBooking.value?.bookingType === 'room') {
-    return getRoomById(nextBooking.value.roomId)?.coverImage || trips.value[0]?.coverImage || ''
-  }
-  return getPackageById(nextBooking.value?.packageId)?.coverImage
-    || trips.value.find(trip => trip.featured)?.coverImage
-    || trips.value[0]?.coverImage
-    || ''
-})
+const recentBooking = computed(() => [...myBookings.value]
+  .sort((a, b) => (b.bookingDate || '').localeCompare(a.bookingDate || ''))[0] || null)
 
 const completedBookings = computed(() => myBookings.value.filter(booking =>
   booking.status !== 'Cancelled' && booking.travelDate < today))
@@ -136,9 +121,6 @@ const displayedTrips = computed(() => {
 
 const points = computed(() => getLoyaltyPoints(myBookings.value))
 const rewardsValue = computed(() => money(points.value / 10))
-const totalSpent = computed(() => myBookings.value
-  .filter(booking => booking.status !== 'Cancelled')
-  .reduce((sum, booking) => sum + (Number(booking.totalPrice) || 0), 0))
 
 const favoriteTrips = computed(() => trips.value.filter(trip => savedIds.value.includes(trip.id)))
 const favoriteRooms = computed(() => rooms.value.filter(room => savedIds.value.includes(room.id)))
@@ -151,16 +133,7 @@ function switchTab(tab) {
   }
 }
 
-function copyMemberId() {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(memberId.value).then(() => {
-      copyFeedback.value = 'Copied'
-      setTimeout(() => { copyFeedback.value = '' }, 2000)
-    }).catch(() => {})
-  }
-}
-
-function wish(id) {
+function toggleFavorite(id) {
   toggleSaved(id)
 }
 
@@ -387,102 +360,26 @@ onMounted(() => {
   <SiteHeader active="account" />
 
   <main v-if="user" class="wrap page ota-account-page">
-    <div class="account-title-row">
-      <div>
-        <span class="account-eyebrow">{{ accountRole.toUpperCase() }} DASHBOARD</span>
-        <h1>Welcome back, {{ firstName }}</h1>
-        <p class="account-title-note">Your trips, saved places, and rewards in one place.</p>
-      </div>
-      <button type="button" class="account-signout" @click="logout">Sign out</button>
-    </div>
-
-    <header class="account-profile-card">
-      <div class="ota-user-identity">
-        <div class="ota-avatar">
+    <aside class="account-sidebar">
+      <div class="account-sidebar-user">
+        <div class="account-sidebar-avatar">
           <img v-if="user.avatarUrl" :src="user.avatarUrl" :alt="`${user.name} profile photo`">
           <span v-else>{{ user?.name?.charAt(0)?.toUpperCase() || 'U' }}</span>
-          <button class="ota-avatar-edit" type="button" aria-label="Change profile photo" title="Change profile photo" @click="avatarInput.click()">
-            <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
-          </button>
-          <input id="profile-photo" ref="avatarInput" class="sr-only" type="file" accept="image/*" @change="saveAvatarPhoto">
         </div>
-        <div class="ota-user-meta">
-          <h2 class="ota-user-name">{{ user?.name }}</h2>
-          <div class="ota-user-sub">
-            <span>{{ user?.email }}</span>
-            <span class="ota-tier-label">{{ accountRole }}</span>
-            <button type="button" class="ota-copy-id" title="Click to copy member ID" @click="copyMemberId">
-              <span>{{ memberId }}</span>
-              <span v-if="copyFeedback" class="ota-copied-hint">{{ copyFeedback }}</span>
-            </button>
-          </div>
-          <p v-if="avatarMessage" class="ota-avatar-message" aria-live="polite">{{ avatarMessage }}</p>
+        <div class="account-sidebar-name">
+          <strong>{{ user.name }}</strong>
+          <small>{{ user.email }}</small>
         </div>
       </div>
-
-      <div class="ota-header-aside">
-        <button type="button" class="ota-onekey-card" title="View your Wanderlust reward points" @click="switchTab('rewards')">
-          <div class="ota-onekey-label">Wanderlust rewards</div>
-          <div class="ota-onekey-value">{{ points.toLocaleString() }} points</div>
-          <div class="ota-onekey-sub">{{ rewardsValue }} available at checkout</div>
-        </button>
-      </div>
-    </header>
-
-    <section v-if="activeTab === 'trips'" class="account-stats" aria-label="Account overview">
-      <article class="account-stat-card">
-        <span class="material-symbols-outlined stat-icon" aria-hidden="true">calendar_month</span>
-        <span class="account-stat-label">Upcoming trips</span>
-        <strong>{{ upcomingBookings.length }}</strong>
-        <small>Bookings ahead</small>
-      </article>
-      <article class="account-stat-card">
-        <span class="material-symbols-outlined stat-icon" aria-hidden="true">loyalty</span>
-        <span class="account-stat-label">Reward points</span>
-        <strong>{{ points.toLocaleString() }}</strong>
-        <small>{{ rewardsValue }} checkout value</small>
-      </article>
-      <article class="account-stat-card">
-        <span class="material-symbols-outlined stat-icon" aria-hidden="true">favorite</span>
-        <span class="account-stat-label">Saved stays</span>
-        <strong>{{ savedCount }}</strong>
-        <small>Trips and rooms</small>
-      </article>
-      <article class="account-stat-card">
-        <span class="material-symbols-outlined stat-icon" aria-hidden="true">receipt_long</span>
-        <span class="account-stat-label">Total booked</span>
-        <strong>{{ money(totalSpent) }}</strong>
-        <small>Excluding cancelled bookings</small>
-      </article>
-    </section>
-
-    <section v-if="activeTab === 'trips'" class="dashboard-welcome" aria-label="Travel inspiration">
-      <img v-if="welcomeImage" :src="welcomeImage" alt="" loading="lazy">
-      <div class="dashboard-welcome-copy">
-        <span class="welcome-kicker">{{ nextBooking ? 'YOUR NEXT JOURNEY' : 'A LITTLE INSPIRATION' }}</span>
-        <h2>{{ nextBooking ? bookingTitle(nextBooking) : 'Your next getaway starts here.' }}</h2>
-        <p>{{ nextBooking ? bookingDateLabel(nextBooking) : 'Save a place you love or find a trip that feels right for you.' }}</p>
-        <div class="welcome-actions">
-          <a href="packages.html">Explore trips <span aria-hidden="true">↗</span></a>
-          <a href="rooms.html">Find a stay</a>
-        </div>
-      </div>
-      <div v-if="nextBooking" class="dashboard-welcome-stamp">
-        <span>UP NEXT</span>
-        <strong>{{ nextBooking.bookingType === 'room' ? 'Your stay' : 'Your trip' }}</strong>
-      </div>
-    </section>
-
-    <!-- Tabs keep the four account sections easy to find. -->
-    <nav class="ota-nav-tabs" aria-label="Account sections">
+      <p class="account-menu-heading">OVERVIEW</p>
+      <nav class="ota-nav-tabs" aria-label="Account sections">
       <button
         type="button"
         class="ota-tab-btn"
         :class="{ active: activeTab === 'trips' }"
         @click="switchTab('trips')"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">luggage</span>
-        Trips
+        My trips
         <span v-if="upcomingBookings.length" class="ota-tab-count">{{ upcomingBookings.length }}</span>
       </button>
 
@@ -492,8 +389,7 @@ onMounted(() => {
         :class="{ active: activeTab === 'saved' }"
         @click="switchTab('saved')"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
-        Saved
+        Wishlist
         <span v-if="savedCount" class="ota-tab-count">{{ savedCount }}</span>
       </button>
 
@@ -503,7 +399,6 @@ onMounted(() => {
         :class="{ active: activeTab === 'rewards' }"
         @click="switchTab('rewards')"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">loyalty</span>
         Wanderlust Rewards
       </button>
 
@@ -513,10 +408,84 @@ onMounted(() => {
         :class="{ active: activeTab === 'account' }"
         @click="switchTab('account')"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
-        Account settings
+        Profile settings
       </button>
-    </nav>
+      </nav>
+      <div class="account-sidebar-rewards">
+        <span>Wanderlust rewards</span>
+        <strong>{{ points.toLocaleString() }} points</strong>
+        <button type="button" @click="switchTab('rewards')">View rewards</button>
+      </div>
+      <button type="button" class="account-signout" @click="logout">Sign out</button>
+    </aside>
+
+    <div class="account-main">
+      <div class="account-title-row">
+        <div>
+          <span class="account-eyebrow">{{ accountRole }}</span>
+          <h1>My account</h1>
+          <p class="account-title-note">Manage your profile, trips and saved places.</p>
+        </div>
+      </div>
+
+      <header class="account-profile-card">
+        <img class="account-cover-photo" src="/images/travel/photo-1464822759023-fed622ff2c3b.jpg" alt="Mountain landscape">
+        <div class="account-profile-row">
+          <div class="ota-avatar">
+            <img v-if="user.avatarUrl" :src="user.avatarUrl" :alt="`${user.name} profile photo`">
+            <span v-else>{{ user?.name?.charAt(0)?.toUpperCase() || 'U' }}</span>
+            <input id="profile-photo" ref="avatarInput" class="sr-only" type="file" accept="image/*" @change="saveAvatarPhoto">
+          </div>
+          <div class="ota-user-meta">
+            <h2 class="ota-user-name">{{ user.name }}</h2>
+            <div class="ota-user-sub">
+              <span>{{ user.email }}</span>
+              <span>{{ accountRole }}</span>
+              <button type="button" class="ota-profile-link" @click="avatarInput.click()">Change photo</button>
+            </div>
+            <p v-if="avatarMessage" class="ota-avatar-message" aria-live="polite">{{ avatarMessage }}</p>
+          </div>
+          <button type="button" class="account-edit-profile" @click="switchTab('account')">Edit profile</button>
+        </div>
+      </header>
+
+      <section v-if="activeTab === 'trips'" class="account-overview-grid" aria-label="Account overview">
+        <article class="account-personal-card">
+          <div class="account-overview-heading">
+            <h2>Personal information</h2>
+            <button type="button" @click="switchTab('account')">Edit</button>
+          </div>
+          <dl>
+            <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ user.phone || 'Add a phone number in profile settings' }}</dd></div>
+            <div><dt>Account type</dt><dd>{{ accountRole }}</dd></div>
+          </dl>
+        </article>
+
+        <article class="account-activity-card">
+          <h2>Activity overview</h2>
+          <div class="account-activity-stats">
+            <div><span>Bookings</span><strong>{{ myBookings.length }}</strong></div>
+            <div><span>Wishlist</span><strong>{{ savedCount }}</strong></div>
+            <div><span>Points</span><strong>{{ points.toLocaleString() }}</strong></div>
+          </div>
+          <h3>Recent activity</h3>
+          <div v-if="recentBooking" class="account-recent-row">
+            <span>{{ bookingTitle(recentBooking) }}</span>
+            <small>{{ bookingDateLabel(recentBooking) }}</small>
+          </div>
+          <div v-else class="account-recent-row">
+            <span>No bookings yet</span>
+            <a href="rooms.html">Find a stay</a>
+          </div>
+          <div class="account-recent-row">
+            <span>Saved places</span>
+            <button type="button" @click="switchTab('saved')">View {{ savedCount }}</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Booking history and actions stay in the My trips section. -->
 
     <!-- TAB 1: TRIPS -->
     <section v-if="activeTab === 'trips'" class="ota-panel-view" aria-label="Your trips">
@@ -690,14 +659,14 @@ onMounted(() => {
           :key="trip.id"
           :trip="trip"
           :saved="true"
-          @wish="wish(trip.id)"
+          @toggle-wishlist="toggleFavorite(trip.id)"
         />
         <SavedRoomCard
           v-for="room in favoriteRooms"
           :key="room.id"
           :room="room"
           :saved="true"
-          @wish="wish(room.id)"
+          @toggle-wishlist="toggleFavorite(room.id)"
         />
       </div>
 
@@ -830,6 +799,7 @@ onMounted(() => {
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <SiteFooter />

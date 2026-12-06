@@ -35,7 +35,7 @@ function closePhoto() {
   photoDialog.value?.close()
 }
 
-function wish() {
+function toggleFavorite() {
   if (trip) toggleSaved(trip.id)
 }
 
@@ -104,7 +104,7 @@ function openCheckout() {
             <div><span class="booking-fact-icon">⌖</span><span><b>{{ trip.destination }}</b><small>{{ trip.country }}</small></span></div>
           </div>
           <button class="button" @click="openCheckout">{{ currentUser ? 'Choose date & book' : 'Log in to book' }} <span>→</span></button>
-          <button class="button outline" @click="wish">{{ saved ? '♥ Saved to wishlist' : '♡ Save this trip' }}</button>
+          <button class="button outline" @click="toggleFavorite">{{ saved ? '♥ Saved to wishlist' : '♡ Save this trip' }}</button>
           <small class="booking-caption">Departure dates and traveler count are selected at checkout. Demo payment only.</small>
         </aside>
       </div>

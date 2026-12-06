@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* Edit this file to change shared styles used on every page. */
 /* Main colours and default font. Change these values to update the theme. */
 :root {
   font-family: 'DM Sans', sans-serif;
   --body-font: 'DM Sans', sans-serif;
-  --heading-font: 'Manrope', 'DM Sans', sans-serif;
+  --heading-font: 'DM Sans', sans-serif;
   color: #172b3a;
   background: #fff;
   --blue: #0085fb;
@@ -58,7 +58,7 @@ button { cursor: pointer; }
   color: white;
   position: relative;
   background-color: #07345f;
-  background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');
+  background-image: url('/images/travel/photo-1470770841072-f978cf4d019e.jpg');
   background-position: center;
   background-size: cover;
 }
@@ -73,7 +73,7 @@ button { cursor: pointer; }
   z-index: 1;
 }
 .hero-text { max-width: 620px; }
-.hero h1 { margin: 12px 0; font: 500 clamp(42px, 6vw, 68px)/1.05 Georgia, serif; }
+.hero h1 { margin: 12px 0; font: 500 clamp(42px, 6vw, 68px)/1.05 var(--heading-font); }
 .hero p { max-width: 480px; line-height: 1.7; color: #e4eeed; }
 .eyebrow { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .eyebrow.light { color: #f3d39d; }
@@ -98,17 +98,17 @@ input, select { width: 100%; padding: 12px; border: 1px solid #d9e1de; border-ra
 /* Shared page width and spacing. */
 .wrap { max-width: 1160px; margin: auto; padding: 0 24px; }
 .page { min-height: 65vh; padding-top: 56px; padding-bottom: 80px; }
-.page > h1 { margin: 10px 0; font: 500 44px Georgia, serif; }
+.page > h1 { margin: 10px 0; font: 500 44px var(--heading-font); }
 .muted { color: #71818a; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 62px 0 24px; }
-.section-heading h2, .about h2, .text-section h2, .admin-title h2 { margin: 8px 0; font: 500 34px Georgia, serif; }
+.section-heading h2, .about h2, .text-section h2, .admin-title h2 { margin: 8px 0; font: 500 34px var(--heading-font); }
 
 /* Trip cards shown on the home, packages, and wishlist pages. */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .card { overflow: hidden; border: 1px solid #e3e9e6; border-radius: 7px; background: white; box-shadow: 0 5px 20px #193c2810; }
 .card img { display: block; width: 100%; height: 220px; object-fit: cover; }
 .card-body { padding: 18px; }
-.card-body h3 { min-height: 48px; margin: 8px 0; font: 500 20px Georgia, serif; }
+.card-body h3 { min-height: 48px; margin: 8px 0; font: 500 20px var(--heading-font); }
 .card-body p { min-height: 62px; color: #6b7a7b; font-size: 13px; line-height: 1.6; }
 .card-bottom, .card-actions { display: flex; align-items: center; justify-content: space-between; }
 .card-bottom { margin-top: 14px; }
@@ -126,7 +126,7 @@ input, select { width: 100%; padding: 12px; border: 1px solid #d9e1de; border-ra
 /* Trip photo, description, price, and itinerary on the detail page. */
 .detail-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 42px; margin-top: 25px; }
 .detail-hero > img { width: 100%; height: 460px; border-radius: 7px; object-fit: cover; }
-.detail-hero h1 { font: 500 44px/1.13 Georgia, serif; }
+.detail-hero h1 { font: 500 44px/1.13 var(--heading-font); }
 .detail-hero p, .text-section details p { color: #687975; line-height: 1.8; }
 .price-big { margin: 22px 0; font-size: 28px; font-weight: 700; }
 .back { color: var(--blue); }
@@ -163,7 +163,7 @@ td .danger-text { color: #a94444; }
 .site-footer { margin-top: 30px; color: #e8f1f8; background: #082e51; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-top: 30px; padding-bottom: 24px; }
 .footer-brand { display: grid; gap: 5px; }
-.footer-logo { color: white; font: italic 700 24px Georgia, serif; letter-spacing: -.8px; }
+.footer-logo { color: white; font: italic 700 24px var(--heading-font); letter-spacing: -.8px; }
 .footer-brand p { margin: 0; color: #c4d5e3; font-size: 11px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 11px; font-weight: 600; }
 .footer-links a { color: #e8f1f8; }
@@ -173,7 +173,7 @@ footer { padding: 0; text-align: left; font-size: inherit; }
 dialog { width: min(480px, calc(100% - 30px)); padding: 30px; border: 0; border-radius: 8px; box-shadow: 0 20px 90px #0005; }
 dialog::backdrop { background: #102b35a8; }
 dialog form { display: grid; gap: 13px; }
-dialog h2 { margin: 0 0 10px; font: 500 27px Georgia, serif; }
+dialog h2 { margin: 0 0 10px; font: 500 27px var(--heading-font); }
 dialog form p { color: #657; font-size: 13px; }
 /* Checkout note and disabled button while the demo payment is processing. */
 .payment-note { padding: 10px; border-radius: 4px; background: var(--light); }
@@ -314,7 +314,7 @@ dialog .close { position: absolute; top: 14px; right: 18px; border: 0; backgroun
 .demo-card-helper .card-hint {
   color: #0369a1;
   font-size: 11px;
-  font-family: monospace;
+  font-family: var(--body-font);
 }
 .card-fields-grid {
   display: grid;

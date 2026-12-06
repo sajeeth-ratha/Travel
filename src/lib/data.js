@@ -1,10 +1,7 @@
-// =============================================================================
-// STORAGE SERVICE (localStorage Manager)
-// Student-friendly storage service managing packages, bookings, wishlist, 
-// and agency operations without needing an external database.
-// =============================================================================
+// Sample trips, rooms, and bookings for the travel site.
+// Changes are saved in this browser's localStorage.
 
-// Default seed data for initial load and presentation reset
+// Starter trips loaded when the app has no saved data.
 const DEFAULT_PACKAGES = [
   {
     id: 'pkg-1',
@@ -21,11 +18,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 38,
     featured: true,
     deal: true,
-    coverImage: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1570077188670-e3a8d69ac5ff.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1570077188670-e3a8d69ac5ff.jpg',
+      '/images/travel/photo-1533105079780-92b9be482077.jpg',
+      '/images/travel/photo-1507525428034-b723cf961d3e.jpg'
     ],
     shortDescription: 'Witness legendary pink sunsets over caldera cliffs, explore whitewashed villages, and sail private catamarans on the Aegean Sea.',
     fullDescription: 'Immerse yourself in Greek island magic. From wine tastings overlooking the volcanic caldera in Oia to swimming in the crystalline waters of the Red Beach, this 7-day curated escape balances luxury with authentic Cycladic culture.',
@@ -67,11 +64,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 42,
     featured: true,
     deal: false,
-    coverImage: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1493976040374-85c8e12f0c0e.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1686560663895-34def14ccfe8?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1741851374655-3911c1b0e95a?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1493976040374-85c8e12f0c0e.jpg',
+      '/images/travel/photo-1686560663895-34def14ccfe8.jpg',
+      '/images/travel/photo-1741851374655-3911c1b0e95a.jpg'
     ],
     shortDescription: 'Step through thousand vermillion torii gates, participate in traditional matcha ceremonies, and stay in authentic ryokans.',
     fullDescription: 'Discover the peaceful heart of historic Japan. Wander through bamboo groves, marvel at gold-leaf shrines, savor seasonal multi-course kaiseki meals, and experience peaceful Zen meditation under ancient cedar trees.',
@@ -115,11 +112,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 29,
     featured: true,
     deal: true,
-    coverImage: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1530122037265-a5f1f91d3b99.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1530122037265-a5f1f91d3b99.jpg',
+      '/images/travel/photo-1506744038136-46273834b3fb.jpg',
+      '/images/travel/photo-1464822759023-fed622ff2c3b.jpg'
     ],
     shortDescription: 'Ride the Glacier Express, gaze upon the towering Matterhorn, and trek across pristine alpine meadows and emerald lakes.',
     fullDescription: 'Breathe in pure mountain air amidst Europe’s most awe-inspiring peaks. From the car-free village of Zermatt to the towering Jungfrau glacier pass, this expedition includes scenic panoramic train journeys and Swiss alpine cuisine.',
@@ -162,11 +159,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 34,
     featured: false,
     deal: false,
-    coverImage: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1516426122078-c23e76319801.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1516426122078-c23e76319801.jpg',
+      '/images/travel/photo-1534177616072-ef7dc120449d.jpg',
+      '/images/travel/photo-1547471080-7cc2caa01a7e.jpg'
     ],
     shortDescription: 'Witness the Great Migration, track majestic lions and leopards, and camp in luxury tented lodges under African stars.',
     fullDescription: 'An unforgettable African adventure across endless savannahs. Led by professional Maasai trackers, you will descend into the geological wonder of Ngorongoro Crater and track herds of elephants, rhinos, and prides of lions.',
@@ -207,11 +204,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 45,
     featured: true,
     deal: true,
-    coverImage: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1537996194471-e657df975ab4.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1537996194471-e657df975ab4.jpg',
+      '/images/travel/photo-1518548419970-58e3b4079ab2.jpg',
+      '/images/travel/photo-1552733407-5d5c46c3bb3b.jpg'
     ],
     shortDescription: 'Recharge your spirit with jungle yoga, emerald rice terrace walks, sacred water cleansing, and cliffside sunsets in Uluwatu.',
     fullDescription: 'Discover the Island of the Gods. This immersive journey blends wellness and outdoor wonders: sunrise volcano hikes, traditional Balinese sound healing, swimming in hidden jungle waterfalls, and surfing or relaxing on limestone cliffs.',
@@ -254,11 +251,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 31,
     featured: false,
     deal: false,
-    coverImage: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1533105079780-92b9be482077.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1533105079780-92b9be482077.jpg',
+      '/images/travel/photo-1516483638261-f4dbaf036963.jpg',
+      '/images/travel/photo-1555939594-58d7cb561ad1.jpg'
     ],
     shortDescription: 'Cruise private speedboats along pastel cliffside villages, explore the Isle of Capri, and taste fresh handmade limoncello.',
     fullDescription: 'Indulge in the true Italian Dolce Vita. Experience winding coastal roads, cliffside Michelin-rated dining, private boat cruises to the Blue Grotto of Capri, and relaxing in glamorous seaside lidos.',
@@ -300,11 +297,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 27,
     featured: true,
     deal: false,
-    coverImage: 'https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1517411032315-54ef2cb783bb.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1517411032315-54ef2cb783bb?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1489549132488-d00b7eee80f1?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1517411032315-54ef2cb783bb.jpg',
+      '/images/travel/photo-1509316975850-ff9c5deb0cd9.jpg',
+      '/images/travel/photo-1489549132488-d00b7eee80f1.jpg'
     ],
     shortDescription: 'Hunt dancing Northern Lights, explore shimmering sapphire ice caves beneath glaciers, and soak in geothermal hot springs.',
     fullDescription: 'Experience the land of fire and ice in its most dramatic season. Walk behind roaring waterfalls, traverse black-sand beaches with ice diamonds, step inside natural crystal-blue ice caves, and unwind in the geothermal Blue Lagoon.',
@@ -345,11 +342,11 @@ const DEFAULT_PACKAGES = [
     reviewCount: 36,
     featured: false,
     deal: true,
-    coverImage: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/travel/photo-1526392060635-9d6019884377.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=800&q=80'
+      '/images/travel/photo-1526392060635-9d6019884377.jpg',
+      '/images/travel/photo-1589802829985-817e51171b92.jpg',
+      '/images/travel/photo-1587595431973-160d0d94add1.jpg'
     ],
     shortDescription: 'Uncover the mysteries of the Lost City of the Incas, ride the Vistadome train through Andean cloud forests, and explore Cusco.',
     fullDescription: 'Traverse the ancient empire of the Sun. From the cobbled stone alleys of Cusco to the agricultural terraces of Moray and the breathtaking mountaintop citadel of Machu Picchu, this journey reveals one of humanity’s greatest wonders.',
@@ -383,99 +380,98 @@ const DEFAULT_ROOMS = [
   {
     id: 'room-1', name: 'Caldera View Suite', property: 'Aegean House', destination: 'Santorini', country: 'Greece',
     type: 'Private suite', price: 285, originalPrice: 329, rating: 4.9, reviewCount: 126, guests: 2, beds: '1 king bed',
-    coverImage: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
-    gallery: ['https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1611892440504-42a792e24d32.jpg',
+    gallery: ['/images/travel/photo-1611892440504-42a792e24d32.jpg', '/images/travel/photo-1616486338812-3dadae4b4ace.jpg', '/images/travel/photo-1571896349842-33c89424de2d.jpg'],
     description: 'A quiet whitewashed suite with a private terrace, plunge pool and open views across the Aegean.',
     amenities: ['Sea view', 'Private terrace', 'Plunge pool', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-2', name: 'Garden Ryokan Room', property: 'Kiri Kyoto Inn', destination: 'Kyoto', country: 'Japan',
     type: 'Traditional room', price: 198, originalPrice: 235, rating: 4.8, reviewCount: 94, guests: 2, beds: '2 futon beds',
-    coverImage: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85',
-    gallery: ['https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1540518614846-7eded433c457.jpg',
+    gallery: ['/images/travel/photo-1540518614846-7eded433c457.jpg', '/images/travel/photo-1618221195710-dd6b41faaea6.jpg', '/images/travel/photo-1616486029423-aaa4789e8c9a.jpg'],
     description: 'A calm tatami room opening onto a small garden, a short walk from Kyoto’s historic lanes.',
     amenities: ['Garden view', 'Tatami flooring', 'Tea set', 'Onsen access', 'Wi-Fi']
   },
   {
     id: 'room-3', name: 'Paris Corner Room', property: 'Maison des Arts', destination: 'Paris', country: 'France',
     type: 'Boutique hotel room', price: 225, originalPrice: 270, rating: 4.7, reviewCount: 211, guests: 2, beds: '1 queen bed',
-    coverImage: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
-    gallery: ['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1590490360182-c33d57733427.jpg',
+    gallery: ['/images/travel/photo-1590490360182-c33d57733427.jpg', '/images/travel/photo-1611892440504-42a792e24d32.jpg', '/images/travel/photo-1616486338812-3dadae4b4ace.jpg'],
     description: 'A bright boutique stay in a classic Paris building, close to cafés, galleries and the metro.',
     amenities: ['City view', 'Air conditioning', 'Coffee machine', 'Daily housekeeping', 'Wi-Fi']
   },
   {
     id: 'room-4', name: 'Jungle Pool Villa', property: 'Sari Ubud Retreat', destination: 'Ubud, Bali', country: 'Indonesia',
     type: 'Entire villa', price: 245, originalPrice: 295, rating: 4.9, reviewCount: 87, guests: 3, beds: '1 king bed + sofa bed',
-    coverImage: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85',
-    gallery: ['https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1537996194471-e657df975ab4.jpg',
+    gallery: ['/images/travel/photo-1537996194471-e657df975ab4.jpg', '/images/travel/photo-1571896349842-33c89424de2d.jpg', '/images/travel/photo-1616486029423-aaa4789e8c9a.jpg'],
     description: 'A private villa tucked into tropical greenery with a pool, outdoor shower and a slow island feel.',
     amenities: ['Private pool', 'Garden view', 'Outdoor shower', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-5', name: 'Harbour View Loft', property: 'Porto Blue House', destination: 'Porto', country: 'Portugal', type: 'Boutique hotel room', price: 154, originalPrice: 185, rating: 4.7, reviewCount: 73, guests: 2, beds: '1 queen bed',
-    coverImage: 'https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1601918774946-25832a4be0d6.jpg', gallery: ['/images/travel/photo-1601918774946-25832a4be0d6.jpg', '/images/travel/photo-1611892440504-42a792e24d32.jpg', '/images/travel/photo-1616486338812-3dadae4b4ace.jpg'],
     description: 'A light-filled loft near the Douro waterfront, with a balcony for watching the old town wake up.', amenities: ['River view', 'Balcony', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-6', name: 'Alpine Chalet Room', property: 'Matterhorn Lodge', destination: 'Zermatt', country: 'Switzerland', type: 'Mountain hotel room', price: 278, originalPrice: 320, rating: 4.9, reviewCount: 108, guests: 2, beds: '1 king bed',
-    coverImage: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1510798831971-661eb04b3739.jpg', gallery: ['/images/travel/photo-1510798831971-661eb04b3739.jpg', '/images/travel/photo-1449158743715-0a90ebb6d2d8.jpg', '/images/travel/photo-1611892440504-42a792e24d32.jpg'],
     description: 'A warm wood-lined retreat with mountain views and an easy walk to the village railway station.', amenities: ['Mountain view', 'Sauna access', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-7', name: 'Riad Courtyard Suite', property: 'Dar Zayna', destination: 'Marrakech', country: 'Morocco', type: 'Traditional riad suite', price: 142, originalPrice: 170, rating: 4.8, reviewCount: 82, guests: 2, beds: '1 king bed',
-    coverImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1600210492486-724fe5c67fb0.jpg', gallery: ['/images/travel/photo-1600210492486-724fe5c67fb0.jpg', '/images/travel/photo-1616486029423-aaa4789e8c9a.jpg', '/images/travel/photo-1618221195710-dd6b41faaea6.jpg'],
     description: 'A peaceful suite around a leafy courtyard, a few minutes from the spice-scented medina lanes.', amenities: ['Courtyard view', 'Rooftop terrace', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-8', name: 'Safari Canvas Suite', property: 'Savanna House', destination: 'Serengeti', country: 'Tanzania', type: 'Luxury tented suite', price: 390, originalPrice: 445, rating: 4.9, reviewCount: 56, guests: 2, beds: '1 king bed',
-    coverImage: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1516426122078-c23e76319801.jpg', gallery: ['/images/travel/photo-1516426122078-c23e76319801.jpg', '/images/travel/photo-1534177616072-ef7dc120449d.jpg', '/images/travel/photo-1547471080-7cc2caa01a7e.jpg'],
     description: 'A comfortable canvas suite on the open plains, with a private deck for watching the sunset.', amenities: ['Safari view', 'Private deck', 'Full board', 'Wi-Fi']
   },
   {
     id: 'room-9', name: 'Oceanfront Casita', property: 'Casa Palma', destination: 'Tulum', country: 'Mexico', type: 'Beachfront villa', price: 265, originalPrice: 310, rating: 4.8, reviewCount: 143, guests: 3, beds: '1 king bed + daybed',
-    coverImage: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1500375592092-40eb2168fd21.jpg', gallery: ['/images/travel/photo-1500375592092-40eb2168fd21.jpg', '/images/travel/photo-1571896349842-33c89424de2d.jpg', '/images/travel/photo-1537996194471-e657df975ab4.jpg'],
     description: 'A breezy beach casita with a shaded patio, turquoise water and cafés close by.', amenities: ['Sea view', 'Private terrace', 'Pool', 'Wi-Fi']
   },
   {
     id: 'room-10', name: 'Garden Pavilion', property: 'Harbour Fern Retreat', destination: 'Queenstown', country: 'New Zealand', type: 'Garden suite', price: 219, originalPrice: 250, rating: 4.8, reviewCount: 67, guests: 2, beds: '1 queen bed',
-    coverImage: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1449158743715-0a90ebb6d2d8.jpg', gallery: ['/images/travel/photo-1449158743715-0a90ebb6d2d8.jpg', '/images/travel/photo-1510798831971-661eb04b3739.jpg', '/images/travel/photo-1616486338812-3dadae4b4ace.jpg'],
     description: 'A quiet garden hideaway near the lake, with a timber deck and clear views toward the hills.', amenities: ['Garden view', 'Private deck', 'Hot tub', 'Wi-Fi']
   },
   {
     id: 'room-11', name: 'Lantern District Studio', property: 'Hoi An Riverside Rooms', destination: 'Hoi An', country: 'Vietnam', type: 'Boutique studio', price: 96, originalPrice: 118, rating: 4.7, reviewCount: 91, guests: 2, beds: '1 queen bed',
-    coverImage: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1540518614846-7eded433c457.jpg', gallery: ['/images/travel/photo-1540518614846-7eded433c457.jpg', '/images/travel/photo-1600210492486-724fe5c67fb0.jpg', '/images/travel/photo-1618221195710-dd6b41faaea6.jpg'],
     description: 'A simple, calm studio close to the riverside market and Hoi An’s lantern-lit old streets.', amenities: ['River view', 'Air conditioning', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-12', name: 'Cliffside Ocean Room', property: 'Pacific Lookout', destination: 'Big Sur, California', country: 'United States', type: 'Coastal hotel room', price: 315, originalPrice: 360, rating: 4.8, reviewCount: 118, guests: 2, beds: '1 king bed',
-    coverImage: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1518837695005-2083093ee35b.jpg', gallery: ['/images/travel/photo-1518837695005-2083093ee35b.jpg', '/images/travel/photo-1500375592092-40eb2168fd21.jpg', '/images/travel/photo-1571896349842-33c89424de2d.jpg'],
     description: 'A coastal hideaway with wide Pacific views, a fireplace and scenic trails just outside.', amenities: ['Sea view', 'Fireplace', 'Restaurant', 'Wi-Fi']
   },
   {
     id: 'room-13', name: 'Old Town Balcony Room', property: 'Casa Alfama', destination: 'Lisbon', country: 'Portugal', type: 'City hotel room', price: 168, originalPrice: 199, rating: 4.6, reviewCount: 75, guests: 2, beds: '1 double bed',
-    coverImage: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1590490360182-c33d57733427.jpg', gallery: ['/images/travel/photo-1590490360182-c33d57733427.jpg', '/images/travel/photo-1601918774946-25832a4be0d6.jpg', '/images/travel/photo-1616486338812-3dadae4b4ace.jpg'],
     description: 'A bright room with a small balcony in a historic neighbourhood above the Tagus River.', amenities: ['City view', 'Balcony', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-14', name: 'Palm Garden Bungalow', property: 'Coral Sands Stay', destination: 'Phuket', country: 'Thailand', type: 'Beach bungalow', price: 176, originalPrice: 210, rating: 4.7, reviewCount: 103, guests: 3, beds: '1 king bed + sofa bed',
-    coverImage: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1571896349842-33c89424de2d.jpg', gallery: ['/images/travel/photo-1571896349842-33c89424de2d.jpg', '/images/travel/photo-1500375592092-40eb2168fd21.jpg', '/images/travel/photo-1537996194471-e657df975ab4.jpg'],
     description: 'A private bungalow surrounded by palms, a short stroll from the sand and island restaurants.', amenities: ['Sea view', 'Private pool', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-15', name: 'Canal House Suite', property: 'The Nine Streets House', destination: 'Amsterdam', country: 'Netherlands', type: 'City suite', price: 204, originalPrice: 240, rating: 4.7, reviewCount: 132, guests: 2, beds: '1 queen bed',
-    coverImage: 'https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1601918774946-25832a4be0d6.jpg', gallery: ['/images/travel/photo-1601918774946-25832a4be0d6.jpg', '/images/travel/photo-1611892440504-42a792e24d32.jpg', '/images/travel/photo-1618221195710-dd6b41faaea6.jpg'],
     description: 'A relaxed canal-side suite within walking distance of galleries, cafés and the city centre.', amenities: ['Canal view', 'Coffee machine', 'Breakfast included', 'Wi-Fi']
   },
   {
     id: 'room-16', name: 'Vineyard Guest Suite', property: 'Casa da Vinha', destination: 'Douro Valley', country: 'Portugal', type: 'Country house suite', price: 188, originalPrice: 220, rating: 4.9, reviewCount: 48, guests: 2, beds: '1 king bed',
-    coverImage: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85', gallery: ['https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85'],
+    coverImage: '/images/travel/photo-1449158743715-0a90ebb6d2d8.jpg', gallery: ['/images/travel/photo-1449158743715-0a90ebb6d2d8.jpg', '/images/travel/photo-1510798831971-661eb04b3739.jpg', '/images/travel/photo-1600210492486-724fe5c67fb0.jpg'],
     description: 'A countryside guest suite overlooking the Douro hills, with a terrace and vineyard walks nearby.', amenities: ['Vineyard view', 'Private terrace', 'Breakfast included', 'Wi-Fi']
   }
 ]
 
-// Add four sample rooms in each place so the country filter has a useful list.
-// The Unsplash images below are open-source hosted photos and are cropped by CSS.
+// Each destination gets a few sample rooms with photos from the project's image folder.
 const EXTRA_ROOM_PLACES = [
   ['Rome', 'Italy'], ['Barcelona', 'Spain'], ['London', 'United Kingdom'], ['Vienna', 'Austria'], ['Prague', 'Czechia'],
   ['Dubrovnik', 'Croatia'], ['Reykjavik', 'Iceland'], ['Istanbul', 'Turkey'], ['Cairo', 'Egypt'], ['Nairobi', 'Kenya'],
@@ -490,11 +486,11 @@ const ROOM_STYLES = [
   { name: 'Family Residence', type: 'Family apartment', price: 185, beds: '1 queen bed + sofa bed', amenities: ['Kitchen', 'City view', 'Air conditioning', 'Wi-Fi'], photos: ['photo-1611892440504-42a792e24d32', 'photo-1616486338812-3dadae4b4ace', 'photo-1540518614846-7eded433c457'] }
 ]
 
-// Create 100 editable demo room records from the place and room-style lists.
+// Make a set of sample rooms from the destination and room-style lists.
 EXTRA_ROOM_PLACES.forEach(([destination, country], placeIndex) => {
   ROOM_STYLES.forEach((style, styleIndex) => {
     const idNumber = 17 + placeIndex * ROOM_STYLES.length + styleIndex
-    const gallery = style.photos.map(photo => `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=900&h=650&q=80`)
+    const gallery = style.photos.map(photo => `/images/travel/${photo}.jpg`)
     DEFAULT_ROOMS.push({
       id: `room-${idNumber}`,
       name: `${style.name} ${destination}`,
@@ -516,7 +512,7 @@ EXTRA_ROOM_PLACES.forEach(([destination, country], placeIndex) => {
   })
 })
 
-// Default seed bookings for live demonstration and testing
+// A few starter bookings for the account and admin pages.
 const DEFAULT_BOOKINGS = [
   {
     id: 'bkg-101',
@@ -860,9 +856,7 @@ export function addReview(packageId, reviewData) {
   return true
 }
 
-// -----------------------------------------------------------------------------
-// DEMO RESET & DATA PORTABILITY (Essential for Live Presentations)
-// -----------------------------------------------------------------------------
+// Reset, export, and import the browser's demo data.
 
 export function resetToDemoData() {
   localStorage.setItem(KEYS.PACKAGES, JSON.stringify(DEFAULT_PACKAGES))

@@ -1,5 +1,5 @@
 /* Trip banner: use a destination photo already shown in the trip collection. */
-.package-catalog-hero { position: relative; min-height: 340px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 54px max(calc((100% - 1160px) / 2), 24px); color: white; background-color: #293b3c; background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1800&q=85'); background-position: center 48%; background-size: cover; }
+.package-catalog-hero { position: relative; min-height: 340px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 54px max(calc((100% - 1160px) / 2), 24px); color: white; background-color: #293b3c; background-image: url('/images/travel/photo-1516426122078-c23e76319801.jpg'); background-position: center 48%; background-size: cover; }
 /* Keep the heading readable while letting the photo's natural colors show. */
 .package-catalog-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .58), rgba(0, 0, 0, .2)); }
 .package-catalog-hero > * { position: relative; z-index: 1; }
@@ -35,7 +35,7 @@
 .package-rating-option { margin-top: 14px; }
 .package-open-source-photo { position: relative; display: grid; gap: 4px; margin-top: 10px; overflow: hidden; border-radius: 6px; color: white; background: var(--navy); }
 .package-open-source-photo img { display: block; width: 100%; height: 125px; object-fit: cover; }
-.package-open-source-photo span { padding: 1px 10px 0; font: 500 16px Georgia, serif; }
+.package-open-source-photo span { padding: 1px 10px 0; font: 500 16px var(--heading-font); }
 .package-open-source-photo small { padding: 0 10px 10px; color: #dbe8f3; font-size: 8px; line-height: 1.4; }
 .package-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
 .package-empty-results { display: grid; grid-column: 1 / -1; justify-items: start; gap: 8px; padding: 28px; border: 1px solid #dce4ed; border-radius: 8px; color: var(--navy); background: #f8fbff; font-size: 13px; }

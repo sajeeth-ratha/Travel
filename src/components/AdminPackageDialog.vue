@@ -20,7 +20,7 @@ const form = reactive({
   price: props.item?.price ?? '',
   duration: props.item?.duration ?? '',
   departureDates: (props.item?.departureDates || []).join(', '),
-  coverImage: props.item?.coverImage || '',
+  coverImage: props.item?.coverImage || '/images/travel/photo-1516483638261-f4dbaf036963.jpg',
   shortDescription: props.item?.shortDescription || 'A memorable trip planned for you.'
 })
 
@@ -96,7 +96,7 @@ function save() {
         <label>Price in USD<input v-model="form.price" type="number" min="1" step="1" required></label>
         <label>Duration in days<input v-model="form.duration" type="number" min="1" step="1" required></label>
         <label class="full">Departure dates<input v-model="form.departureDates" placeholder="2026-06-15, 2026-07-10"></label>
-        <label class="full">Cover image URL<input v-model="form.coverImage" placeholder="https://…"></label>
+        <label class="full">Cover image path<input v-model="form.coverImage" placeholder="/images/travel/photo-name.jpg"></label>
         <label class="full">Short description<textarea v-model="form.shortDescription" rows="3"></textarea></label>
       </div>
       <p class="admin-edit-error" role="alert">{{ error }}</p>

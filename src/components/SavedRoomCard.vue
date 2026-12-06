@@ -6,7 +6,7 @@ defineProps({
   saved: { type: Boolean, default: false }
 })
 
-defineEmits(['wish'])
+defineEmits(['toggle-wishlist'])
 </script>
 
 <template>
@@ -25,7 +25,7 @@ defineEmits(['wish'])
     </a>
     <div class="card-actions">
       <a class="button small" :href="`room.html?id=${room.id}`">View stay</a>
-      <button class="heart" type="button" @click="$emit('wish')">{{ saved ? '♥ Saved' : '♡ Save' }}</button>
+      <button class="heart" type="button" @click="$emit('toggle-wishlist')">{{ saved ? '♥ Saved' : '♡ Save' }}</button>
     </div>
   </article>
 </template>

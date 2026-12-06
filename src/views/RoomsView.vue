@@ -135,7 +135,7 @@ function onCheckInChange() {
   }
 }
 
-function wish(id) {
+function toggleFavorite(id) {
   toggleSaved(id)
 }
 </script>
@@ -268,7 +268,7 @@ function wish(id) {
             :room="room"
             :search="searchContext"
             :saved="savedIds.includes(room.id)"
-            @wish="wish(room.id)"
+            @toggle-wishlist="toggleFavorite(room.id)"
           />
           <div v-if="!matches.length" class="no-room-results">
             <b>No rooms match these filters.</b>

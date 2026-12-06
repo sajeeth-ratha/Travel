@@ -21,7 +21,7 @@ const form = reactive({
   price: props.item?.price ?? '',
   guests: props.item?.guests ?? 2,
   description: props.item?.description || 'A comfortable room for your stay.',
-  coverImage: props.item?.coverImage || 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+  coverImage: props.item?.coverImage || '/images/travel/photo-1611892440504-42a792e24d32.jpg',
   amenities: (props.item?.amenities || ['Wi-Fi', 'Air conditioning']).join(', '),
   availableFrom: props.item?.availableFrom || '',
   availableTo: props.item?.availableTo || ''
@@ -109,7 +109,7 @@ function save() {
         <label>Country<input v-model="form.country" required placeholder="Greece"></label>
         <label>Price per night in USD<input v-model="form.price" type="number" min="1" step="1" required></label>
         <label>Maximum guests<input v-model="form.guests" type="number" min="1" step="1" required></label>
-        <label class="full">Photo URL<input v-model="form.coverImage" placeholder="https://…"></label>
+        <label class="full">Photo path<input v-model="form.coverImage" placeholder="/images/travel/photo-name.jpg"></label>
         <label class="full">Short room description<textarea v-model="form.description" rows="2"></textarea></label>
         <label class="full">Room features (separate with commas)<input v-model="form.amenities" placeholder="Sea view, Wi-Fi, Breakfast included"></label>
         <label>First available check-in<input v-model="form.availableFrom" type="date"></label>

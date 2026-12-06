@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-// This file starts the Vue screen used by the matching HTML page.
+// Start the account page and load its styles.
 import '../styles/style.css'
 import '../styles/panel.css'
 import { initStorage } from '../lib/data.js'

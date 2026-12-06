@@ -1,1319 +1,612 @@
-/* Account page styles use the colors and type from the shared site theme. */
+/* Account dashboard
+   Flat, neutral, dense. White panels with 1px borders on a grey canvas.
+   Uses your existing --blue, --navy, --light, --body-font variables. */
 
 .ota-account-page {
-  max-width: 1160px;
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --line: #e2e5ea;
+  --line-strong: #cfd4dc;
+  --text: #1d2530;
+  --muted: #667085;
+  --radius: 6px;
+
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 0;
+  align-content: start;
+  max-width: 1240px;
   margin: 0 auto;
-  padding-top: 38px;
-  padding-bottom: 80px;
-  color: var(--navy);
+  padding-top: 28px;
+  padding-bottom: 72px;
+  color: var(--text);
+  font-family: var(--body-font);
 }
 
+body:has(.ota-account-page) { background: var(--bg); }
+
+/* ---------- Page header ---------- */
 .account-title-row {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
-
-.account-eyebrow {
-  color: var(--blue);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
+.account-eyebrow { display: none; }
 .account-title-row h1 {
-  margin: 5px 0 0;
-  color: var(--navy);
-  font: 500 34px/1.15 Georgia, serif;
+  margin: 0;
+  font: 600 22px/1.3 var(--body-font);
+  letter-spacing: -0.01em;
 }
+.account-title-note { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
 .account-signout {
-  padding: 9px 14px;
-  border: 1px solid #c9e2fb;
-  border-radius: 4px;
-  color: var(--blue);
-  background: white;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
 }
+.account-signout:hover { background: var(--bg); }
 
-.account-signout:hover {
-  background: var(--light);
-}
-
+/* ---------- Profile bar ---------- */
 .account-profile-card {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 20px 22px;
-  border: 1px solid #e3e9e6;
-  border-radius: 7px;
-  background: white;
-  box-shadow: 0 4px 18px #193c280b;
-}
-
-.ota-user-identity {
-  display: flex;
-  align-items: center;
   gap: 16px;
-  min-width: 0;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
-
+.ota-user-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .ota-avatar {
   display: grid;
-  width: 60px;
-  height: 60px;
-  flex: 0 0 auto;
   place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  overflow: hidden;
   border-radius: 50%;
-  color: #ffffff;
-  background-color: var(--blue);
-  font: 700 24px/1 var(--heading-font);
-  box-shadow: 0 2px 8px #0085fb26;
+  color: #fff;
+  background: var(--navy);
+  font: 600 18px/1 var(--body-font);
 }
-
-.ota-user-meta {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-
-.ota-user-name {
-  margin: 0;
-  color: var(--navy);
-  font: 500 clamp(24px, 2.8vw, 32px)/1.2 Georgia, serif;
-  letter-spacing: -0.02em;
-}
-
-.ota-user-sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  color: #64746f;
+.ota-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ota-user-meta { display: grid; gap: 2px; min-width: 0; }
+.ota-user-name { margin: 0; font: 600 15px/1.3 var(--body-font); }
+.ota-user-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.ota-profile-link {
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  background: none;
   font-size: 13px;
-}
-
-.ota-user-sub .bullet {
-  color: #cbd5e1;
-}
-
-.ota-tier-label {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border: 1px solid #c9e2fb;
-  border-radius: 12px;
-  color: var(--navy);
-  background-color: var(--light);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.ota-copy-id {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 8px;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  color: #334155;
-  background-color: var(--light);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
+.ota-profile-link:hover { text-decoration: underline; }
+.ota-avatar-message { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
 
-.ota-copy-id:hover {
-  border-color: var(--blue);
-  background-color: var(--light);
-}
-
-.ota-copied-hint {
-  color: #059669;
-  font-weight: 700;
-}
-
-.ota-header-aside {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 0 0 auto;
-}
-
+.ota-header-aside { flex: none; }
 .ota-onekey-card {
   display: grid;
-  gap: 2px;
-  padding: 8px 16px;
-  border: 1px solid #c9e2fb;
-  border-radius: 6px;
-  background-color: var(--light);
+  gap: 1px;
+  min-width: 180px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
+.ota-onekey-card:hover { border-color: var(--line-strong); }
+.ota-onekey-label { color: var(--muted); font-size: 12px; font-weight: 500; }
+.ota-onekey-value { color: var(--text); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ota-onekey-sub { color: var(--muted); font-size: 12px; }
 
-.ota-onekey-card:hover {
-  border-color: var(--blue);
-  background-color: #e4f2ff;
+/* ---------- Sidebar nav ---------- */
+.ota-nav-tabs {
+  grid-column: 1;
+  grid-row: 3 / span 8;
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
-
-.ota-onekey-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--navy);
-  letter-spacing: 0.5px;
+.ota-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
 }
-
-.ota-onekey-value {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--blue);
-  line-height: 1.15;
+.ota-tab-btn:hover { color: var(--text); background: var(--bg); }
+.ota-tab-btn.active { color: var(--text); background: var(--bg); font-weight: 600; box-shadow: inset 2px 0 0 var(--blue); }
+.ota-tab-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
+.ota-tab-btn.active .ota-tab-count { color: #fff; background: var(--navy); }
 
-.ota-onekey-sub {
-  font-size: 11px;
-  color: #64746f;
-}
+/* Everything to the right of the sidebar */
+.account-stats,
+.dashboard-welcome,
+.ota-panel-view { grid-column: 2; min-width: 0; }
 
+/* ---------- KPI strip: one panel, divided cells ---------- */
 .account-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 0 30px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
-
 .account-stat-card {
   display: grid;
-  gap: 5px;
-  min-height: 112px;
-  padding: 16px 18px;
-  border: 1px solid #e3e9e6;
-  border-radius: 6px;
-  background: #fff;
-}
-
-.account-stat-label {
-  color: #667975;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.account-stat-card strong {
-  color: var(--navy);
-  font: 500 25px/1.1 Georgia, serif;
-}
-
-.account-stat-card small {
-  color: #81908c;
-  font-size: 10px;
-}
-
-.dashboard-section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 16px;
-}
-
-.dashboard-section-heading h2 {
-  margin: 0 0 5px;
-  color: var(--navy);
-  font: 500 25px/1.2 Georgia, serif;
-}
-
-.dashboard-section-heading p {
-  margin: 0;
-  color: #71817d;
-  font-size: 12px;
-}
-
-.dashboard-browse-link {
-  padding: 8px 12px;
-  border: 1px solid #c9e2fb;
-  border-radius: 4px;
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* Section tabs */
-.ota-nav-tabs {
-  display: flex;
-  gap: 32px;
-  margin-top: 0;
-  margin-bottom: 22px;
-  border-bottom: 1px solid #e2e8f0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.ota-nav-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.ota-tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 0;
+  gap: 2px;
+  padding: 14px 16px;
   border: 0;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-  color: #64746f;
-  background: transparent;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.15s ease;
+  border-left: 1px solid var(--line);
+  background: none;
 }
+.account-stat-card:first-child { border-left: 0; }
+.account-stat-label { color: var(--muted); font-size: 12px; font-weight: 500; }
+.account-stat-card strong { font: 600 22px/1.2 var(--body-font); font-variant-numeric: tabular-nums; }
+.account-stat-card small { color: var(--muted); font-size: 12px; }
 
-.ota-tab-btn:hover {
-  color: var(--navy);
-}
-
-.ota-tab-btn.active {
-  color: var(--blue);
-  border-bottom-color: var(--blue);
-  font-weight: 700;
-}
-
-.ota-tab-count {
-  display: inline-block;
-  padding: 1px 7px;
-  border-radius: 6px;
-  background-color: #e2e8f0;
-  color: #334155;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.ota-tab-btn.active .ota-tab-count {
-  background-color: #e4f2ff;
-  color: var(--blue);
-}
-
-/* --------------------------------------------------------------------------
-   3. Tab 1: Trips View
-   -------------------------------------------------------------------------- */
-.ota-panel-view {
-  animation: fadeInOTA 0.2s ease-out;
-}
-
-@keyframes fadeInOTA {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.ota-trips-subbar {
+/* ---------- Next booking banner ---------- */
+.dashboard-welcome {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 22px;
-}
-
-.ota-pill-filters {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid #e3e9e6;
-  border-radius: 4px;
-  background-color: var(--light);
-}
-
-.ota-filter-pill {
-  padding: 7px 16px;
-  border: 0;
-  border-radius: 6px;
-  color: #475569;
-  background: transparent;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.ota-filter-pill:hover {
-  color: var(--navy);
-}
-
-.ota-filter-pill.active {
-  color: var(--blue);
-  background-color: #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
-}
-
-/* Reservation cards */
-.ota-trips-list {
-  display: grid;
   gap: 16px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
-
-.ota-reservation-card {
-  display: grid;
-  grid-template-columns: 190px minmax(0, 1fr) 175px;
-  gap: 20px;
-  align-items: start;
-  padding: 20px;
-  border: 1px solid #e3e9e6;
-  border-radius: 7px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.ota-reservation-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-}
-
-.ota-card-media {
-  height: 140px;
+.dashboard-welcome > img {
+  width: 96px;
+  height: 64px;
+  flex: none;
   border-radius: 4px;
-  overflow: hidden;
-  background-color: var(--light);
-}
-
-.ota-card-media img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
 }
+.dashboard-welcome-copy { flex: 1; min-width: 0; }
+.welcome-kicker { color: var(--muted); font-size: 12px; font-weight: 500; }
+.dashboard-welcome-copy h2 { margin: 2px 0; font: 600 16px/1.3 var(--body-font); }
+.dashboard-welcome-copy p { margin: 0; color: var(--muted); font-size: 13px; }
+.welcome-actions { display: flex; gap: 14px; margin-top: 8px; }
+.welcome-actions a { color: var(--blue); font-size: 13px; font-weight: 500; }
+.welcome-actions a:hover { text-decoration: underline; }
+.dashboard-welcome-stamp { display: none; }
 
-.ota-reservation-card:hover .ota-card-media img {
-  transform: scale(1.04);
-}
-
-.ota-card-body {
-  min-width: 0;
-}
-
-.ota-card-header-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-
-.ota-status-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 9px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.ota-status-tag.confirmed {
-  border: 1px solid #c9e2fb;
-  color: #065f46;
-  background-color: var(--light);
-}
-.ota-status-tag.confirmed .status-dot { background-color: #059669; }
-
-.ota-status-tag.pending {
-  border: 1px solid #fde68a;
-  color: #92400e;
-  background-color: #fffbeb;
-}
-.ota-status-tag.pending .status-dot { background-color: #d97706; }
-
-.ota-status-tag.cancelled {
-  border: 1px solid #fecaca;
-  color: #991b1b;
-  background-color: #fef2f2;
-}
-.ota-status-tag.cancelled .status-dot { background-color: #dc2626; }
-
-.ota-itinerary-no {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: #64746f;
-}
-
-.ota-property-name {
-  margin: 4px 0 10px;
-  font: 700 18px/1.3 var(--heading-font);
-}
-
-.ota-property-name a {
-  color: var(--navy);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.ota-property-name a:hover {
-  color: var(--blue);
-}
-
-.ota-stay-specs {
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-  color: #475569;
-}
-
-.ota-spec-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ota-spec-item svg {
-  color: var(--blue);
-  flex-shrink: 0;
-}
-
-.ota-requests {
-  font-size: 12px;
-  color: #64746f;
-  background-color: var(--light);
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid #f1f5f9;
-}
-
-.ota-requests .spec-label {
-  font-weight: 700;
-  color: #334155;
-}
-
-.ota-price-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
-}
-
-.ota-price-total {
-  color: var(--navy);
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.ota-paid-badge {
-  color: #64746f;
-  font-size: 12px;
-}
-
-.ota-savings-tag {
-  color: #059669;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* Card Action Tray */
-.ota-card-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.ota-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 14px;
-  border: 0;
-  border-radius: 4px;
-  color: #ffffff;
-  background-color: var(--blue);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.ota-btn-primary:hover {
-  background-color: var(--navy);
-}
-
-.ota-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  color: var(--navy);
-  background-color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.ota-btn-secondary:hover {
-  border-color: var(--blue);
-  background-color: var(--light);
-}
-
-.ota-btn-link-danger {
-  padding: 4px 8px;
-  border: 0;
-  background: transparent;
-  color: #b91c1c;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-}
-
-.ota-btn-link-danger:hover {
-  color: #dc2626;
-  text-decoration: underline;
-}
-
-.ota-policy-hint {
-  margin: 0;
-  color: #64746f;
-  font-size: 11px;
-  line-height: 1.35;
-  text-align: center;
-}
-
-.ota-policy-hint.ota-warning {
-  color: #b45309;
-}
-
-/* Real OTA Empty State */
-.ota-empty-trips,
-.ota-empty-state {
-  max-width: 620px;
-  margin: 20px auto 0;
-  padding: 44px 28px;
-  border: 1px solid #e3e9e6;
-  border-radius: 12px;
-  background-color: #ffffff;
-  text-align: center;
-}
-
-.ota-empty-icon {
-  display: grid;
-  width: 54px;
-  height: 54px;
-  place-items: center;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  color: var(--blue);
-  background-color: var(--light);
-  border: 1px solid #c9e2fb;
-}
-
-.ota-empty-trips h3,
-.ota-empty-state h3 {
-  margin: 0 0 6px;
-  color: var(--navy);
-  font: 700 20px var(--heading-font);
-}
-
-.ota-empty-trips p,
-.ota-empty-state p {
-  margin: 0 0 20px;
-  color: #64746f;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.ota-empty-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 30px;
-}
-
-.ota-lookup-box {
-  padding-top: 24px;
-  border-top: 1px solid #e2e8f0;
-  text-align: left;
-}
-
-.ota-lookup-box h4 {
-  margin: 0 0 4px;
-  color: var(--navy);
-  font: 700 14px var(--heading-font);
-}
-
-.ota-lookup-box p {
-  margin: 0 0 12px;
-  color: #64746f;
-  font-size: 13px;
-}
-
-.ota-lookup-form {
-  display: flex;
-  gap: 8px;
-}
-
-.ota-lookup-form input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  font-size: 13px;
-  color: var(--navy);
-}
-
-.ota-lookup-form input:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px #0085fb1c;
-}
-
-.ota-lookup-msg {
-  margin-top: 8px;
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* --------------------------------------------------------------------------
-   4. Tab 2: Saved (Wishlist) View
-   -------------------------------------------------------------------------- */
+/* ---------- Section headings ---------- */
+.dashboard-section-heading,
 .ota-view-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
-
-.ota-view-heading h2 {
-  margin: 0 0 4px;
-  color: var(--navy);
-  font: 700 22px var(--heading-font);
-}
-
-.ota-view-heading p {
-  margin: 0;
-  color: #64746f;
-  font-size: 13px;
-}
-
+.dashboard-section-heading h2,
+.ota-view-heading h2 { margin: 0; font: 600 17px/1.3 var(--body-font); }
+.dashboard-section-heading p,
+.ota-view-heading p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.dashboard-browse-link,
 .ota-sublink {
   color: var(--blue);
   font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
+  font-weight: 500;
   white-space: nowrap;
 }
+.dashboard-browse-link:hover,
+.ota-sublink:hover { text-decoration: underline; }
 
-.ota-sublink:hover {
-  text-decoration: underline;
+/* ---------- Segmented filter ---------- */
+.ota-trips-subbar { margin-bottom: 12px; }
+.ota-pill-filters {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
-
-.ota-saved-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-/* Rewards summary */
-.ota-rewards-hero {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.ota-rewards-balance-card {
-  padding: 28px;
-  border: 1px solid #c9e2fb;
-  border-radius: 7px;
-  background-color: var(--light);
-}
-
-.ota-rewards-tag {
-  display: inline-block;
-  color: var(--navy);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-}
-
-.ota-rewards-big-val {
-  margin: 6px 0;
-  color: var(--blue);
-  font: 800 44px/1 var(--heading-font);
-  letter-spacing: -0.03em;
-}
-
-.ota-rewards-currency {
-  margin-bottom: 12px;
-  color: #334155;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.ota-rewards-desc {
-  margin: 0 0 20px;
-  color: #475569;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.ota-rewards-balance-card .ota-btn-primary {
-  width: 100%;
-}
-
-.ota-rewards-tier-card {
-  padding: 28px;
-  border: 1px solid #e3e9e6;
-  border-radius: 7px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
-.ota-tier-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.ota-tier-title {
-  color: var(--navy);
-  font: 700 18px var(--heading-font);
-}
-
-.ota-tier-sub {
-  margin: 2px 0 0;
-  color: #64746f;
-  font-size: 13px;
-}
-
-.ota-tier-badge {
-  padding: 4px 10px;
-  border: 1px solid #c9e2fb;
-  border-radius: 12px;
-  color: var(--navy);
-  background-color: var(--light);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.ota-tier-track {
-  width: 100%;
-  height: 8px;
+.ota-filter-pill {
+  padding: 5px 12px;
+  border: 0;
   border-radius: 4px;
-  background-color: #e2e8f0;
+  color: var(--muted);
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ota-filter-pill:hover { color: var(--text); }
+.ota-filter-pill.active { color: var(--text); background: var(--bg); font-weight: 600; }
+
+/* ---------- Bookings: one bordered list, rows divided by lines ---------- */
+.ota-trips-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
   overflow: hidden;
-  margin-bottom: 22px;
 }
-
-.ota-tier-fill {
-  height: 100%;
-  border-radius: 4px;
-  background-color: var(--blue);
-}
-
-.ota-tier-perks {
+.ota-reservation-card {
   display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ota-tier-perks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: #334155;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.ota-tier-perks li svg {
-  color: var(--blue);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-/* --------------------------------------------------------------------------
-   6. Tab 4: Account Settings View
-   -------------------------------------------------------------------------- */
-.ota-settings-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.ota-card {
-  padding: 24px;
-  border: 1px solid #e3e9e6;
-  border-radius: 7px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
-.ota-card-header {
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #e7eeea;
-}
-
-.ota-card-header h3 {
-  margin: 0 0 4px;
-  color: var(--navy);
-  font: 700 16px var(--heading-font);
-}
-
-.ota-card-header p {
-  margin: 0;
-  color: #64746f;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.ota-form {
-  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 170px;
   gap: 16px;
+  align-items: start;
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
 }
+.ota-reservation-card:first-child { border-top: 0; }
+.ota-card-media { height: 84px; border-radius: 4px; overflow: hidden; background: var(--bg); }
+.ota-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.ota-form-field {
-  display: grid;
+.ota-card-body { min-width: 0; }
+.ota-card-header-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ota-status-tag {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-}
-
-.ota-form-field label {
-  color: #334155;
+  padding: 1px 8px;
+  border-radius: 4px;
   font-size: 12px;
   font-weight: 600;
 }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ota-status-tag.confirmed { color: #0f6b3f; background: #e8f5ee; }
+.ota-status-tag.pending   { color: #8a5a00; background: #fdf3dc; }
+.ota-status-tag.cancelled { color: #a42626; background: #fbeaea; }
+.ota-itinerary-no { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 
-.ota-form-field input,
-.ota-form-field textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  color: var(--navy);
-  background-color: #ffffff;
-  font: inherit;
-  font-size: 13px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
+.ota-property-name { margin: 0 0 6px; font: 600 15px/1.35 var(--body-font); }
+.ota-property-name a { color: var(--text); text-decoration: none; }
+.ota-property-name a:hover { color: var(--blue); text-decoration: underline; }
 
-.ota-form-field input:focus,
-.ota-form-field textarea:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px #0085fb1c;
-}
+.ota-stay-specs { display: grid; gap: 3px; color: var(--muted); font-size: 13px; }
+.ota-spec-item { display: flex; align-items: center; gap: 8px; }
+.ota-spec-item svg { flex: none; color: var(--muted); }
+.ota-requests { font-size: 12px; }
+.ota-requests .spec-label { color: var(--text); font-weight: 600; }
 
-.ota-pw-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
+.ota-price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 10px; }
+.ota-price-total { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ota-paid-badge { color: var(--muted); font-size: 12px; }
+.ota-savings-tag { color: #0f6b3f; font-size: 12px; font-weight: 600; }
 
-.ota-pw-wrap input {
-  padding-right: 42px;
-}
+.ota-card-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.ota-policy-hint { margin: 2px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.ota-policy-hint.ota-warning { color: #8a5a00; }
 
-.ota-pw-toggle {
-  position: absolute;
-  right: 8px;
-  display: flex;
+/* ---------- Buttons ---------- */
+.ota-btn-primary,
+.ota-btn-secondary {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
-  border: 0;
-  background: transparent;
-  color: #64746f;
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
-  border-radius: 4px;
 }
-
-.ota-pw-toggle:hover {
-  color: var(--blue);
-}
-
-.ota-form-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 6px;
-}
-
-.ota-status-msg {
+.ota-btn-primary { border: 1px solid var(--blue); color: #fff; background: var(--blue); }
+.ota-btn-primary:hover { filter: brightness(0.92); }
+.ota-btn-secondary { border: 1px solid var(--line-strong); color: var(--text); background: var(--panel); }
+.ota-btn-secondary:hover { background: var(--bg); }
+.ota-btn-link-danger {
+  padding: 2px 0;
+  border: 0;
+  color: #a42626;
+  background: none;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ota-btn-link-danger:hover { text-decoration: underline; }
+
+.ota-account-page :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Empty states ---------- */
+.ota-empty-trips,
+.ota-empty-state {
+  max-width: 560px;
+  margin: 8px auto 0;
+  padding: 36px 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+}
+.ota-empty-icon { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 12px; color: var(--muted); }
+.ota-empty-trips h3,
+.ota-empty-state h3 { margin: 0 0 4px; font: 600 16px var(--body-font); }
+.ota-empty-trips p,
+.ota-empty-state p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.ota-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+
+.ota-lookup-box { padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+.ota-lookup-box h4 { margin: 0 0 2px; font: 600 14px var(--body-font); }
+.ota-lookup-box p { margin: 0 0 10px; font-size: 13px; }
+.ota-lookup-form { display: flex; gap: 8px; }
+.ota-lookup-form input { flex: 1; }
+.ota-lookup-msg { margin: 8px 0 0; color: var(--text); font-size: 13px; }
+
+/* ---------- Saved grid ---------- */
+.ota-saved-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+/* ---------- Rewards ---------- */
+.ota-rewards-hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ota-rewards-balance-card,
+.ota-rewards-tier-card,
+.ota-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.ota-rewards-tag { color: var(--muted); font-size: 12px; font-weight: 500; }
+.ota-rewards-big-val { margin: 4px 0 2px; font: 600 36px/1.1 var(--body-font); font-variant-numeric: tabular-nums; }
+.ota-rewards-currency { margin-bottom: 10px; color: var(--muted); font-size: 13px; }
+.ota-rewards-desc { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.ota-rewards-balance-card .ota-btn-primary { width: 100%; }
+
+.ota-tier-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ota-tier-title { font: 600 15px var(--body-font); }
+.ota-tier-sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.ota-tier-badge { padding: 2px 8px; border-radius: 4px; background: var(--bg); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ota-tier-perks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ota-tier-perks li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; }
+.ota-tier-perks li svg { flex: none; margin-top: 2px; color: var(--muted); }
+
+/* ---------- Settings ---------- */
+.ota-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.ota-card-header { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ota-card-header h3 { margin: 0 0 2px; font: 600 15px var(--body-font); }
+.ota-card-header p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.ota-form { display: grid; gap: 14px; }
+.ota-form-field { display: grid; gap: 5px; margin-bottom: 0; }
+.ota-form-field label { color: var(--text); font-size: 13px; font-weight: 500; }
+
+.ota-form-field input,
+.ota-form-field textarea,
+.ota-form-field select,
+.ota-lookup-form input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--panel);
+  font: inherit;
+  font-size: 14px;
+}
+.ota-form-field input:focus,
+.ota-form-field textarea:focus,
+.ota-form-field select:focus,
+.ota-lookup-form input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
 }
 
-.ota-status-msg.success {
-  color: #047857;
-}
+.ota-pw-wrap { position: relative; display: flex; align-items: center; }
+.ota-pw-wrap input { padding-right: 38px; }
+.ota-pw-toggle { position: absolute; right: 6px; display: grid; place-items: center; padding: 5px; border: 0; color: var(--muted); background: none; cursor: pointer; }
+.ota-pw-toggle:hover { color: var(--text); }
 
-.ota-status-msg.error {
-  color: #dc2626;
-}
+.ota-form-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.ota-status-msg { font-size: 13px; font-weight: 500; }
+.ota-status-msg.success { color: #0f6b3f; }
+.ota-status-msg.error { color: #a42626; }
 
-/* --------------------------------------------------------------------------
-   7. Dialog Modal
-   -------------------------------------------------------------------------- */
+/* ---------- Dialog ---------- */
 .ota-dialog {
-  width: min(500px, calc(100vw - 32px));
+  width: min(480px, calc(100vw - 32px));
   max-height: min(88vh, 760px);
   overflow-y: auto;
   padding: 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  color: var(--navy);
-  background-color: #ffffff;
-  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: 0 12px 40px rgba(16, 24, 40, 0.18);
 }
+.ota-dialog::backdrop { background: rgba(16, 24, 40, 0.5); }
+.ota-dialog-content { display: grid; gap: 14px; padding: 20px; }
+.ota-dialog-header { display: flex; align-items: center; justify-content: space-between; }
+.ota-dialog-header h2 { margin: 0; font: 600 17px var(--body-font); }
+.ota-dialog-close { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 4px; color: var(--muted); background: none; cursor: pointer; }
+.ota-dialog-close:hover { color: var(--text); background: var(--bg); }
+.ota-dialog-sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.ota-dialog form { display: grid; gap: 14px; }
+.ota-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 
-.ota-dialog::backdrop {
-  background-color: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(2px);
-}
-
-.ota-dialog-content {
-  padding: 24px;
-}
-
-.ota-dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-
-.ota-dialog-header h2 {
-  margin: 0;
-  color: var(--navy);
-  font: 700 20px var(--heading-font);
-}
-
-.ota-dialog-close {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: #64746f;
-  background: transparent;
-  cursor: pointer;
-}
-
-.ota-dialog-close:hover {
-  color: var(--navy);
-  background-color: var(--light);
-}
-
-.ota-dialog-sub {
-  margin: 0 0 18px;
-  color: #64746f;
-  font-size: 13px;
-}
-
-.ota-dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-/* --------------------------------------------------------------------------
-   8. Responsive Design
-   -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .account-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .ota-reservation-card {
-    grid-template-columns: 140px minmax(0, 1fr);
-  }
-
-  .ota-card-actions {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .ota-saved-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .ota-rewards-hero {
-    grid-template-columns: 1fr;
-  }
-
-  .ota-settings-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .ota-account-page {
-    padding-top: 26px;
-    padding-bottom: 48px;
-  }
-
-  .account-title-row h1 {
-    font-size: 29px;
-  }
-
-  .account-profile-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-  }
-
-  .ota-header-aside {
-    width: 100%;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid #f1f5f9;
-  }
-
-  .account-stats {
-    gap: 9px;
-    margin: 12px 0 24px;
-  }
-
-  .account-stat-card {
-    min-height: 98px;
-    padding: 13px;
-  }
-
-  .account-stat-card strong {
-    font-size: 22px;
-  }
-
-  .dashboard-section-heading {
-    align-items: flex-start;
-  }
-
-  .dashboard-section-heading h2 {
-    font-size: 22px;
-  }
-
-  .dashboard-section-heading p {
-    max-width: 260px;
-    line-height: 1.45;
-  }
-
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .ota-account-page { grid-template-columns: minmax(0, 1fr); }
+  .ota-nav-tabs,
+  .account-stats,
+  .dashboard-welcome,
+  .ota-panel-view { grid-column: 1; }
   .ota-nav-tabs {
-    gap: 18px;
+    grid-row: auto;
+    position: static;
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    overflow-x: auto;
   }
-
-  .ota-tab-btn {
-    font-size: 14px;
-  }
-
-  .ota-reservation-card {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .ota-card-media {
-    height: 160px;
-  }
-
-  .ota-card-actions {
-    grid-column: 1;
-    flex-direction: column;
-  }
-
-  .ota-card-actions .ota-btn-primary,
-  .ota-card-actions .ota-btn-secondary {
-    width: 100%;
-  }
-
-  .ota-saved-grid {
-    grid-template-columns: 1fr;
-  }
+  .ota-tab-btn { width: auto; white-space: nowrap; gap: 8px; }
+  .ota-tab-btn.active { box-shadow: inset 0 -2px 0 var(--blue); }
+  .ota-saved-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ota-rewards-hero,
+  .ota-settings-grid { grid-template-columns: 1fr; }
 }
 
-/* On desktop, keep account navigation beside the content like a standard dashboard. */
+@media (max-width: 760px) {
+  .account-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-stat-card:nth-child(3) { border-left: 0; }
+  .account-stat-card:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .ota-reservation-card { grid-template-columns: 96px minmax(0, 1fr); }
+  .ota-card-media { height: 72px; }
+  .ota-card-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+}
+
+@media (max-width: 560px) {
+  .ota-account-page { padding-top: 20px; }
+  .account-profile-card { flex-direction: column; align-items: flex-start; }
+  .ota-header-aside,
+  .ota-onekey-card { width: 100%; }
+  .dashboard-welcome > img { display: none; }
+  .ota-reservation-card { grid-template-columns: 1fr; }
+  .ota-card-media { height: 140px; }
+  .ota-card-actions .ota-btn-primary,
+  .ota-card-actions .ota-btn-secondary { flex: 1; }
+  .ota-saved-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Main account layout follows a simple profile-page structure. */
 .ota-account-page {
   display: grid;
-  grid-template-columns: 226px minmax(0, 1fr);
-  align-content: start;
-  column-gap: 28px;
-  row-gap: 20px;
-  padding-top: 34px;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1320px;
+  padding: 28px 24px 64px;
+  color: #263746;
+  background: #f7f8f9;
 }
 
-.account-title-row,
-.account-profile-card,
-.account-stats,
-.dashboard-welcome {
-  grid-column: 1 / -1;
-  margin: 0;
-}
+body:has(.ota-account-page) { background: #f7f8f9; }
+.account-sidebar { align-self: start; padding: 16px; border: 1px solid #e1e5e9; border-radius: 6px; background: #fff; }
+.account-sidebar-user { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid #edf0f2; }
+.account-sidebar-avatar { display: grid; width: 42px; height: 42px; flex: none; place-items: center; overflow: hidden; border-radius: 5px; color: #fff; background: var(--navy); font-size: 17px; font-weight: 600; }
+.account-sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-sidebar-name { display: grid; min-width: 0; gap: 2px; }
+.account-sidebar-name strong { overflow: hidden; color: #263746; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.account-sidebar-name small { overflow: hidden; color: #78838d; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-heading { margin: 18px 10px 6px; color: #7b858e; font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.ota-nav-tabs { position: static; display: grid; gap: 2px; margin: 0; padding: 0; border: 0; background: transparent; }
+.ota-tab-btn { justify-content: flex-start; padding: 9px 10px; border-radius: 4px; color: #5e6a74; font-size: 13px; }
+.ota-tab-btn:hover { color: #1d2e3b; background: #f4f6f7; }
+.ota-tab-btn.active { color: #263746; background: #f0f2f4; box-shadow: none; }
+.ota-tab-count, .ota-tab-btn.active .ota-tab-count { margin-left: auto; color: #31465a; background: #e3e8ec; }
+.account-sidebar-rewards { display: grid; gap: 4px; margin-top: 18px; padding: 12px; border: 1px solid #e7eaed; border-radius: 5px; background: #fafbfc; }
+.account-sidebar-rewards span { color: #687681; font-size: 11px; }
+.account-sidebar-rewards strong { color: #243746; font-size: 15px; }
+.account-sidebar-rewards button { justify-self: start; padding: 0; border: 0; color: #1673c9; background: none; font-size: 12px; cursor: pointer; }
+.account-sidebar > .account-signout { width: 100%; margin-top: 12px; }
 
-.account-title-row h1 { font-size: clamp(30px, 3vw, 38px); }
-.account-title-note { margin: 5px 0 0; color: #687b8d; font-size: 13px; }
-.account-signout { border-color: #d5e1eb; border-radius: 7px; color: #526a7d; }
+.account-main { min-width: 0; }
+.account-title-row { margin: 0 0 14px; }
+.account-title-row h1 { margin: 0; color: #243746; font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+.account-title-note { margin: 3px 0 0; color: #687681; font-size: 13px; }
+.account-eyebrow { display: block; margin-bottom: 4px; color: #73808b; font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.account-profile-card { display: block; overflow: hidden; margin: 0 0 18px; padding: 0; border: 1px solid #e1e5e9; border-radius: 6px; background: #fff; }
+.account-cover-photo { display: block; width: 100%; height: 154px; object-fit: cover; object-position: center 52%; }
+.account-profile-row { position: relative; display: flex; align-items: center; gap: 14px; min-height: 82px; padding: 0 20px 14px; }
+.ota-avatar { width: 78px; height: 78px; margin-top: -35px; border: 4px solid #fff; border-radius: 50%; color: #fff; background: #315e7b; box-shadow: none; }
+.ota-avatar img { border-radius: 50%; }
+.ota-user-meta { gap: 4px; }
+.ota-user-name { color: #263746; font-size: 18px; font-weight: 600; }
+.ota-user-sub { gap: 9px; color: #697681; font-size: 12px; }
+.ota-profile-link { color: #1673c9; font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
+.account-edit-profile { margin-left: auto; padding: 8px 12px; border: 1px solid #e0e4e8; border-radius: 5px; color: #394b59; background: white; font-size: 12px; }
+.account-edit-profile:hover { background: #f5f7f8; }
+.ota-avatar-message { margin: 0; font-size: 11px; }
 
-.account-profile-card {
-  min-height: 112px;
-  padding: 18px 22px;
-  border-color: #dce7f0;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(7, 52, 95, .05);
-}
-
-.ota-avatar {
-  position: relative;
-  overflow: hidden;
-  border: 2px solid #e0ecf7;
-  color: #fff;
-  background: linear-gradient(145deg, #3f79ad, var(--navy));
-  box-shadow: none;
-}
-.ota-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ota-avatar-edit {
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  color: white;
-  background: var(--navy);
-  cursor: pointer;
-}
-.ota-avatar-edit .material-symbols-outlined { font-size: 13px; }
-.ota-avatar-edit:hover { background: #0069d1; }
-.ota-avatar-edit:focus-visible { outline: 3px solid #9dccff; outline-offset: 2px; }
-.ota-avatar-message { margin: 2px 0 0; color: #456b87; font-size: 10px; }
-.ota-tier-label, .ota-copy-id { border-color: #c9e2fb; border-radius: 999px; color: var(--navy); background: var(--light); }
-.ota-onekey-card { min-width: 225px; border-color: #c9e2fb; border-radius: 9px; background: var(--light); }
-.ota-onekey-card:hover { border-color: var(--blue); background: #e4f2ff; }
-.ota-onekey-value { color: var(--blue); }
-
-.account-stats { gap: 12px; margin: 0; }
-.account-stat-card {
-  position: relative;
-  min-height: 124px;
-  gap: 6px;
-  padding: 17px 18px;
-  border-color: #dce7f0;
-  border-radius: 10px;
-  background: #fff;
-}
-.stat-icon { position: absolute; top: 15px; right: 15px; color: #4f86b5; font-size: 19px; }
-.account-stat-label { color: #607487; font-size: 11px; }
-.account-stat-card strong { color: var(--navy); font-size: 27px; }
-.account-stat-card small { color: #7b8a98; font-size: 10px; }
-
-.dashboard-welcome {
-  position: relative;
-  min-height: 204px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding: 30px clamp(24px, 4vw, 42px);
-  border-radius: 12px;
-  color: white;
-  background: var(--navy);
-  isolation: isolate;
-}
-.dashboard-welcome > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
-.dashboard-welcome::before { position: absolute; z-index: -1; inset: 0; content: ''; background: linear-gradient(90deg, rgba(7, 36, 67, .94), rgba(7, 52, 95, .67) 55%, rgba(7, 52, 95, .12)); }
-.dashboard-welcome-copy { max-width: 560px; }
-.welcome-kicker { color: #e5c999; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; }
-.dashboard-welcome-copy h2 { margin: 9px 0 5px; color: white; font: 500 clamp(25px, 3vw, 34px)/1.15 Georgia, serif; }
-.dashboard-welcome-copy p { margin: 0; color: #e4e9e3; font-size: 12px; }
-.welcome-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 17px; }
-.welcome-actions a { color: #ffdfaa; font-size: 11px; font-weight: 700; }
-.welcome-actions a span { margin-left: 5px; }
-.dashboard-welcome-stamp { position: absolute; right: 30px; bottom: 25px; display: grid; gap: 4px; padding: 11px 14px; border: 1px solid #ffffff74; border-radius: 8px; color: white; background: #082e51b8; backdrop-filter: blur(8px); }
-.dashboard-welcome-stamp span { color: #e5c999; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
-.dashboard-welcome-stamp strong { font: 500 14px Georgia, serif; }
-
-.ota-nav-tabs {
-  grid-column: 1;
-  align-self: start;
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 9px;
-  overflow: visible;
-  border: 1px solid #dce7f0;
-  border-radius: 11px;
-  background: #fff;
-}
-.ota-tab-btn {
-  width: 100%;
-  justify-content: flex-start;
-  padding: 12px 12px;
-  border: 0;
-  border-radius: 7px;
-  margin: 0;
-  color: #697d8f;
-  font-size: 12px;
-  text-align: left;
-}
-.ota-tab-btn > .material-symbols-outlined { color: #7a8fa1; font-size: 17px; }
-.ota-tab-btn.active { color: #0869bd; background: #eaf4ff; font-weight: 700; }
-.ota-tab-btn.active > .material-symbols-outlined { color: var(--blue); }
-.ota-tab-count, .ota-tab-btn.active .ota-tab-count { border-radius: 999px; color: #0869bd; background: #d6eaff; }
-.ota-panel-view { grid-column: 2; min-width: 0; }
-.dashboard-section-heading h2 { color: var(--navy); font-size: 27px; }
-.dashboard-section-heading p { color: #728394; font-size: 12px; }
-.dashboard-browse-link { border-color: #c9e2fb; border-radius: 7px; color: #0869bd; }
-.ota-trips-subbar { border-color: #e1eaf2; }
-.ota-filter-pill { border-color: #d9e3ec; border-radius: 999px; color: #5e7487; background: white; }
-.ota-filter-pill.active { border-color: var(--navy); color: white; background: var(--navy); }
-.ota-reservation-card { border-color: #dce7f0; border-radius: 10px; box-shadow: 0 7px 20px rgba(7, 52, 95, .05); }
-.ota-card-media { overflow: hidden; border-radius: 8px; }
-.ota-btn-primary { border-radius: 7px; color: white; background: var(--blue); }
-.ota-btn-primary:hover { background: #0069d1; }
-.ota-btn-secondary { border-radius: 7px; border-color: #d0dce6; color: #526a7d; }
-.ota-empty-trips, .ota-empty-state { border-color: #dce7f0; border-radius: 11px; background: #fff; }
-.ota-settings-grid .ota-card { border-color: #dce7f0; border-radius: 10px; box-shadow: 0 7px 20px rgba(7, 52, 95, .04); }
+.account-overview-grid { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.35fr); gap: 16px; margin-bottom: 22px; }
+.account-personal-card, .account-activity-card { min-width: 0; padding: 18px; border: 1px solid #e1e5e9; border-radius: 6px; background: #fff; }
+.account-overview-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.account-overview-grid h2 { margin: 0 0 14px; color: #263746; font-size: 17px; font-weight: 600; }
+.account-overview-heading h2 { margin-bottom: 8px; }
+.account-overview-heading button, .account-recent-row button { padding: 0; border: 0; color: #1673c9; background: none; font-size: 12px; cursor: pointer; }
+.account-personal-card dl { margin: 0; }
+.account-personal-card dl > div { padding: 11px 0; border-top: 1px solid #edf0f2; }
+.account-personal-card dt { margin-bottom: 3px; color: #737f89; font-size: 12px; }
+.account-personal-card dd { margin: 0; overflow-wrap: anywhere; color: #33434f; font-size: 13px; }
+.account-activity-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.account-activity-stats > div { display: grid; gap: 5px; align-content: center; min-height: 70px; padding: 10px 12px; border: 1px solid #edf0f2; border-radius: 5px; }
+.account-activity-stats span { color: #6b7781; font-size: 11px; }
+.account-activity-stats strong { color: #263746; font-size: 20px; font-weight: 600; }
+.account-activity-card h3 { margin: 18px 0 5px; color: #263746; font-size: 14px; font-weight: 600; }
+.account-recent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 8px 0; border-top: 1px solid #edf0f2; color: #3a4955; font-size: 12px; }
+.account-recent-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-recent-row small, .account-recent-row a { flex: none; color: #74808a; font-size: 11px; }
+.account-recent-row a { color: #1673c9; }
+.ota-panel-view { grid-column: auto; min-width: 0; }
+.dashboard-section-heading, .ota-view-heading { align-items: center; }
+.dashboard-section-heading h2, .ota-view-heading h2 { color: #263746; font-size: 18px; font-weight: 600; }
+.ota-trips-list, .ota-rewards-balance-card, .ota-rewards-tier-card, .ota-card { box-shadow: none; }
+.ota-trips-list, .ota-reservation-card, .ota-empty-trips, .ota-empty-state, .ota-rewards-balance-card, .ota-rewards-tier-card, .ota-card { border-radius: 6px; }
+.ota-btn-primary { background: var(--blue); box-shadow: none; }
+.ota-btn-primary:hover { transform: none; box-shadow: none; }
+.ota-dialog { border-radius: 6px; }
 
 @media (max-width: 900px) {
-  .ota-account-page { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-  .ota-nav-tabs { grid-column: 1; display: flex; gap: 18px; overflow-x: auto; }
-  .ota-tab-btn { width: auto; }
-  .ota-panel-view { grid-column: 1; }
+  .ota-account-page { grid-template-columns: 1fr; gap: 16px; padding: 22px 18px 52px; }
+  .account-sidebar { order: 2; }
+  .account-main { order: 1; }
+  .account-sidebar-user, .account-sidebar-rewards, .account-sidebar > .account-signout, .account-menu-heading { display: none; }
+  .ota-nav-tabs { display: flex; gap: 3px; overflow-x: auto; }
+  .ota-tab-btn { width: auto; flex: none; white-space: nowrap; }
 }
 
 @media (max-width: 640px) {
-  .dashboard-welcome { min-height: 220px; padding: 24px 20px; }
-  .dashboard-welcome-stamp { right: 14px; bottom: 14px; }
-  .dashboard-welcome-copy { padding-bottom: 38px; }
-  .account-title-note { max-width: 260px; line-height: 1.5; }
-  .ota-avatar { width: 58px; height: 58px; }
+  .ota-account-page { padding: 18px 14px 40px; }
+  .account-cover-photo { height: 110px; }
+  .account-profile-row { flex-wrap: wrap; gap: 10px; padding: 0 14px 14px; }
+  .ota-avatar { width: 66px; height: 66px; margin-top: -28px; }
+  .ota-user-name { font-size: 16px; }
+  .account-edit-profile { margin-left: 0; }
+  .account-overview-grid { grid-template-columns: 1fr; gap: 12px; }
+  .account-personal-card, .account-activity-card { padding: 15px; }
+  .account-activity-stats { gap: 6px; }
+  .account-activity-stats > div { padding: 8px; }
+  .account-activity-stats span { font-size: 10px; }
+  .account-activity-stats strong { font-size: 18px; }
+  .account-recent-row { align-items: flex-start; }
+  .account-recent-row span { white-space: normal; }
+  .ota-nav-tabs { margin: 0; padding: 0; }
+  .ota-tab-btn { padding: 8px 10px; font-size: 12px; }
 }

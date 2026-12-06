@@ -1,17 +1,8 @@
-// Simple demo accounts saved in this browser.
-// This is for a class project only, not for real passwords or payments.
+// Demo accounts and the signed-in user are saved in this browser.
+// This is for the class project; it is not real account security.
 
 const USERS_KEY = 'wanderlust_users'
 const SESSION_KEY = 'wanderlust_signed_in_user'
-
-const DEMO_ADMIN = {
-  id: 'demo-admin',
-  name: 'Wanderlust Admin',
-  email: 'admin@wanderlust.com',
-  password: 'travel123',
-  phone: '+1 555-0192',
-  role: 'admin'
-}
 
 const DEMO_TRAVELER = {
   id: 'demo-traveler',
@@ -23,10 +14,12 @@ const DEMO_TRAVELER = {
 }
 
 export function getUsers() {
+  // Keep the class demo focused on the traveller account.
   const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]')
   let changed = false
-  if (!users.some(user => user.email === DEMO_ADMIN.email)) {
-    users.push(DEMO_ADMIN)
+  const adminIndex = users.findIndex(user => user.id === 'demo-admin' || user.email === 'admin@wanderlust.com')
+  if (adminIndex !== -1) {
+    users.splice(adminIndex, 1)
     changed = true
   }
   if (!users.some(user => user.email === DEMO_TRAVELER.email)) {
@@ -40,18 +33,24 @@ export function getUsers() {
 }
 
 export function getSignedInUser() {
+  // Read the latest profile details so edits show on every page.
   const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
   if (!session) return null
+  if (session.id === 'demo-admin' || session.email === 'admin@wanderlust.com') {
+    localStorage.removeItem(SESSION_KEY)
+    return null
+  }
   const savedUser = getUsers().find(user => user.id === session.id)
   return {
     ...session,
     phone: savedUser?.phone || session.phone || '',
     avatarUrl: savedUser?.avatarUrl || session.avatarUrl || '',
-    role: savedUser?.role || session.role || 'traveler'
+    role: 'traveler'
   }
 }
 
 export function createAccount(name, email, password, phone = '') {
+  // Check the form before storing the new traveler.
   const users = getUsers()
   const cleanEmail = (email || '').trim().toLowerCase()
   const cleanName = (name || '').trim()
@@ -86,6 +85,7 @@ export function createAccount(name, email, password, phone = '') {
 }
 
 export function signIn(email, password) {
+  // Keep only public profile details in the signed-in session.
   const cleanEmail = (email || '').trim().toLowerCase()
   const user = getUsers().find(item => item.email === cleanEmail && item.password === password)
   if (!user) throw new Error('Email or password is not correct.')
@@ -102,30 +102,19 @@ export function signIn(email, password) {
   return safeUser
 }
 
-// Save profile changes (name, email, phone, and optional new password) for the signed-in account in this browser.
-export function updateAccountProfile(userId, nameOrData, maybeEmail, maybePhone, maybePassword) {
+// Save profile edits and refresh the browser session.
+export function updateAccountProfile(userId, profileDetails) {
   const users = getUsers()
   const user = users.find(item => item.id === userId)
   if (!user) throw new Error('Your account could not be found. Please log in again.')
 
-  let cleanName = ''
-  let cleanEmail = ''
+  const cleanName = (profileDetails.name || '').trim()
+  const cleanEmail = (profileDetails.email || '').trim().toLowerCase()
   let cleanPhone = user.phone || ''
   let avatarUrl = user.avatarUrl || ''
-  let newPassword = null
-
-  if (typeof nameOrData === 'object' && nameOrData !== null) {
-    cleanName = (nameOrData.name || '').trim()
-    cleanEmail = (nameOrData.email || '').trim().toLowerCase()
-    if (nameOrData.phone !== undefined) cleanPhone = (nameOrData.phone || '').trim()
-    if (nameOrData.avatarUrl !== undefined) avatarUrl = nameOrData.avatarUrl || ''
-    if (nameOrData.password) newPassword = nameOrData.password
-  } else {
-    cleanName = (nameOrData || '').trim()
-    cleanEmail = (maybeEmail || '').trim().toLowerCase()
-    if (maybePhone !== undefined) cleanPhone = (maybePhone || '').trim()
-    if (maybePassword) newPassword = maybePassword
-  }
+  if (profileDetails.phone !== undefined) cleanPhone = (profileDetails.phone || '').trim()
+  if (profileDetails.avatarUrl !== undefined) avatarUrl = profileDetails.avatarUrl || ''
+  const newPassword = profileDetails.password || ''
 
   if (!cleanName || !cleanEmail) throw new Error('Enter your name and email address.')
   if (users.some(item => item.id !== userId && item.email === cleanEmail)) {
@@ -159,5 +148,5 @@ export function signOut() {
 }
 
 export function getDemoAccounts() {
-  return [DEMO_TRAVELER, DEMO_ADMIN]
+  return [DEMO_TRAVELER]
 }

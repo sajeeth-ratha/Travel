@@ -8,7 +8,7 @@ const props = defineProps({
   saved: { type: Boolean, default: false }
 })
 
-defineEmits(['wish'])
+defineEmits(['toggle-wishlist'])
 
 const detailsUrl = computed(() => {
   const query = new URLSearchParams({ id: props.room.id })
@@ -55,7 +55,7 @@ const availability = computed(() => (props.room.availableFrom || props.room.avai
         :class="{ saved }"
         type="button"
         :aria-label="`${saved ? 'Remove' : 'Save'} ${room.name} ${saved ? 'from' : 'to'} wishlist`"
-        @click="$emit('wish')"
+        @click="$emit('toggle-wishlist')"
       >{{ saved ? '♥' : '♡' }}</button>
       <button class="room-photo-step previous" type="button" :aria-label="`Previous ${room.name} photo`" @click="stepPhoto(-1)">‹</button>
       <button class="room-photo-step next" type="button" :aria-label="`Next ${room.name} photo`" @click="stepPhoto(1)">›</button>

@@ -8,36 +8,48 @@ import { savedIds, toggleSaved } from '../lib/store.js'
 
 const slides = [
   {
-    image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2200&q=90',
+    image: '/images/travel/photo-1506744038136-46273834b3fb.jpg',
+    alt: 'A calm river beneath the mountains at sunset',
+    kicker: 'OPEN LANDSCAPES · YOSEMITE',
+    lines: ['Take the long', 'way outdoors.'],
+    text: 'Follow the river through a wide valley, with mountain air and room to slow down.',
+    cardImage: '/images/travel/photo-1464822759023-fed622ff2c3b.jpg',
+    cardTitle: 'A stay near the mountains',
+    cardNote: '5 days · Nature & trails',
+    linkText: 'Explore the outdoors',
+    query: 'Yosemite'
+  },
+  {
+    image: '/images/travel/photo-1516483638261-f4dbaf036963.jpg',
     alt: 'Colourful homes on the Italian coast',
     kicker: 'A SLOWER KIND OF ESCAPE · ITALY',
     lines: ['Find your place', 'in the sun.'],
     text: 'Coastal villages, long lunches and views worth taking the longer way for.',
-    cardImage: 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=85',
+    cardImage: '/images/travel/photo-1523906834658-6e24ef2386f9.jpg',
     cardTitle: 'The Italian Riviera',
     cardNote: '7 days · Small group',
     linkText: 'Explore the coast',
     query: 'Italy'
   },
   {
-    image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2200&q=90',
+    image: '/images/travel/photo-1493976040374-85c8e12f0c0e.jpg',
     alt: 'Traditional street in Kyoto, Japan',
     kicker: 'CULTURE, AT YOUR OWN PACE · JAPAN',
     lines: ['Take the scenic', 'way through Kyoto.'],
     text: 'Quiet temple paths, small tea houses and a city that rewards curiosity.',
-    cardImage: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85',
+    cardImage: '/images/travel/photo-1493976040374-85c8e12f0c0e.jpg',
     cardTitle: 'Kyoto in bloom',
     cardNote: '9 days · Culture',
     linkText: 'Discover Kyoto',
     query: 'Kyoto'
   },
   {
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90',
+    image: '/images/travel/photo-1507525428034-b723cf961d3e.jpg',
     alt: 'Turquoise water beside a tropical beach',
     kicker: 'A LITTLE MORE BLUE · THE ISLANDS',
     lines: ['Let the days', 'open up.'],
     text: 'Warm water, open skies and room to make the trip your own.',
-    cardImage: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85',
+    cardImage: '/images/travel/photo-1533105079780-92b9be482077.jpg',
     cardTitle: 'Island days await',
     cardNote: '7 days · By the sea',
     linkText: 'See island trips',
@@ -117,7 +129,7 @@ function searchStays() {
   window.location.href = `rooms.html?${params.toString()}`
 }
 
-function wish(id) {
+function toggleFavorite(id) {
   toggleSaved(id)
 }
 
@@ -312,11 +324,11 @@ onBeforeUnmount(() => {
           :key="trip.id"
           :trip="trip"
           :saved="savedIds.includes(trip.id)"
-          @wish="wish(trip.id)"
+          @toggle-wishlist="toggleFavorite(trip.id)"
         />
       </div>
       <section class="discount-banner" aria-labelledby="discount-title">
-        <img class="discount-photo" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" alt="A sunny resort pool surrounded by palm trees" loading="lazy">
+        <img class="discount-photo" src="/images/travel/photo-1571896349842-33c89424de2d.jpg" alt="A sunny resort pool surrounded by palm trees" loading="lazy">
         <div class="discount-copy">
           <div class="eyebrow">A LITTLE SOMETHING FOR YOUR NEXT TRIP</div>
           <h2 id="discount-title">Make your next getaway a little sweeter.</h2>
@@ -334,7 +346,7 @@ onBeforeUnmount(() => {
           <p>Compare package details before you book, keep your reservations together, and come back to your saved places whenever you need a little inspiration. This demo site does not process real payments.</p>
       </section>
       <section class="home-story">
-        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85" alt="Bali rice terraces and tropical greenery" loading="lazy">
+        <img src="/images/travel/photo-1470770841072-f978cf4d019e.jpg" alt="A wooden cabin beside a clear alpine lake" loading="lazy">
         <div class="story-copy">
           <div class="eyebrow">A BETTER WAY TO GET AWAY</div>
           <h2>Good trips leave room for a little surprise.</h2>

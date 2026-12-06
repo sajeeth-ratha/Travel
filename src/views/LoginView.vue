@@ -33,7 +33,7 @@ function finishLogin() {
     window.location.href = nextPage
     return
   }
-  window.location.href = currentUser.value?.role === 'admin' ? 'admin.html' : 'panel.html'
+  window.location.href = 'panel.html'
 }
 
 function submitLogin() {
@@ -154,16 +154,14 @@ onMounted(() => {
 
         <div class="demo-login">
           <div class="demo-login-header">
-            <b>Class Project Demo Accounts</b>
-            <small>Click to auto-fill credentials:</small>
+            <b>Traveller demo account</b>
+            <small>Fill in the example details:</small>
           </div>
           <div class="demo-actions">
-            <button type="button" class="button outline small" @click="fillDemo('alex@example.com')">Alex (Traveler)</button>
-            <button type="button" class="button outline small" @click="fillDemo('admin@wanderlust.com')">Admin</button>
+            <button type="button" class="button outline small" @click="fillDemo('alex@example.com')">Use traveller account</button>
           </div>
           <div class="demo-credentials">
-            <span>Traveler: alex@example.com / travel123</span>
-            <span>Admin: admin@wanderlust.com / travel123</span>
+            <span>Traveller: alex@example.com / travel123</span>
           </div>
         </div>
         <p class="demo-note">Class project demo: account details are stored locally in this browser. Do not use a real password.</p>

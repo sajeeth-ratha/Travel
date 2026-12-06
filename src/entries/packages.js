@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-// This file starts the Vue screen used by the matching HTML page.
+// Start the trip search page and load its styles.
 import '../styles/style.css'
 import '../styles/packages.css'
 import { initStorage } from '../lib/data.js'

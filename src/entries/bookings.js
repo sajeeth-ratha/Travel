@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-// This file starts the Vue screen used by the matching HTML page.
+// Start the bookings page and load its styles.
 import '../styles/style.css'
 import '../styles/bookings.css'
 import { initStorage } from '../lib/data.js'

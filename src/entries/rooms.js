@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-// This file starts the Vue screen used by the matching HTML page.
+// Start the room search page and load its styles.
 import '../styles/style.css'
 import '../styles/rooms.css'
 import { initStorage } from '../lib/data.js'

@@ -11,7 +11,7 @@ const trips = computed(() => getPackages().filter(trip => savedIds.value.include
 const rooms = computed(() => getRooms().filter(room => savedIds.value.includes(room.id)))
 const isEmpty = computed(() => !trips.value.length && !rooms.value.length)
 
-function wish(id) {
+function toggleFavorite(id) {
   toggleSaved(id)
 }
 </script>
@@ -27,14 +27,14 @@ function wish(id) {
         :key="trip.id"
         :trip="trip"
         :saved="true"
-        @wish="wish(trip.id)"
+        @toggle-wishlist="toggleFavorite(trip.id)"
       />
       <SavedRoomCard
         v-for="room in rooms"
         :key="room.id"
         :room="room"
         :saved="true"
-        @wish="wish(room.id)"
+        @toggle-wishlist="toggleFavorite(room.id)"
       />
       <p v-if="isEmpty">Your wishlist is empty. Save a trip you like.</p>
     </div>

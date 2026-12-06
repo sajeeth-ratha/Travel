@@ -21,7 +21,7 @@
   padding: 44px;
   color: white;
   background-color: #0c4a6e;
-  background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85');
+  background-image: url('/images/travel/photo-1470770841072-f978cf4d019e.jpg');
   background-position: center;
   background-size: cover;
 }
@@ -177,7 +177,7 @@
   gap: 2px;
   font-size: 11px;
   color: #475569;
-  font-family: monospace;
+  font-family: var(--body-font);
 }
 .demo-note {
   margin: 12px 0 0;

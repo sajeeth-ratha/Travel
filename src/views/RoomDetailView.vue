@@ -26,7 +26,7 @@ const requestedDates = {
 const checkoutOpen = ref(false)
 const voucher = ref(null)
 
-function wish() {
+function toggleFavorite() {
   if (room) toggleSaved(room.id)
 }
 
@@ -86,7 +86,7 @@ function finishVoucher() {
           </div>
           <p class="room-date-window">{{ dateWindow }}</p>
           <button class="button" @click="checkoutOpen = true">Choose dates <span>→</span></button>
-          <button class="button outline" type="button" @click="wish">{{ saved ? '♥ Saved to wishlist' : '♡ Save this stay' }}</button>
+          <button class="button outline" type="button" @click="toggleFavorite">{{ saved ? '♥ Saved to wishlist' : '♡ Save this stay' }}</button>
           <small class="room-booking-note">Book this room on its own. Demo payment options appear at checkout.</small>
         </aside>
       </div>
