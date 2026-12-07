@@ -35,8 +35,8 @@ button { cursor: pointer; }
   background: #fff;
   box-shadow: 0 4px 18px #173a5607;
 }
-.logo { display: flex; align-items: center; flex: 0 0 auto; height: 62px; }
-.logo img { display: block; width: auto; height: 62px; object-fit: contain; }
+.logo { display: flex; align-items: center; flex: 0 0 auto; height: 46px; }
+.logo img { display: block; width: auto; height: 46px; object-fit: contain; }
 .top .site-nav { display: flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid #e6eef6; border-radius: 999px; background: #f7faff; }
 .site-nav a { position: relative; padding: 10px 15px; border-radius: 999px; color: #40596f; font-size: 12px; font-weight: 700; transition: color .18s ease, background .18s ease, box-shadow .18s ease; }
 .site-nav a:hover { color: #006ecf; background: #eaf4ff; }
@@ -502,7 +502,7 @@ body { font-family: var(--body-font); font-synthesis: none; text-rendering: opti
 /* Tablet layout: fit the menu and cards into a narrower screen. */
 @media (max-width: 780px) {
   .top { flex-wrap: wrap; gap: 14px; }
-  .logo, .logo img { height: 54px; }
+  .logo, .logo img { height: 42px; }
   .top nav { flex-wrap: wrap; gap: 12px; font-size: 12px; }
   .search-fields { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: repeat(2, 1fr); }
@@ -514,7 +514,7 @@ body { font-family: var(--body-font); font-synthesis: none; text-rendering: opti
 /* Phone layout: stack content in one column. */
 @media (max-width: 520px) {
   .top { justify-content: center; }
-  .logo, .logo img { height: 48px; }
+  .logo, .logo img { height: 38px; }
   .top nav { justify-content: center; width: 100%; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 17px; }
   .footer-links { gap: 15px; }

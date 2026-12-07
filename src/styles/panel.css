@@ -602,7 +602,7 @@ body:has(.ota-account-page) { background: #f7f8f9; }
 .voucher-dialog::backdrop { background: rgba(15, 33, 48, .58); }
 .voucher-header { position: relative; gap: 12px; padding-right: 36px; }
 .voucher-header .logo { min-width: 0; }
-.voucher-header .logo img { max-width: 170px; object-fit: contain; }
+.voucher-header .logo img { height: 38px; max-width: 130px; object-fit: contain; }
 .voucher-status-badge { flex: 0 1 auto; min-width: 0; }
 .voucher-close {
   position: absolute;
