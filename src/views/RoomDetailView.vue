@@ -36,7 +36,7 @@ function booked(result) {
 }
 
 function finishVoucher() {
-  window.location.href = 'bookings.html'
+  window.location.href = 'panel.html#trips'
 }
 </script>
 

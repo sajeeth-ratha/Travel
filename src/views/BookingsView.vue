@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import { canCancelBooking, cancelBooking, getBookings } from '../lib/data.js'
@@ -8,6 +8,7 @@ import { bookingDateLabel, bookingTitle, money } from '../lib/ui.js'
 
 const status = ref('All')
 const tabs = ['All', 'Confirmed', 'Pending', 'Cancelled']
+const requestedRef = new URLSearchParams(location.search).get('ref')
 
 const user = currentUser
 const bookings = ref([])
@@ -28,17 +29,23 @@ function cancel(id) {
     return
   }
   if (confirm('Cancel this booking? This will update its status to Cancelled.')) {
-    cancelBooking(id)
+    cancelBooking(id, user.value.id)
     loadBookings()
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (!user.value) {
     location.replace('login.html?next=bookings.html')
     return
   }
   loadBookings()
+  const requestedBooking = bookings.value.find(booking => booking.bookingRef === requestedRef)
+  if (requestedBooking) {
+    status.value = requestedBooking.status
+    await nextTick()
+    document.getElementById('requested-booking')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
 })
 </script>
 
@@ -61,11 +68,18 @@ onMounted(() => {
       >{{ tab }}</button>
     </div>
     <div class="booking-list">
-      <article v-for="booking in visibleBookings" :key="booking.id" class="booking managed-booking">
+      <article
+        v-for="booking in visibleBookings"
+        :id="booking.bookingRef === requestedRef ? 'requested-booking' : undefined"
+        :key="booking.id"
+        class="booking managed-booking"
+        :class="{ 'booking-highlighted': booking.bookingRef === requestedRef }"
+      >
         <div>
           <span class="eyebrow">{{ booking.bookingRef }}</span>
           <h3>{{ bookingTitle(booking) }}</h3>
           <p>{{ booking.customerName }} · {{ bookingDateLabel(booking) }}</p>
+          <small class="booking-payment-status">{{ booking.paymentStatus || 'Payment status unavailable' }}</small>
         </div>
         <div>
           <b>{{ money(booking.totalPrice) }}</b>

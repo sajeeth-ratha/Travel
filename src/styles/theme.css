@@ -1,0 +1,60 @@
+/* Shared visual settings for the travel pages and traveller account pages. */
+:root {
+  --blue: #087fd1;
+  --navy: #103653;
+  --light: #f1f7fb;
+  --orange: #087fd1;
+  --page-text: #263b4d;
+  --page-muted: #6d7d8b;
+  --page-border: #dce5ed;
+  --card-radius: 12px;
+  --control-radius: 7px;
+  --card-shadow: 0 7px 22px rgba(20, 53, 78, .07);
+}
+
+body { color: var(--page-text); }
+.site-nav a:hover { color: var(--blue); }
+.site-nav a[aria-current="page"] { color: var(--navy); }
+.site-nav a#account-link { background: var(--navy); }
+.site-nav a#account-link:hover,
+.site-nav a#account-link[aria-current="page"] { background: var(--blue); }
+
+/* Package and home cards use one border, radius, and shadow. */
+.home-featured .cards .card,
+.package-cards .card,
+.room-wishlist-card { border-color: var(--page-border); border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
+.hotel-result-card { border-color: var(--page-border); border-radius: var(--card-radius); }
+.package-filters,
+.room-description,
+.detail-booking-box,
+.room-booking-box { border-radius: var(--card-radius); }
+
+/* Keep buttons recognizable across search, account, and booking pages. */
+.button,
+.room-result-price a,
+.room-signin-banner a { border-radius: var(--control-radius); }
+.tab { border-radius: var(--control-radius); }
+.booking,
+.managed-booking { border-color: var(--page-border); border-radius: var(--card-radius); }
+.managed-booking h3 { color: var(--page-text); }
+.cancellation-policy { color: var(--page-muted); }
+
+/* Account forms use the same blue focus and muted blue-grey text as checkout. */
+.login-layout { border-color: var(--page-border); box-shadow: var(--card-shadow); }
+.account-card label { color: var(--page-text); }
+.account-card input:focus { border-color: var(--blue); outline-color: #087fd126; }
+.account-card .button { border-radius: var(--control-radius); background: var(--navy); }
+.account-card .button:hover { background: var(--blue); }
+.auth-tab.active { color: var(--navy); }
+.login-redirect-banner,
+.demo-login { border-color: var(--page-border); color: var(--navy); background: var(--light); }
+.banner-icon { background: var(--blue); }
+.demo-login-header b,
+.demo-login-header small { color: var(--navy); }
+
+.page > .cards { gap: 20px; }
+.wishlist-empty { padding: 28px; border: 1px solid var(--page-border); border-radius: var(--card-radius); color: var(--page-muted); background: var(--light); }
+
+@media (max-width: 700px) {
+  .booking { border-radius: 10px; }
+}

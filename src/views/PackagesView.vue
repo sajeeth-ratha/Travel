@@ -55,6 +55,7 @@ const longestTrip = Math.max(...trips.map(trip => Number(trip.duration) || 0))
 const matches = computed(() => {
   const term = search.value.toLowerCase()
   const result = trips.filter(trip => {
+    if (trip.status === 'Unavailable' || trip.available === false) return false
     const text = `${trip.title} ${trip.destination} ${trip.country} ${trip.category} ${trip.continent}`.toLowerCase()
     return text.includes(term)
       && (!region.value || trip.continent === region.value)

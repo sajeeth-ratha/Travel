@@ -7,7 +7,7 @@ import SavedRoomCard from '../components/SavedRoomCard.vue'
 import VoucherDialog from '../components/VoucherDialog.vue'
 import { signOut, updateAccountProfile } from '../lib/account.js'
 import {
-  canCancelBooking, cancelBooking, getBookings, getPackages, getRoomById,
+  canCancelBooking, cancelBooking, getBookings, getPackages, getRoomById, getRoomBookingError,
   getRooms, getPackageById, updateBooking
 } from '../lib/data.js'
 import { currentUser, refreshUser, savedIds, toggleSaved } from '../lib/store.js'
@@ -87,7 +87,7 @@ function loadData() {
   settingsForm.phone = user.value.phone || ''
 }
 
-const accountRole = computed(() => user.value?.role === 'admin' ? 'Administrator' : 'Traveler')
+const accountRole = computed(() => 'Traveler')
 
 const myBookings = computed(() => {
   if (!user.value) return []
@@ -138,8 +138,8 @@ function toggleFavorite(id) {
 }
 
 function viewVoucher(booking) {
-  const item = booking.bookingType === 'room' ? getRoomById(booking.roomId) : getPackageById(booking.packageId)
-  voucher.value = { booking, item }
+  bookingDialog.value?.close()
+  voucher.value = { booking }
 }
 
 function finishVoucher() {
@@ -153,7 +153,7 @@ function cancel(id) {
     return
   }
   if (confirm('Cancel this booking? This will update the status to Canceled and deduct earned loyalty points.')) {
-    cancelBooking(id)
+    cancelBooking(id, user.value.id)
     loadData()
   }
 }
@@ -205,25 +205,38 @@ function saveBookingEdit() {
     bookingMessage.value = 'Check-out must be after check-in.'
     return
   }
-  if (isRoom && room && ((room.availableFrom && editForm.travelDate < room.availableFrom)
-    || (room.availableTo && editForm.checkOutDate > room.availableTo))) {
-    bookingMessage.value = 'Those dates are outside this room’s availability.'
+  if (isRoom && room) {
+    const roomError = getRoomBookingError({
+      roomId: room.id,
+      checkIn: editForm.travelDate,
+      checkOut: editForm.checkOutDate,
+      guests: estimate.guestCount,
+      ignoreBookingId: booking.id
+    })
+    if (roomError) {
+      bookingMessage.value = roomError
+      return
+    }
+  }
+  try {
+    updateBooking(booking.id, {
+      customerName: editForm.customerName.trim(),
+      customerEmail: editForm.customerEmail.trim(),
+      customerPhone: editForm.customerPhone.trim(),
+      specialRequests: editForm.specialRequests.trim(),
+      travelDate: editForm.travelDate,
+      ...(isRoom ? { checkOutDate: editForm.checkOutDate } : {}),
+      adults: estimate.guestCount,
+      basePrice: estimate.basePrice,
+      serviceFee: estimate.serviceFee,
+      totalPrice: estimate.totalPrice,
+      scheduleChangeFee: estimate.scheduleChangeFee,
+      ...(isRoom ? { nights: estimate.nights } : {})
+    }, user.value.id)
+  } catch (error) {
+    bookingMessage.value = error.message
     return
   }
-  updateBooking(booking.id, {
-    customerName: editForm.customerName.trim(),
-    customerEmail: editForm.customerEmail.trim(),
-    customerPhone: editForm.customerPhone.trim(),
-    specialRequests: editForm.specialRequests.trim(),
-    travelDate: editForm.travelDate,
-    ...(isRoom ? { checkOutDate: editForm.checkOutDate } : {}),
-    adults: estimate.guestCount,
-    basePrice: estimate.basePrice,
-    serviceFee: estimate.serviceFee,
-    totalPrice: estimate.totalPrice,
-    scheduleChangeFee: estimate.scheduleChangeFee,
-    ...(isRoom ? { nights: estimate.nights } : {})
-  })
   bookingDialog.value?.close()
   loadData()
 }
@@ -240,7 +253,7 @@ function saveSettingsProfile() {
         customerName: updated.name,
         customerEmail: updated.email,
         customerPhone: updated.phone
-      })
+      }, user.value.id)
     })
     refreshUser()
     settingsProfileStatus.type = 'success'
@@ -340,6 +353,10 @@ function logout() {
 onMounted(() => {
   if (!user.value) {
     window.location.href = 'login.html'
+    return
+  }
+  if (user.value.role === 'admin') {
+    window.location.href = 'admin.html'
     return
   }
   loadData()
@@ -580,7 +597,7 @@ onMounted(() => {
             <button
               type="button"
               class="ota-btn-primary"
-              @click="viewVoucher(booking)"
+              @click.stop="viewVoucher(booking)"
             >
               View receipt &amp; voucher
             </button>
@@ -589,7 +606,7 @@ onMounted(() => {
               <button
                 type="button"
                 class="ota-btn-secondary"
-                @click="openBookingEdit(booking)"
+                @click.stop="openBookingEdit(booking)"
               >
                 Manage booking
               </button>

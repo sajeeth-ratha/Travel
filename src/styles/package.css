@@ -113,12 +113,6 @@
 }
 
 /* Trip checkout follows the grouped form and live summary used for stays. */
-.trip-checkout-dialog { width: min(980px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 28px); overflow: auto; padding: 0; border: 1px solid #dce6ee; border-radius: 15px; color: #243b50; background: #f7fafc; box-shadow: 0 24px 80px #0c263c40; }
-.trip-checkout-dialog::backdrop { background: #102c42a8; backdrop-filter: blur(3px); }
-.trip-checkout-form { display: grid; gap: 0; padding: 26px; }
-.trip-checkout-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 20px; }
-.trip-checkout-header h2 { margin: 6px 0 5px; color: #19384c; font: 700 27px/1.2 var(--heading-font); letter-spacing: -.03em; }
-.trip-checkout-header p { margin: 0; color: #71818a; font-size: 12px; }
 .trip-checkout-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .78fr); align-items: start; gap: 20px; }
 .trip-checkout-fields { display: grid; gap: 13px; min-width: 0; }
 .trip-checkout-fields .checkout-form-group { display: grid; gap: 13px; padding: 17px; border: 1px solid #e1e9ef; border-radius: 10px; background: white; }
@@ -163,15 +157,11 @@
 .trip-summary-assurance { display: flex; align-items: flex-start; gap: 7px; margin-top: 13px; color: #687a87; font-size: 9px; line-height: 1.5; }
 .trip-summary-assurance span { color: #337859; font-weight: 800; }
 @media (max-width: 720px) {
-  .trip-checkout-form { padding: 19px; }
   .trip-checkout-layout { grid-template-columns: 1fr; }
   .trip-checkout-summary { position: static; grid-row: 1; }
   .trip-checkout-summary > img { height: 145px; }
 }
 @media (max-width: 480px) {
-  .trip-checkout-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 11px; }
-  .trip-checkout-form { padding: 14px; }
-  .trip-checkout-header h2 { font-size: 23px; }
   .trip-checkout-fields .checkout-form-group { padding: 14px; }
   .trip-form-grid { grid-template-columns: 1fr; }
   .trip-form-wide { grid-column: 1; }

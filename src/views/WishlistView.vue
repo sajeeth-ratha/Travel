@@ -36,7 +36,7 @@ function toggleFavorite(id) {
         :saved="true"
         @toggle-wishlist="toggleFavorite(room.id)"
       />
-      <p v-if="isEmpty">Your wishlist is empty. Save a trip you like.</p>
+      <p v-if="isEmpty" class="wishlist-empty">Your wishlist is empty. Save a trip or stay you like and it will be waiting here.</p>
     </div>
   </main>
   <SiteFooter />

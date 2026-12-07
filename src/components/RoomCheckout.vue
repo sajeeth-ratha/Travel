@@ -1,9 +1,11 @@
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { createAccount } from '../lib/account.js'
-import { createBooking, getBookings, validatePromoCode } from '../lib/data.js'
+import { createBooking, getBookings, getRoomBookingError, validatePromoCode } from '../lib/data.js'
 import { currentUser, refreshUser } from '../lib/store.js'
 import { getDiscountAmount, getLoyaltyPoints, localDate, money } from '../lib/ui.js'
+import PaymentOptions from './PaymentOptions.vue'
+import CheckoutProgress from './CheckoutProgress.vue'
 
 const props = defineProps({
   room: { type: Object, required: true },
@@ -19,6 +21,7 @@ const promoMessageType = ref('')
 const appliedPromo = ref(null)
 const useRewards = ref(false)
 const section = ref(null)
+const step = ref(1)
 
 const user = computed(() => currentUser.value)
 const availablePoints = computed(() => {
@@ -46,8 +49,6 @@ const checkOutMin = computed(() => {
   next.setDate(next.getDate() + 1)
   return localDate(next)
 })
-const checkOutMax = computed(() => props.room.availableTo || '')
-
 const form = reactive({
   name: currentUser.value?.name || '',
   email: currentUser.value?.email || '',
@@ -61,16 +62,11 @@ const form = reactive({
       ? Number(props.requestedDates.guests)
       : 1
   ),
-  paymentMethod: 'Card',
-  cardholder: currentUser.value?.name || '',
-  cardNumber: '',
-  cardExpiry: '',
-  cardCvc: '',
+  paymentMethod: 'Demo card',
   promoCode: ''
 })
 
 const showPassword = computed(() => form.createAccount)
-const showCardFields = computed(() => form.paymentMethod === 'Card')
 
 const nights = computed(() => {
   if (!form.checkIn || !form.checkOut) return 0
@@ -106,26 +102,48 @@ watch(() => form.checkIn, value => {
 
 onMounted(() => section.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 
-function autofillCard() {
-  form.cardholder = form.name.trim() || currentUser.value?.name || 'Alex Morgan'
-  form.cardNumber = '4242 4242 4242 4242'
-  form.cardExpiry = '12/28'
-  form.cardCvc = '123'
-  form.paymentMethod = 'Card'
+function moveTo(nextStep) {
+  if (nextStep < step.value || nextStep === step.value) {
+    step.value = nextStep
+    error.value = ''
+  }
 }
 
-function formatCardNumber() {
-  const digits = form.cardNumber.replace(/\D/g, '').slice(0, 19)
-  form.cardNumber = digits.replace(/(.{4})/g, '$1 ').trim()
-}
+function continueCheckout() {
+  error.value = ''
 
-function formatExpiry() {
-  const digits = form.cardExpiry.replace(/\D/g, '').slice(0, 4)
-  form.cardExpiry = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits
-}
+  if (step.value === 1) {
+    const roomError = getRoomBookingError({
+      roomId: props.room.id,
+      checkIn: form.checkIn,
+      checkOut: form.checkOut,
+      guests: Number(form.adults)
+    })
+    if (roomError) {
+      error.value = roomError
+      return
+    }
+    step.value = 2
+  } else if (step.value === 2) {
+    if (!currentUser.value && !form.createAccount) {
+      error.value = 'Please log in or create a traveller account before continuing.'
+      return
+    }
+    if (!form.name.trim() || !form.email.trim()) {
+      error.value = 'Enter your name and email address to continue.'
+      return
+    }
+    if (!currentUser.value && form.password.length < 6) {
+      error.value = 'Choose a password with at least 6 characters to create your account.'
+      return
+    }
+    step.value = 3
+  } else {
+    submit()
+    return
+  }
 
-function formatCvc() {
-  form.cardCvc = form.cardCvc.replace(/\D/g, '').slice(0, 4)
+  section.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function applyPromo() {
@@ -136,32 +154,16 @@ function applyPromo() {
   promoMessageType.value = appliedPromo.value ? 'success' : 'error'
 }
 
-function validCard() {
-  const digits = form.cardNumber.replace(/\D/g, '')
-  const expiryMatch = form.cardExpiry.match(/^(\d{2})\/(\d{2})$/)
-  const expiryMonth = expiryMatch ? Number(expiryMatch[1]) : 0
-  const expiryYear = expiryMatch ? 2000 + Number(expiryMatch[2]) : 0
-  const now = new Date()
-  const expiryIsPast = expiryMatch && (expiryYear < now.getFullYear()
-    || (expiryYear === now.getFullYear() && expiryMonth < now.getMonth() + 1))
-  return Boolean(form.cardholder.trim())
-    && digits.length >= 13 && digits.length <= 19
-    && expiryMatch && expiryMonth >= 1 && expiryMonth <= 12 && !expiryIsPast
-    && form.cardCvc.length >= 3
-}
-
 async function submit() {
   error.value = ''
-  if (form.checkIn < checkInMin.value || !totals.value.nights || totals.value.nights < 1) {
-    error.value = 'Choose valid check-in and check-out dates.'
-    return
-  }
-  if (props.room.availableTo && form.checkOut > props.room.availableTo) {
-    error.value = 'Choose a check-out date within this room’s availability.'
-    return
-  }
-  if (!form.adults || Number(form.adults) > Number(props.room.guests)) {
-    error.value = `This room allows up to ${props.room.guests} guests.`
+  const roomError = getRoomBookingError({
+    roomId: props.room.id,
+    checkIn: form.checkIn,
+    checkOut: form.checkOut,
+    guests: Number(form.adults)
+  })
+  if (roomError) {
+    error.value = roomError
     return
   }
 
@@ -179,11 +181,6 @@ async function submit() {
     }
   }
 
-  if (form.paymentMethod === 'Card' && !validCard()) {
-    error.value = 'Please check the cardholder name, card number, expiration date, and CVC (or click Autofill Demo Card).'
-    return
-  }
-
   if (!accountUser) {
     try {
       accountUser = createAccount(form.name.trim(), form.email.trim().toLowerCase(), form.password, form.phone.trim())
@@ -196,40 +193,41 @@ async function submit() {
   }
 
   paying.value = true
-  await new Promise(resolve => setTimeout(resolve, 800))
-
-  const cardDigits = form.cardNumber.replace(/\D/g, '')
-  const booking = createBooking({
-    bookingType: 'room',
-    roomId: props.room.id,
-    packageId: '',
-    packageTitle: `${props.room.name} · ${props.room.property}`,
-    roomName: props.room.name,
-    customerName: form.name.trim(),
-    customerEmail: form.email.trim().toLowerCase(),
-    customerPhone: form.phone.trim(),
-    userId: accountUser.id,
-    travelDate: form.checkIn,
-    checkOutDate: form.checkOut,
-    nights: totals.value.nights,
-    adults: Number(form.adults),
-    children: 0,
-    basePrice: props.room.price,
-    totalPrice: totals.value.total,
-    discountAmount: totals.value.promoDiscount + totals.value.pointsDiscount,
-    promoDiscountAmount: totals.value.promoDiscount,
-    pointsUsed: totals.value.pointsUsed,
-    pointsEarned: Math.floor(totals.value.total / 10),
-    pointsDiscountAmount: totals.value.pointsDiscount,
-    promoCode: appliedPromo.value?.code || '',
-    paymentMethod: form.paymentMethod === 'Card' ? `Demo Card ending in ${cardDigits.slice(-4)}` : form.paymentMethod,
-    paymentStatus: form.paymentMethod === 'Card'
-      ? 'Demo payment approved'
-      : form.paymentMethod === 'Digital Wallet' ? 'Digital wallet authorized' : 'Pay at agency'
-  })
-
-  paying.value = false
-  emit('booked', { booking, isNewAccount })
+  if (form.paymentMethod === 'Demo card') {
+    await new Promise(resolve => setTimeout(resolve, 350))
+  }
+  try {
+    const booking = createBooking({
+      bookingType: 'room',
+      roomId: props.room.id,
+      packageId: '',
+      packageTitle: `${props.room.name} · ${props.room.property}`,
+      roomName: props.room.name,
+      customerName: form.name.trim(),
+      customerEmail: form.email.trim().toLowerCase(),
+      customerPhone: form.phone.trim(),
+      userId: accountUser.id,
+      travelDate: form.checkIn,
+      checkOutDate: form.checkOut,
+      nights: totals.value.nights,
+      adults: Number(form.adults),
+      children: 0,
+      totalPrice: totals.value.total,
+      discountAmount: totals.value.promoDiscount + totals.value.pointsDiscount,
+      promoDiscountAmount: totals.value.promoDiscount,
+      pointsUsed: totals.value.pointsUsed,
+      pointsEarned: Math.floor(totals.value.total / 10),
+      pointsDiscountAmount: totals.value.pointsDiscount,
+      promoCode: appliedPromo.value?.code || '',
+      paymentMethod: form.paymentMethod,
+      paymentStatus: form.paymentMethod === 'Demo card' ? 'Demo payment approved' : 'Payment pending'
+    })
+    paying.value = false
+    emit('booked', { booking, isNewAccount })
+  } catch (err) {
+    paying.value = false
+    error.value = err.message
+  }
 }
 </script>
 
@@ -244,8 +242,27 @@ async function submit() {
       <button type="button" class="room-checkout-close" aria-label="Close booking form" @click="$emit('close')">×</button>
     </div>
 
-    <div class="room-checkout-layout">
-      <form @submit.prevent="submit">
+    <CheckoutProgress :step="step" @change="moveTo" />
+    <div class="room-checkout-layout booking-checkout-columns">
+      <form class="booking-checkout-fields" @submit.prevent="continueCheckout">
+        <section v-if="step === 1" class="checkout-form-group">
+          <h3>Choose your dates</h3>
+          <div class="room-form-grid">
+            <label>Check-in
+              <input v-model="form.checkIn" type="date" :min="checkInMin" :max="room.availableTo || undefined" required>
+            </label>
+            <label>Check-out
+              <input v-model="form.checkOut" type="date" :min="checkOutMin" required>
+            </label>
+            <label>Guests
+              <select v-model="form.adults">
+                <option v-for="count in room.guests" :key="count">{{ count }}</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <template v-else-if="step === 2">
         <section class="checkout-form-group">
           <h3>Guest details</h3>
           <div v-if="user" class="checkout-user-banner signed-in" style="margin-bottom:12px;">
@@ -280,7 +297,7 @@ async function submit() {
             <div v-if="showPassword">
               <label>Account password (at least 6 characters)
                 <div class="password-input-wrap">
-                  <input v-model="form.password" type="password" minlength="6" placeholder="Choose a password">
+                  <input v-model="form.password" type="password" minlength="6" :required="form.createAccount" placeholder="Choose a password">
                 </div>
               </label>
             </div>
@@ -288,87 +305,62 @@ async function submit() {
         </section>
 
         <section class="checkout-form-group">
-          <h3>Dates and guests</h3>
-          <div class="room-form-grid">
-            <label>Check-in
-              <input v-model="form.checkIn" type="date" :min="checkInMin" :max="room.availableTo || undefined" required>
-            </label>
-            <label>Check-out
-              <input v-model="form.checkOut" type="date" :min="checkOutMin" :max="checkOutMax || undefined" required>
-            </label>
-            <label>Guests
-              <select v-model="form.adults">
-                <option v-for="count in room.guests" :key="count">{{ count }}</option>
-              </select>
-            </label>
-            <label>Payment method
-              <select v-model="form.paymentMethod">
-                <option value="Card">Credit or debit card (Simulated)</option>
-                <option value="Pay at agency">Pay at agency / On arrival</option>
-                <option value="Digital Wallet">Digital Wallet / Mock 1-Click</option>
-              </select>
-            </label>
+          <h3>Payment method</h3>
+          <PaymentOptions v-model="form.paymentMethod" />
+          <p class="payment-note">This is a demo booking. No real payment is taken.</p>
+        </section>
+        </template>
+
+        <section v-else class="checkout-form-group">
+          <h3>Review your stay</h3>
+          <div class="trip-review-row"><span>Check-in</span><b>{{ form.checkIn }}</b></div>
+          <div class="trip-review-row"><span>Check-out</span><b>{{ form.checkOut }}</b></div>
+          <div class="trip-review-row"><span>Guests</span><b>{{ form.adults }} {{ Number(form.adults) === 1 ? 'guest' : 'guests' }}</b></div>
+          <div class="trip-review-row"><span>Guest name</span><b>{{ form.name }}</b></div>
+          <div class="trip-review-row"><span>Payment</span><b>{{ form.paymentMethod === 'Demo card' ? 'Demo card' : 'Pay at agency' }}</b></div>
+        </section>
+
+        <section v-if="step === 3" class="checkout-form-group">
+          <h3>Offers and rewards</h3>
+          <div class="promo-row">
+            <label>Discount code<input v-model="form.promoCode" placeholder="Try WELCOME10 or SUMMER2026"></label>
+            <button class="button outline" type="button" @click="applyPromo">Apply</button>
           </div>
+          <p class="promo-message" :class="promoMessageType" aria-live="polite">{{ promoMessage }}</p>
+          <label class="reward-choice">
+            <input v-model="useRewards" type="checkbox" :disabled="!availablePoints">
+            <span>
+              <b>Use reward points</b>
+              <small>{{ availablePoints.toLocaleString() }} points available · 1 point = $0.10</small>
+            </span>
+          </label>
         </section>
-
-        <section class="checkout-form-group">
-          <h3>Payment details</h3>
-          <template v-if="showCardFields">
-            <div class="demo-card-helper" style="margin-bottom:10px;">
-              <button type="button" class="button outline small" @click="autofillCard">Autofill Demo Card</button>
-              <span class="card-hint">4242 •••• •••• 4242 · 12/28 · 123</span>
-            </div>
-            <div class="room-form-grid">
-              <label>Cardholder name<input v-model="form.cardholder" autocomplete="cc-name" placeholder="Name on card"></label>
-              <label class="card-number-field">Card number
-                <input v-model="form.cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="23" @input="formatCardNumber">
-              </label>
-              <label>Expiration date
-                <input v-model="form.cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" @input="formatExpiry">
-              </label>
-              <label>Security code
-                <input v-model="form.cardCvc" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" @input="formatCvc">
-              </label>
-            </div>
-          </template>
-          <p class="payment-note">Class Project Simulation: No real payment or banking transaction is processed.</p>
-        </section>
-
-        <div class="promo-row">
-          <label>Discount code<input v-model="form.promoCode" placeholder="Try WELCOME10 or SUMMER2026"></label>
-          <button class="button outline" type="button" @click="applyPromo">Apply</button>
-        </div>
-        <p class="promo-message" :class="promoMessageType" aria-live="polite">{{ promoMessage }}</p>
-
-        <label class="reward-choice">
-          <input v-model="useRewards" type="checkbox" :disabled="!availablePoints">
-          <span>
-            <b>Use reward points</b>
-            <small>{{ availablePoints.toLocaleString() }} points available · 1 point = $0.10</small>
-          </span>
-        </label>
 
         <p class="account-message" aria-live="polite">{{ error }}</p>
         <button class="button" type="submit" :disabled="paying">
-          {{ paying ? 'Authorizing simulated payment…' : 'Confirm & Pay (Demo)' }}
+          <template v-if="step < 3">Continue to {{ step === 1 ? 'guest details & payment' : 'confirmation' }} <span aria-hidden="true">→</span></template>
+          <template v-else>{{ paying ? (form.paymentMethod === 'Demo card' ? 'Recording demo payment…' : 'Saving your booking…') : 'Confirm booking · ' + money(totals.total) }}</template>
         </button>
+        <button v-if="step > 1" class="checkout-back-button" type="button" @click="moveTo(step - 1)">← Back</button>
       </form>
 
-      <aside class="room-checkout-summary">
+      <aside class="room-checkout-summary booking-summary">
         <img :src="room.coverImage" :alt="room.name">
-        <span class="summary-kicker">YOUR STAY</span>
-        <h3>{{ room.name }}</h3>
-        <p>{{ room.property }} · {{ room.destination }}</p>
-        <div class="summary-nightly">
-          <strong>{{ money(room.price) }}</strong>
-          <span>per night</span>
-        </div>
-        <div class="checkout-summary">
-          <div><span>Stay subtotal</span><b>{{ money(totals.subtotal) }}</b></div>
-          <div><span>Length of stay</span><b>{{ totals.nights }} {{ totals.nights === 1 ? 'night' : 'nights' }}</b></div>
-          <div v-if="totals.promoDiscount"><span>Promo discount</span><b>−{{ money(totals.promoDiscount) }}</b></div>
-          <div v-if="totals.pointsDiscount"><span>Rewards discount</span><b>−{{ money(totals.pointsDiscount) }}</b></div>
-          <div class="checkout-total-row"><strong>Total</strong><b>{{ money(totals.total) }}</b></div>
+        <div class="booking-summary-content">
+          <span class="summary-kicker">YOUR STAY</span>
+          <h3>{{ room.name }}</h3>
+          <p>{{ room.property }} · {{ room.destination }}</p>
+          <div class="summary-nightly">
+            <strong>{{ money(room.price) }}</strong>
+            <span>per night</span>
+          </div>
+          <div class="checkout-summary">
+            <div><span>Stay subtotal</span><b>{{ money(totals.subtotal) }}</b></div>
+            <div><span>Length of stay</span><b>{{ totals.nights }} {{ totals.nights === 1 ? 'night' : 'nights' }}</b></div>
+            <div v-if="totals.promoDiscount"><span>Promo discount</span><b>−{{ money(totals.promoDiscount) }}</b></div>
+            <div v-if="totals.pointsDiscount"><span>Rewards discount</span><b>−{{ money(totals.pointsDiscount) }}</b></div>
+            <div class="checkout-total-row"><strong>Total</strong><b>{{ money(totals.total) }}</b></div>
+          </div>
         </div>
       </aside>
     </div>

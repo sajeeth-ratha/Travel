@@ -47,6 +47,7 @@ const matches = computed(() => {
   const selectedAmenities = amenities.value.map(item => item.toLowerCase())
 
   const result = rooms.filter(room => {
+    if (room.status === 'Unavailable' || room.available === false) return false
     const roomText = `${room.name} ${room.property} ${room.destination} ${room.country} ${room.type}`.toLowerCase()
     const type = room.type.toLowerCase()
     const isRoomType = roomType.value === 'all'

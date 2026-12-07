@@ -47,7 +47,7 @@ const DEFAULT_PACKAGES = [
       { day: 6, title: 'Leisure Day & Traditional Cooking Class', description: 'Free morning for boutique shopping. In the afternoon, learn to cook authentic Greek tomato fritters and moussaka with a local chef.' },
       { day: 7, title: 'Farewell Aegean Breakfast & Departure', description: 'Enjoy your final sunrise breakfast overlooking the sparkling Aegean before your transfer to the airport.' }
     ],
-    departureDates: ['2026-06-15', '2026-07-10', '2026-08-05', '2026-09-12']
+    departureDates: ['2027-03-15', '2027-05-10', '2027-08-05', '2027-09-12']
   },
   {
     id: 'pkg-2',
@@ -95,7 +95,7 @@ const DEFAULT_PACKAGES = [
       { day: 8, title: 'Zen Meditation & Philosopher’s Path', description: 'Practice guided Zazen meditation with a Buddhist monk, followed by a quiet walk along the Philosopher’s Path.' },
       { day: 9, title: 'Sayonara Breakfast & Return Transfer', description: 'Enjoy a peaceful morning tea ceremony before departure to the train station.' }
     ],
-    departureDates: ['2026-05-20', '2026-06-18', '2026-10-10', '2026-11-05']
+    departureDates: ['2027-05-20', '2027-06-18', '2027-10-10', '2027-11-05']
   },
   {
     id: 'pkg-3',
@@ -142,7 +142,7 @@ const DEFAULT_PACKAGES = [
       { day: 7, title: 'Five Lakes Alpine Hike & Fondue Evening', description: 'Hike past alpine lakes reflecting the Matterhorn, followed by a farewell Swiss cheese fondue feast.' },
       { day: 8, title: 'Zermatt Departure to Zurich Airport', description: 'Scenic return train transfer to Zurich for outbound flights.' }
     ],
-    departureDates: ['2026-07-01', '2026-07-22', '2026-08-15', '2026-09-02']
+    departureDates: ['2027-04-01', '2027-07-22', '2027-08-15', '2027-09-02']
   },
   {
     id: 'pkg-4',
@@ -187,7 +187,7 @@ const DEFAULT_PACKAGES = [
       { day: 5, title: 'Ngorongoro Crater Conservation Area', description: 'Descend 600 meters into the volcanic caldera floor, home to over 25,000 large mammals and rare black rhinos.' },
       { day: 6, title: 'Maasai Cultural Village & Departure to Kilimanjaro', description: 'Learn traditional singing and survival techniques with Maasai elders before departure transfer.' }
     ],
-    departureDates: ['2026-06-10', '2026-07-15', '2026-08-20', '2026-09-25']
+    departureDates: ['2027-06-10', '2027-07-15', '2027-08-20', '2027-09-25']
   },
   {
     id: 'pkg-5',
@@ -234,7 +234,7 @@ const DEFAULT_PACKAGES = [
       { day: 7, title: 'Uluwatu Sunset Temple & Fire Dance', description: 'Perched 70 meters above crashing surf, watch the hypnotic Kecak fire dance performance at dusk.' },
       { day: 8, title: 'Tropical Farewell & Airport Transfer', description: 'Final beachside coconut brunch before your transfer to Denpasar International Airport.' }
     ],
-    departureDates: ['2026-05-10', '2026-06-05', '2026-07-12', '2026-09-08']
+    departureDates: ['2027-05-10', '2027-06-05', '2027-07-12', '2027-09-08']
   },
   {
     id: 'pkg-6',
@@ -280,7 +280,7 @@ const DEFAULT_PACKAGES = [
       { day: 6, title: 'Path of the Gods (Sentiero degli Dei) Hike', description: 'Gentle panoramic trek along historic mountain paths offering staggering coastal views.' },
       { day: 7, title: 'Arrivederci Breakfast & Naples Transfer', description: 'Savor fresh espresso and pastries before your return transfer to Naples airport or train station.' }
     ],
-    departureDates: ['2026-06-01', '2026-06-25', '2026-09-05', '2026-09-20']
+    departureDates: ['2027-06-01', '2027-06-25', '2027-09-05', '2027-09-20']
   },
   {
     id: 'pkg-7',
@@ -325,7 +325,7 @@ const DEFAULT_PACKAGES = [
       { day: 5, title: 'Jökulsárlón Glacier Lagoon & Blue Lagoon Soak', description: 'Watch icebergs drift to the ocean, then relax in the healing waters of the mineral-rich Blue Lagoon.' },
       { day: 6, title: 'Reykjavik Architecture Stroll & Airport Farewell', description: 'Morning tour of Hallgrimskirkja and Harpa Concert Hall before departing to Keflavik Airport.' }
     ],
-    departureDates: ['2026-10-15', '2026-11-10', '2026-12-05', '2026-02-14']
+    departureDates: ['2027-02-14', '2027-10-15', '2027-11-10', '2027-12-05']
   },
   {
     id: 'pkg-8',
@@ -371,7 +371,7 @@ const DEFAULT_PACKAGES = [
       { day: 6, title: 'Sunrise Over Machu Picchu & Return to Cusco', description: 'Catch early morning mist lifting over Huayna Picchu before scenic return train journey to Cusco.' },
       { day: 7, title: 'Farewell Andean Breakfast & Departure', description: 'Transfer to Alejandro Velasco Astete International Airport for your connection home.' }
     ],
-    departureDates: ['2026-06-08', '2026-07-14', '2026-08-18', '2026-09-22']
+    departureDates: ['2027-06-08', '2027-07-14', '2027-08-18', '2027-09-22']
   }
 ]
 
@@ -512,7 +512,7 @@ EXTRA_ROOM_PLACES.forEach(([destination, country], placeIndex) => {
   })
 })
 
-// A few starter bookings for the account and admin pages.
+// A few starter bookings for the traveller account pages.
 const DEFAULT_BOOKINGS = [
   {
     id: 'bkg-101',
@@ -582,6 +582,7 @@ const DEFAULT_BOOKINGS = [
 // Default active promo codes
 const PROMO_CODES = [
   { code: 'SUMMER2026', type: 'percent', value: 15, description: '15% Off Summer Escapes' },
+  { code: 'SUMMER2027', type: 'percent', value: 15, description: '15% Off Summer Escapes' },
   { code: 'WELCOME10', type: 'percent', value: 10, description: '10% Welcome Discount for New Travelers' },
   { code: 'EXPLORE50', type: 'fixed', value: 50, description: '$50 Instant Credit' }
 ]
@@ -614,11 +615,28 @@ export function initStorage() {
       console.error('Error refreshing Kyoto package photos', e)
     }
   }
+  // Move expired built-in departure dates forward without replacing dates edited by the user.
+  if (localStorage.getItem('wanderlust_departures_version') !== '2027-1') {
+    try {
+      const savedPackages = JSON.parse(localStorage.getItem(KEYS.PACKAGES)) || []
+      const today = todayString()
+      const updatedPackages = savedPackages.map(pkg => {
+        const starter = DEFAULT_PACKAGES.find(item => item.id === pkg.id)
+        const dates = Array.isArray(pkg.departureDates) ? pkg.departureDates : []
+        const onlyOldDates = dates.length === 0 || dates.every(date => date < today)
+        return starter && onlyOldDates ? { ...pkg, departureDates: starter.departureDates } : pkg
+      })
+      localStorage.setItem(KEYS.PACKAGES, JSON.stringify(updatedPackages))
+      localStorage.setItem('wanderlust_departures_version', '2027-1')
+    } catch (error) {
+      console.error('Could not update sample departure dates', error)
+    }
+  }
   if (!localStorage.getItem(KEYS.ROOMS)) {
     localStorage.setItem(KEYS.ROOMS, JSON.stringify(DEFAULT_ROOMS))
   }
   // Add the new destination examples once for returning visitors without
-  // replacing rooms they have edited in the admin page.
+  // replacing rooms they have edited.
   if (localStorage.getItem('wanderlust_rooms_seed_version') !== '3') {
     try {
       const savedRooms = JSON.parse(localStorage.getItem(KEYS.ROOMS)) || []
@@ -632,6 +650,27 @@ export function initStorage() {
   }
   if (!localStorage.getItem(KEYS.BOOKINGS)) {
     localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(DEFAULT_BOOKINGS))
+  }
+  // Add remaining places to older saved packages once, including places held by existing bookings.
+  if (localStorage.getItem('wanderlust_package_capacity_version') !== '1') {
+    try {
+      const savedPackages = JSON.parse(localStorage.getItem(KEYS.PACKAGES)) || []
+      const savedBookings = JSON.parse(localStorage.getItem(KEYS.BOOKINGS)) || []
+      const updatedPackages = savedPackages.map(pkg => {
+        const maximum = Number(pkg.maxGuests) || Number.parseInt(pkg.groupSize, 10) || 12
+        const configuredPlaces = pkg.availablePlaces !== undefined && pkg.availablePlaces !== null && Number.isInteger(Number(pkg.availablePlaces))
+          ? Number(pkg.availablePlaces)
+          : maximum
+        const bookedPlaces = savedBookings
+          .filter(booking => booking.packageId === pkg.id && booking.bookingType !== 'room' && booking.status?.toLowerCase() !== 'cancelled')
+          .reduce((sum, booking) => sum + Number(booking.adults || 0) + Number(booking.children || 0), 0)
+        return { ...pkg, maxGuests: maximum, availablePlaces: Math.max(0, configuredPlaces - bookedPlaces) }
+      })
+      localStorage.setItem(KEYS.PACKAGES, JSON.stringify(updatedPackages))
+      localStorage.setItem('wanderlust_package_capacity_version', '1')
+    } catch (error) {
+      console.error('Could not update package place counts', error)
+    }
   }
   if (!localStorage.getItem(KEYS.WISHLIST)) {
     localStorage.setItem(KEYS.WISHLIST, JSON.stringify(['pkg-1', 'pkg-2']))
@@ -677,13 +716,22 @@ export function getRoomById(id) {
 }
 
 export function saveRoom(roomData) {
+  if (!roomData || typeof roomData !== 'object') throw new Error('Enter room details before saving.')
   const rooms = getRooms()
+  const existingRoom = roomData.id ? rooms.find(room => room.id === roomData.id) : null
+  const nextRoom = { ...existingRoom, ...roomData }
+  if (!String(nextRoom.name || '').trim() || !String(nextRoom.property || '').trim()) throw new Error('Enter a room name and hotel name.')
+  if (!Number.isFinite(Number(nextRoom.price)) || Number(nextRoom.price) <= 0) throw new Error('Enter a room price greater than zero.')
+  if (!Number.isInteger(Number(nextRoom.guests)) || Number(nextRoom.guests) < 1) throw new Error('Room capacity must be at least one guest.')
+  if ([nextRoom.availableFrom, nextRoom.availableTo].some(date => date && !isValidDate(date))) throw new Error('Enter valid room availability dates.')
+  if (nextRoom.availableFrom && nextRoom.availableTo && nextRoom.availableFrom > nextRoom.availableTo) throw new Error('The last check-in date must be on or after the first check-in date.')
   if (roomData.id) {
     const index = rooms.findIndex(room => room.id === roomData.id)
-    if (index === -1) return false
-    rooms[index] = { ...rooms[index], ...roomData }
+    if (index >= 0) rooms[index] = nextRoom
+    else rooms.unshift(nextRoom)
   } else {
-    rooms.unshift({ ...roomData, id: 'room-' + Date.now(), rating: 5, reviewCount: 0, gallery: roomData.gallery || [roomData.coverImage] })
+    const id = `room-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    rooms.unshift({ ...roomData, id, rating: 5, reviewCount: 0, gallery: roomData.gallery || [roomData.coverImage].filter(Boolean) })
   }
   localStorage.setItem(KEYS.ROOMS, JSON.stringify(rooms))
   return true
@@ -692,6 +740,7 @@ export function saveRoom(roomData) {
 export function deleteRoom(id) {
   const rooms = getRooms().filter(room => room.id !== id)
   localStorage.setItem(KEYS.ROOMS, JSON.stringify(rooms))
+  localStorage.setItem(KEYS.WISHLIST, JSON.stringify(getWishlist().filter(savedId => savedId !== id)))
   return true
 }
 
@@ -701,20 +750,32 @@ export function getPackageById(id) {
 }
 
 export function savePackage(packageData) {
+  if (!packageData || typeof packageData !== 'object') throw new Error('Enter package details before saving.')
   const packages = getPackages()
+  const existingPackage = packageData.id ? packages.find(pkg => pkg.id === packageData.id) : null
+  const nextPackage = { ...existingPackage, ...packageData }
+  if (!String(nextPackage.title || '').trim() || !String(nextPackage.destination || '').trim()) throw new Error('Enter a package name and destination.')
+  if (!Number.isFinite(Number(nextPackage.price)) || Number(nextPackage.price) <= 0) throw new Error('Enter a package price greater than zero.')
+  if (!Number.isInteger(Number(nextPackage.duration)) || Number(nextPackage.duration) < 1) throw new Error('Trip duration must be at least one day.')
+  const maximumPlaces = Number(nextPackage.maxGuests) || Number.parseInt(nextPackage.groupSize, 10) || 12
+  const availablePlaces = Number(nextPackage.availablePlaces ?? maximumPlaces)
+  if (!Number.isInteger(maximumPlaces) || maximumPlaces < 1 || !Number.isInteger(availablePlaces) || availablePlaces < 0 || availablePlaces > maximumPlaces) {
+    throw new Error('Enter a valid guest limit and number of available places.')
+  }
+  nextPackage.maxGuests = maximumPlaces
+  nextPackage.availablePlaces = availablePlaces
+  const dates = Array.isArray(nextPackage.departureDates) ? nextPackage.departureDates : []
+  if (dates.some(date => !isValidDate(date))) throw new Error('Check the departure dates and enter valid dates.')
   if (packageData.id) {
     // Update existing package
     const index = packages.findIndex(p => p.id === packageData.id)
-    if (index !== -1) {
-      packages[index] = { ...packages[index], ...packageData }
-    } else {
-      packages.push(packageData)
-    }
+    if (index >= 0) packages[index] = nextPackage
+    else packages.unshift(nextPackage)
   } else {
     // Create new package with unique ID
     const newPackage = {
-      ...packageData,
-      id: 'pkg-' + Date.now(),
+      ...nextPackage,
+      id: `pkg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       rating: 5.0,
       reviewCount: 0
     }
@@ -728,6 +789,7 @@ export function deletePackage(id) {
   let packages = getPackages()
   packages = packages.filter(p => p.id !== id)
   localStorage.setItem(KEYS.PACKAGES, JSON.stringify(packages))
+  localStorage.setItem(KEYS.WISHLIST, JSON.stringify(getWishlist().filter(savedId => savedId !== id)))
   return true
 }
 
@@ -745,14 +807,74 @@ export function getBookings() {
   }
 }
 
+function packagePlacesLeft(pkg) {
+  const savedPlaces = Number(pkg.availablePlaces)
+  return Number.isInteger(savedPlaces) && savedPlaces >= 0
+    ? savedPlaces
+    : Number(pkg.maxGuests) || Number.parseInt(pkg.groupSize, 10) || 12
+}
+
+function savePackagePlaces(packageId, places) {
+  const packages = getPackages()
+  const index = packages.findIndex(pkg => pkg.id === packageId)
+  if (index < 0) return false
+  packages[index] = { ...packages[index], availablePlaces: places }
+  localStorage.setItem(KEYS.PACKAGES, JSON.stringify(packages))
+  return true
+}
+
 export function getBookingById(id) {
   const bookings = getBookings()
   return bookings.find(b => b.id === id) || null
 }
 
+function isValidDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const [year, month, day] = value.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day))
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+}
+
+function todayString() {
+  const today = new Date()
+  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+}
+
+// Check availability again in the shared data layer, not only in the form.
+export function getRoomBookingError({ roomId, checkIn, checkOut, guests = 1, ignoreBookingId = '' }) {
+  const room = getRoomById(roomId)
+  if (!room) return 'This room is no longer available.'
+  if (room.status === 'Unavailable' || room.available === false) return 'This room is currently unavailable for new bookings.'
+  if (!isValidDate(checkIn) || !isValidDate(checkOut)) return 'Enter valid check-in and check-out dates.'
+  if (checkIn < todayString()) return 'Check-in must be today or a future date.'
+  if (checkOut <= checkIn) return 'Check-out must be after check-in.'
+  if (room.availableFrom && checkIn < room.availableFrom) return 'This room is not available for that check-in date.'
+  if (room.availableTo && checkIn > room.availableTo) return 'This room is not available for that check-in date.'
+
+  const guestCount = Number(guests)
+  if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > Number(room.guests)) {
+    return `This room allows up to ${room.guests} guests.`
+  }
+
+  const overlap = getBookings().some(booking => {
+    if (booking.id === ignoreBookingId || booking.roomId !== roomId || booking.status?.toLowerCase() === 'cancelled') return false
+    const bookedCheckIn = booking.travelDate
+    let bookedCheckOut = booking.checkOutDate
+    if (!bookedCheckOut && isValidDate(bookedCheckIn)) {
+      const nextDay = new Date(`${bookedCheckIn}T12:00:00`)
+      nextDay.setDate(nextDay.getDate() + 1)
+      bookedCheckOut = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, '0')}-${String(nextDay.getDate()).padStart(2, '0')}`
+    }
+    return isValidDate(bookedCheckIn) && isValidDate(bookedCheckOut)
+      && checkIn < bookedCheckOut && bookedCheckIn < checkOut
+  })
+
+  return overlap ? 'This room is already booked for some of those dates. Choose different dates.' : ''
+}
+
 // Return the number of full calendar days until a trip starts.
 export function daysUntilTravel(date) {
-  if (!date) return null
+  if (!isValidDate(date)) return null
   const [year, month, day] = date.split('-').map(Number)
   if (!year || !month || !day) return null
   const travelDay = Date.UTC(year, month - 1, day)
@@ -767,34 +889,150 @@ export function canCancelBooking(booking) {
 }
 
 export function createBooking(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('Booking details are missing.')
+  }
+
+  const bookingType = data.bookingType || (data.roomId ? 'room' : 'package')
+  const paymentMethod = data.paymentMethod || 'Demo card'
+  if (!['Demo card', 'Pay at agency'].includes(paymentMethod)) {
+    throw new Error('Choose a supported payment option.')
+  }
+  const isRoomBooking = bookingType === 'room'
+  const item = isRoomBooking ? getRoomById(data.roomId) : getPackageById(data.packageId)
+  if (!item) throw new Error(isRoomBooking ? 'This room is no longer available.' : 'This travel package is no longer available.')
+  if (item.status === 'Unavailable' || item.available === false) throw new Error('This option is currently unavailable for new bookings.')
+
+  const adults = Number(data.adults ?? 1)
+  const children = Number(data.children ?? 0)
+  const guestCount = adults + children
+  if (!Number.isInteger(adults) || adults < 1 || !Number.isInteger(children) || children < 0) {
+    throw new Error('Enter a valid number of guests.')
+  }
+
+  if (!isValidDate(data.travelDate) || data.travelDate < todayString()) {
+    throw new Error('Choose a valid travel date from today onward.')
+  }
+
+  let nights = 0
+  let expectedSubtotal = 0
+  let serviceFee = 0
+  if (isRoomBooking) {
+    const roomError = getRoomBookingError({
+      roomId: data.roomId,
+      checkIn: data.travelDate,
+      checkOut: data.checkOutDate,
+      guests: guestCount,
+      ignoreBookingId: data.id || ''
+    })
+    if (roomError) throw new Error(roomError)
+    nights = Math.round((new Date(`${data.checkOutDate}T12:00:00`) - new Date(`${data.travelDate}T12:00:00`)) / 86400000)
+    expectedSubtotal = Number(item.price) * nights
+  } else {
+    const maximumGuests = Number(item.maxGuests) || Number.parseInt(item.groupSize, 10) || 12
+    if (guestCount > maximumGuests) throw new Error(`This trip allows up to ${maximumGuests} travellers.`)
+    const placesLeft = packagePlacesLeft(item)
+    if (guestCount > placesLeft) throw new Error(placesLeft === 0
+      ? 'This trip is fully booked. Choose another package.'
+      : `Only ${placesLeft} places remain on this trip.`)
+    expectedSubtotal = Number(item.price) * guestCount
+    serviceFee = Math.round(expectedSubtotal * 0.03)
+  }
+
+  if (!Number.isFinite(expectedSubtotal) || expectedSubtotal <= 0) {
+    throw new Error('The price for this booking is not valid.')
+  }
+  const totalPrice = data.totalPrice === undefined ? expectedSubtotal + serviceFee : Number(data.totalPrice)
+  const maximumTotal = expectedSubtotal + serviceFee
+  if (!Number.isFinite(totalPrice) || totalPrice < 0 || totalPrice > maximumTotal) {
+    throw new Error('The booking total is not valid. Please review the price and discounts.')
+  }
+
   const bookings = getBookings()
   const randomNum = Math.floor(1000 + Math.random() * 9000)
   const year = new Date().getFullYear()
   const newBooking = {
     ...data,
-    id: 'bkg-' + Date.now(),
+    paymentMethod,
+    paymentStatus: paymentMethod === 'Demo card' ? 'Demo payment approved' : 'Payment pending',
+    bookingType: isRoomBooking ? 'room' : 'package',
+    adults,
+    children,
+    nights: isRoomBooking ? nights : undefined,
+    basePrice: Number(item.price),
+    serviceFee,
+    totalPrice,
+    id: `bkg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     bookingRef: `TRV-${year}-${randomNum}`,
     bookingDate: new Date().toISOString().split('T')[0],
     status: 'Confirmed'
   }
   bookings.unshift(newBooking)
+  if (!isRoomBooking) savePackagePlaces(item.id, packagePlacesLeft(item) - guestCount)
   localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(bookings))
   return newBooking
 }
 
-export function updateBooking(id, updates) {
+export function updateBooking(id, updates, ownerId = '') {
   const bookings = getBookings()
   const index = bookings.findIndex(b => b.id === id)
   if (index !== -1) {
-    bookings[index] = { ...bookings[index], ...updates }
+    const current = bookings[index]
+    if (ownerId && current.userId !== ownerId) return null
+    const updated = { ...current, ...updates }
+    const datesOrGuestsChanged = ['travelDate', 'checkOutDate', 'adults', 'children'].some(key => key in updates)
+    if (datesOrGuestsChanged && updated.bookingType === 'room') {
+      const roomError = getRoomBookingError({ roomId: updated.roomId, checkIn: updated.travelDate,
+        checkOut: updated.checkOutDate, guests: Number(updated.adults || 0) + Number(updated.children || 0), ignoreBookingId: id })
+      if (roomError) throw new Error(roomError)
+      const room = getRoomById(updated.roomId)
+      const nights = Math.round((new Date(`${updated.checkOutDate}T12:00:00`) - new Date(`${updated.travelDate}T12:00:00`)) / 86400000)
+      const subtotal = Number(room.price) * nights
+      const totalPrice = Number(updated.totalPrice)
+      if (!Number.isFinite(totalPrice) || totalPrice < 0 || totalPrice > subtotal) {
+        throw new Error('The updated room booking total is not valid.')
+      }
+      updated.nights = nights
+      updated.basePrice = Number(room.price)
+    } else if (updated.bookingType !== 'room' && (datesOrGuestsChanged || 'status' in updates)) {
+      const trip = getPackageById(updated.packageId)
+      if (!trip) throw new Error('This travel package is no longer available.')
+      const previousGuests = Number(current.adults || 0) + Number(current.children || 0) || 1
+      const nextGuests = Number(updated.adults || 0) + Number(updated.children || 0) || 1
+      const maximumGuests = Number(trip.maxGuests) || Number.parseInt(trip.groupSize, 10) || 12
+      if (datesOrGuestsChanged) {
+        if (!isValidDate(updated.travelDate) || updated.travelDate < todayString()) throw new Error('Choose a valid travel date from today onward.')
+        if (!Number.isInteger(nextGuests) || nextGuests < 1 || nextGuests > maximumGuests) throw new Error(`This trip allows up to ${maximumGuests} travellers.`)
+        const subtotal = Number(trip.price) * nextGuests
+        const totalPrice = Number(updated.totalPrice)
+        if (!Number.isFinite(totalPrice) || totalPrice < 0 || totalPrice > subtotal + Math.round(subtotal * 0.03)) {
+          throw new Error('The updated trip booking total is not valid.')
+        }
+        updated.basePrice = Number(trip.price)
+      }
+
+      // Confirmed or pending bookings hold places; cancelled bookings release them.
+      const wasHoldingPlaces = current.status?.toLowerCase() !== 'cancelled'
+      const willHoldPlaces = updated.status?.toLowerCase() !== 'cancelled'
+      const previousHold = wasHoldingPlaces ? previousGuests : 0
+      const nextHold = willHoldPlaces ? nextGuests : 0
+      const placesLeft = packagePlacesLeft(trip)
+      const placesAfterUpdate = placesLeft + previousHold - nextHold
+      if (placesAfterUpdate < 0) {
+        throw new Error(`Only ${placesLeft + previousHold} places remain on this trip.`)
+      }
+      if (previousHold !== nextHold) savePackagePlaces(trip.id, placesAfterUpdate)
+    }
+    bookings[index] = updated
     localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(bookings))
     return bookings[index]
   }
   return null
 }
 
-export function cancelBooking(id) {
+export function cancelBooking(id, ownerId) {
   const booking = getBookingById(id)
+  if (!ownerId || booking?.userId !== ownerId) return false
   if (!canCancelBooking(booking)) return false
   return updateBooking(id, { status: 'Cancelled' })
 }
@@ -869,6 +1107,7 @@ export function resetToDemoData() {
 export function exportDataJSON() {
   return JSON.stringify({
     packages: getPackages(),
+    rooms: getRooms(),
     bookings: getBookings(),
     wishlist: getWishlist(),
     exportedAt: new Date().toISOString()
@@ -879,11 +1118,18 @@ export function importDataJSON(jsonString) {
   try {
     const data = JSON.parse(jsonString)
     if (!data || typeof data !== 'object' || Array.isArray(data)) return false
-    if (data.packages !== undefined && !Array.isArray(data.packages)) return false
-    if (data.bookings !== undefined && !Array.isArray(data.bookings)) return false
-    if (data.wishlist !== undefined && !Array.isArray(data.wishlist)) return false
+    const listChecks = {
+      packages: item => item && typeof item.id === 'string' && typeof item.title === 'string',
+      rooms: item => item && typeof item.id === 'string' && typeof item.name === 'string',
+      bookings: item => item && typeof item.id === 'string',
+      wishlist: item => typeof item === 'string'
+    }
+    for (const [key, isValidItem] of Object.entries(listChecks)) {
+      if (data[key] !== undefined && (!Array.isArray(data[key]) || !data[key].every(isValidItem))) return false
+    }
 
     if (data.packages) localStorage.setItem(KEYS.PACKAGES, JSON.stringify(data.packages))
+    if (data.rooms) localStorage.setItem(KEYS.ROOMS, JSON.stringify(data.rooms))
     if (data.bookings) localStorage.setItem(KEYS.BOOKINGS, JSON.stringify(data.bookings))
     if (data.wishlist) localStorage.setItem(KEYS.WISHLIST, JSON.stringify(data.wishlist))
     return true

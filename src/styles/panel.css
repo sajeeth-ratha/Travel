@@ -583,6 +583,81 @@ body:has(.ota-account-page) { background: #f7f8f9; }
 .ota-btn-primary:hover { transform: none; box-shadow: none; }
 .ota-dialog { border-radius: 6px; }
 
+/* The receipt gets enough room for its booking details without covering the page. */
+.voucher-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(680px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(86dvh, 760px);
+  overflow: auto;
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--page-border);
+  border-radius: 12px;
+  color: var(--page-text);
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(13, 35, 54, .24);
+}
+.voucher-dialog::backdrop { background: rgba(15, 33, 48, .58); }
+.voucher-header { position: relative; gap: 12px; padding-right: 36px; }
+.voucher-header .logo { min-width: 0; }
+.voucher-header .logo img { max-width: 170px; object-fit: contain; }
+.voucher-status-badge { flex: 0 1 auto; min-width: 0; }
+.voucher-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--page-border);
+  border-radius: 50%;
+  color: var(--page-text);
+  background: #fff;
+  font-size: 20px;
+  line-height: 1;
+}
+.voucher-close:hover { color: var(--blue); background: var(--light); }
+.voucher-ref-card { flex-wrap: wrap; gap: 10px 18px; }
+.voucher-payment-status { max-width: 55%; }
+.voucher-payment-status strong { max-width: 100%; text-align: right; overflow-wrap: anywhere; }
+.voucher-item-summary h3,
+.voucher-details-grid > div > b { overflow-wrap: anywhere; }
+.voucher-pricing-table > div { gap: 16px; }
+.voucher-pricing-table > div > span:last-child { flex: 0 0 auto; text-align: right; }
+.voucher-actions { flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .voucher-dialog { width: calc(100vw - 24px); max-height: 90dvh; padding: 16px; }
+  .voucher-header { align-items: flex-start; flex-wrap: wrap; }
+  .voucher-header .logo img { height: 36px; }
+  .voucher-status-badge { margin-right: 30px; font-size: 10px; }
+  .voucher-ref-card { align-items: flex-start; flex-direction: column; }
+  .voucher-payment-status { max-width: 100%; justify-items: start; }
+  .voucher-payment-status strong { text-align: left; }
+  .voucher-details-grid { grid-template-columns: 1fr; }
+  .voucher-actions { display: grid; grid-template-columns: 1fr; }
+  .voucher-actions .button { width: 100%; }
+}
+
+@media print {
+  .voucher-dialog {
+    position: absolute;
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
 @media (max-width: 900px) {
   .ota-account-page { grid-template-columns: 1fr; gap: 16px; padding: 22px 18px 52px; }
   .account-sidebar { order: 2; }

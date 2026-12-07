@@ -101,7 +101,7 @@ input, select { width: 100%; padding: 12px; border: 1px solid #d9e1de; border-ra
 .page > h1 { margin: 10px 0; font: 500 44px var(--heading-font); }
 .muted { color: #71818a; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 62px 0 24px; }
-.section-heading h2, .about h2, .text-section h2, .admin-title h2 { margin: 8px 0; font: 500 34px var(--heading-font); }
+.section-heading h2, .about h2, .text-section h2 { margin: 8px 0; font: 500 34px var(--heading-font); }
 
 /* Trip cards shown on the home, packages, and wishlist pages. */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -142,6 +142,8 @@ input, select { width: 100%; padding: 12px; border: 1px solid #d9e1de; border-ra
 .booking { display: grid; grid-template-columns: 1fr 150px 90px; align-items: center; gap: 20px; padding: 20px; border: 1px solid #e1e8e4; border-radius: 6px; }
 .booking h3 { margin: 7px 0; }
 .booking p { margin: 5px 0; color: #74827f; }
+.booking-payment-status { color: #5f7383; font-size: 11px; }
+.booking-highlighted { border-color: var(--blue); box-shadow: 0 0 0 3px #0085fb20; }
 .status { font-size: 13px; }
 .danger { background: #a94444; }
 
@@ -150,8 +152,6 @@ input, select { width: 100%; padding: 12px; border: 1px solid #d9e1de; border-ra
 .stats > div { display: grid; gap: 10px; padding: 20px; background: var(--light); }
 .stats span { color: #667; font-size: 13px; }
 .stats b { font-size: 25px; }
-.admin-title { display: flex; align-items: center; gap: 12px; margin: 30px 0 15px; }
-.admin-title h2 { margin-right: auto; }
 .table-wrap { overflow-x: auto; margin-bottom: 40px; }
 table { width: 100%; min-width: 670px; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 14px 10px; border-bottom: 1px solid #e2e9e5; text-align: left; }
@@ -178,6 +178,21 @@ dialog form p { color: #657; font-size: 13px; }
 /* Checkout note and disabled button while the demo payment is processing. */
 .payment-note { padding: 10px; border-radius: 4px; background: var(--light); }
 dialog button:disabled { cursor: wait; opacity: 0.7; }
+.payment-options { display: grid; gap: 9px; margin: 0; padding: 0; border: 0; }
+.payment-option { display: flex !important; grid-template-columns: none !important; align-items: flex-start; gap: 11px !important; padding: 13px; border: 1px solid #dce5ed; border-radius: 8px; background: #fff; cursor: pointer; }
+.payment-option.selected { border-color: var(--blue); background: #f2f8ff; box-shadow: 0 0 0 2px #0085fb16; }
+.payment-option input { width: 17px; height: 17px; flex: 0 0 17px; margin: 2px 0 0; padding: 0; accent-color: var(--blue); }
+.payment-option-copy { display: grid; gap: 4px; }
+.payment-option-copy b { color: #17364b; font-size: 13px; }
+.payment-option-copy small { color: #71818a; font-size: 11px; font-weight: 400; line-height: 1.5; }
+.demo-card-panel { display: grid; gap: 10px; padding: 13px; border: 1px solid #dce5ed; border-radius: 8px; background: #f8fbff; }
+.demo-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #17364b; font-size: 12px; }
+.demo-card-heading span { padding: 4px 7px; border-radius: 4px; color: #27628e; background: #e6f2fc; font-size: 9px; font-weight: 800; letter-spacing: .07em; }
+.demo-card-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.demo-card-fields label { display: grid !important; gap: 5px !important; color: #506679; font-size: 10px !important; font-weight: 700; }
+.demo-card-fields .demo-card-wide { grid-column: 1 / -1; }
+.demo-card-fields input { min-height: 38px; padding: 8px 10px; color: #263f54; background: #fff; font-size: 12px; }
+.demo-card-panel > small { color: #728396; font-size: 10px; line-height: 1.5; }
 /* Discount code field and the demo checkout price summary. */
 .promo-row { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; }
 .promo-row .button { min-height: 43px; padding: 10px 16px; }
@@ -390,6 +405,10 @@ dialog .close { position: absolute; top: 14px; right: 18px; border: 0; backgroun
   font-size: 18px;
   letter-spacing: 1px;
 }
+.voucher-payment-status { display: grid; gap: 3px; justify-items: end; }
+.voucher-payment-status span { color: #64748b !important; font-size: 9px !important; }
+.voucher-payment-status strong { padding: 5px 9px; border-radius: 5px; color: #166534; background: #dcfce7; font-size: 11px; letter-spacing: 0; }
+.voucher-payment-status.pending strong { color: #9a5b05; background: #fff4d6; }
 .voucher-account-created {
   padding: 10px 14px;
   border-radius: 6px;
@@ -467,6 +486,7 @@ dialog .close { position: absolute; top: 14px; right: 18px; border: 0; backgroun
   justify-content: flex-end;
   margin-top: 18px;
 }
+.voucher-actions a { display: inline-flex; align-items: center; justify-content: center; }
 
 @media print {
   body * { visibility: hidden; }
@@ -504,8 +524,6 @@ body { font-family: var(--body-font); font-synthesis: none; text-rendering: opti
   .search-fields, .cards, .stats, .booking { grid-template-columns: 1fr; }
   .section-heading { align-items: start; }
   .page > h1 { font-size: 37px; }
-  .admin-title { flex-wrap: wrap; }
-  .admin-title h2 { width: 100%; }
 }
 
 /* Mobile navigation opens only when the menu button is tapped. */

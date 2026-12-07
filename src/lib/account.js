@@ -4,6 +4,15 @@
 const USERS_KEY = 'wanderlust_users'
 const SESSION_KEY = 'wanderlust_signed_in_user'
 
+const DEMO_ADMIN = {
+  id: 'demo-admin',
+  name: 'Wanderlust Admin',
+  email: 'admin@wanderlust.com',
+  password: 'Admin123!',
+  phone: '',
+  role: 'admin'
+}
+
 const DEMO_TRAVELER = {
   id: 'demo-traveler',
   name: 'Alex Morgan',
@@ -13,44 +22,69 @@ const DEMO_TRAVELER = {
   role: 'traveler'
 }
 
+function readStoredJson(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key)
+    return saved ? JSON.parse(saved) : fallback
+  } catch (error) {
+    console.warn(`Could not read ${key} from local storage. Using demo data instead.`, error)
+    if (key === SESSION_KEY) localStorage.removeItem(key)
+    return fallback
+  }
+}
+
 export function getUsers() {
-  // Keep the class demo focused on the traveller account.
-  const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]')
+  const storedUsers = readStoredJson(USERS_KEY, [])
+  const users = Array.isArray(storedUsers) ? storedUsers : []
   let changed = false
-  const adminIndex = users.findIndex(user => user.id === 'demo-admin' || user.email === 'admin@wanderlust.com')
-  if (adminIndex !== -1) {
-    users.splice(adminIndex, 1)
-    changed = true
+
+  for (const demoAccount of [DEMO_ADMIN, DEMO_TRAVELER]) {
+    const savedUser = users.find(user => user.email === demoAccount.email)
+    if (!savedUser) {
+      users.push(demoAccount)
+      changed = true
+    } else if (savedUser.id === demoAccount.id && (savedUser.role !== demoAccount.role || savedUser.password !== demoAccount.password)) {
+      // Restore the intended role for built-in demo accounts without replacing profile edits.
+      savedUser.role = demoAccount.role
+      savedUser.password = demoAccount.password
+      changed = true
+    }
   }
-  if (!users.some(user => user.email === DEMO_TRAVELER.email)) {
-    users.push(DEMO_TRAVELER)
-    changed = true
-  }
-  if (changed) {
+
+  if (changed || !Array.isArray(storedUsers)) {
     localStorage.setItem(USERS_KEY, JSON.stringify(users))
   }
   return users
 }
 
 export function getSignedInUser() {
-  // Read the latest profile details so edits show on every page.
-  const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
-  if (!session) return null
-  if (session.id === 'demo-admin' || session.email === 'admin@wanderlust.com') {
+  const session = readStoredJson(SESSION_KEY, null)
+  if (!session || typeof session !== 'object' || !session.id) {
+    if (session !== null) localStorage.removeItem(SESSION_KEY)
+    return null
+  }
+
+  // Use the saved account as the source of truth for role and current profile details.
+  const savedUser = getUsers().find(user => user.id === session.id)
+  if (!savedUser) {
     localStorage.removeItem(SESSION_KEY)
     return null
   }
-  const savedUser = getUsers().find(user => user.id === session.id)
   return {
     ...session,
-    phone: savedUser?.phone || session.phone || '',
-    avatarUrl: savedUser?.avatarUrl || session.avatarUrl || '',
-    role: 'traveler'
+    name: savedUser.name,
+    email: savedUser.email,
+    phone: savedUser.phone || '',
+    avatarUrl: savedUser.avatarUrl || '',
+    role: savedUser.role === 'admin' && savedUser.id === DEMO_ADMIN.id && savedUser.email === DEMO_ADMIN.email ? 'admin' : 'traveler'
   }
 }
 
+/*
+ * This project uses localStorage to simulate accounts for coursework.
+ * It is not secure authentication; use only the demo passwords shown on the login page.
+ */
 export function createAccount(name, email, password, phone = '') {
-  // Check the form before storing the new traveler.
   const users = getUsers()
   const cleanEmail = (email || '').trim().toLowerCase()
   const cleanName = (name || '').trim()
@@ -65,6 +99,9 @@ export function createAccount(name, email, password, phone = '') {
   if (users.some(user => user.email === cleanEmail)) {
     throw new Error('There is already an account with that email.')
   }
+  if (cleanEmail === DEMO_ADMIN.email) {
+    throw new Error('That email address is reserved for the demonstration administrator.')
+  }
   if (!password || password.length < 6) {
     throw new Error('Please use a password with at least 6 characters.')
   }
@@ -76,6 +113,7 @@ export function createAccount(name, email, password, phone = '') {
     password,
     phone: cleanPhone,
     avatarUrl: '',
+    createdAt: new Date().toISOString(),
     role: 'traveler'
   }
   users.push(user)
@@ -85,7 +123,6 @@ export function createAccount(name, email, password, phone = '') {
 }
 
 export function signIn(email, password) {
-  // Keep only public profile details in the signed-in session.
   const cleanEmail = (email || '').trim().toLowerCase()
   const user = getUsers().find(item => item.email === cleanEmail && item.password === password)
   if (!user) throw new Error('Email or password is not correct.')
@@ -96,7 +133,7 @@ export function signIn(email, password) {
     email: user.email,
     phone: user.phone || '',
     avatarUrl: user.avatarUrl || '',
-    role: user.role || 'traveler'
+    role: user.role === 'admin' && user.id === DEMO_ADMIN.id && user.email === DEMO_ADMIN.email ? 'admin' : 'traveler'
   }
   localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser))
   return safeUser
@@ -137,7 +174,7 @@ export function updateAccountProfile(userId, profileDetails) {
     email: user.email,
     phone: user.phone,
     avatarUrl: user.avatarUrl,
-    role: user.role || 'traveler'
+    role: user.role === 'admin' && user.id === DEMO_ADMIN.id && user.email === DEMO_ADMIN.email ? 'admin' : 'traveler'
   }
   localStorage.setItem(SESSION_KEY, JSON.stringify(session))
   return session
@@ -148,5 +185,17 @@ export function signOut() {
 }
 
 export function getDemoAccounts() {
-  return [DEMO_TRAVELER]
+  return [DEMO_ADMIN, DEMO_TRAVELER]
+}
+
+// Small page guards shared by the login and dashboard entry points.
+export function getAdminPageRedirect(user) {
+  if (!user) return 'login.html?next=admin.html'
+  return user.role === 'admin' ? '' : 'panel.html'
+}
+
+export function getLoginDestination(user, nextPage = '') {
+  if (user?.role === 'admin') return 'admin.html'
+  const memberPage = nextPage && /^(package\.html\?|room\.html\?|bookings\.html$)/.test(nextPage)
+  return memberPage ? nextPage : 'panel.html'
 }

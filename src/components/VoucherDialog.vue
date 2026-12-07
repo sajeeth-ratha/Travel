@@ -11,10 +11,6 @@ const dialog = ref(null)
 
 onMounted(() => dialog.value?.showModal())
 
-function close() {
-  dialog.value?.close()
-}
-
 function printReceipt() {
   window.print()
 }
@@ -30,6 +26,7 @@ function printReceipt() {
         <span class="check-icon">✓</span>
         <span>{{ booking.status === 'Cancelled' ? 'Reservation Cancelled' : 'Reservation Confirmed' }}</span>
       </span>
+      <button class="voucher-close" type="button" aria-label="Close receipt" @click="$emit('done')">×</button>
     </div>
 
     <div class="voucher-ref-card">
@@ -37,10 +34,9 @@ function printReceipt() {
         <span>Booking Reference</span>
         <strong>{{ booking.bookingRef }}</strong>
       </div>
-      <div>
-        <span style="display:inline-block;padding:5px 9px;border-radius:4px;background:#e0f2fe;color:#0369a1;font-size:11px;font-weight:700;">
-          {{ booking.paymentStatus || 'Demo payment recorded' }}
-        </span>
+      <div class="voucher-payment-status" :class="{ pending: booking.paymentStatus === 'Payment pending' }">
+        <span>Payment status</span>
+        <strong>{{ booking.paymentStatus || 'Payment pending' }}</strong>
       </div>
     </div>
 
@@ -56,7 +52,7 @@ function printReceipt() {
       <h3>{{ bookingTitle(booking) }}</h3>
       <div class="voucher-details-grid">
         <div>
-          <span>Travel / Stay Dates</span>
+          <span>{{ booking.bookingType === 'room' ? 'Check-in and check-out' : 'Departure date' }}</span>
           <b>{{ bookingDateLabel(booking) }}</b>
         </div>
         <div>
@@ -99,13 +95,13 @@ function printReceipt() {
           <span>{{ money(booking.scheduleChangeFee) }}</span>
         </div>
         <div class="total-row">
-          <span>Amount Paid (Demo)</span>
+          <span>{{ booking.paymentStatus === 'Demo payment approved' ? 'Total paid (demo)' : 'Total due at agency' }}</span>
           <span style="color:#0284c7;">{{ money(booking.totalPrice) }}</span>
         </div>
       </div>
 
       <div class="voucher-rewards-earned">
-        <span>✦</span>
+        <span aria-hidden="true">✦</span>
         <span><b>+{{ booking.pointsEarned || Math.floor(booking.totalPrice / 10) }} Wanderlust Rewards points</b> earned from this booking!</span>
       </div>
     </div>
@@ -116,7 +112,7 @@ function printReceipt() {
 
     <div class="voucher-actions">
       <button type="button" class="button outline small" @click="printReceipt">Print / Save Receipt</button>
-      <button type="button" class="button small" @click="close">View in My Bookings</button>
+      <a class="button small" href="panel.html#trips">View in my dashboard</a>
     </div>
   </dialog>
 </template>

@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.vue'
 import TripCard from '../components/TripCard.vue'
 import { getPackages } from '../lib/data.js'
 import { savedIds, toggleSaved } from '../lib/store.js'
+import { localDate } from '../lib/ui.js'
 
 const slides = [
   {
@@ -91,6 +92,7 @@ const destination = ref('')
 const checkIn = ref('')
 const checkOut = ref('')
 const guestCount = ref('2')
+const today = localDate(new Date())
 let slideTimer = null
 
 function showSlide(index) {
@@ -127,6 +129,13 @@ function searchStays() {
   if (checkOut.value) params.set('checkOut', checkOut.value)
   params.set('guests', guestCount.value)
   window.location.href = `rooms.html?${params.toString()}`
+}
+
+function updateCheckoutDate() {
+  if (!checkIn.value || (checkOut.value && checkOut.value > checkIn.value)) return
+  const nextDay = new Date(`${checkIn.value}T12:00:00`)
+  nextDay.setDate(nextDay.getDate() + 1)
+  checkOut.value = localDate(nextDay)
 }
 
 function toggleFavorite(id) {
@@ -205,17 +214,17 @@ onBeforeUnmount(() => {
           </div>
           <span>Tell us where and when you’d like to go.</span>
         </div>
-        <div class="search-fields">
+        <form class="search-fields" @submit.prevent="searchStays">
           <label>Destination
-            <input v-model="destination" placeholder="City, country, or experience" @keydown.enter="searchStays">
+            <input v-model="destination" placeholder="City, country, or experience">
           </label>
-          <label>Start date<input v-model="checkIn" type="date"></label>
-          <label>End date<input v-model="checkOut" type="date" :min="checkIn || undefined"></label>
+          <label>Start date<input v-model="checkIn" type="date" :min="today" @change="updateCheckoutDate"></label>
+          <label>End date<input v-model="checkOut" type="date" :min="checkIn || today"></label>
           <label>Guests
             <select v-model="guestCount"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6+ guests</option></select>
           </label>
-          <button class="button" @click="searchStays">Search stays <span>→</span></button>
-        </div>
+          <button class="button" type="submit">Search stays <span aria-hidden="true">→</span></button>
+        </form>
       </div>
     </section>
 

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import CheckoutDialog from '../components/CheckoutDialog.vue'
+import TripCheckout from '../components/TripCheckout.vue'
 import VoucherDialog from '../components/VoucherDialog.vue'
 import { getPackageById } from '../lib/data.js'
 import { currentUser, savedIds, toggleSaved } from '../lib/store.js'
@@ -45,7 +45,7 @@ function booked(result) {
 }
 
 function finishVoucher() {
-  window.location.href = 'bookings.html'
+  window.location.href = 'panel.html#trips'
 }
 
 function openCheckout() {
@@ -103,9 +103,9 @@ function openCheckout() {
             <div><span class="booking-fact-icon">♧</span><span><b>{{ trip.groupSize || 'Small group' }}</b><small>Travel together</small></span></div>
             <div><span class="booking-fact-icon">⌖</span><span><b>{{ trip.destination }}</b><small>{{ trip.country }}</small></span></div>
           </div>
-          <button class="button" @click="openCheckout">{{ currentUser ? 'Choose date & book' : 'Log in to book' }} <span>→</span></button>
+          <button class="button" :disabled="trip.availablePlaces === 0" @click="openCheckout">{{ trip.availablePlaces === 0 ? 'Fully booked' : (currentUser ? 'Choose date & book' : 'Log in to book') }} <span v-if="trip.availablePlaces !== 0">→</span></button>
           <button class="button outline" @click="toggleFavorite">{{ saved ? '♥ Saved to wishlist' : '♡ Save this trip' }}</button>
-          <small class="booking-caption">Departure dates and traveler count are selected at checkout. Demo payment only.</small>
+          <small class="booking-caption">{{ trip.availablePlaces ?? trip.maxGuests ?? Number.parseInt(trip.groupSize, 10) }} places remain. Select a departure at checkout. Demo payment only.</small>
         </aside>
       </div>
       <div class="detail-content-grid">
@@ -156,6 +156,17 @@ function openCheckout() {
         </div>
       </div>
 
+      <div id="trip-checkout-slot">
+        <TripCheckout
+          v-if="checkoutOpen"
+          :trip="trip"
+          :requested-date="requestedBooking.get('date')"
+          :requested-travelers="requestedBooking.get('adults')"
+          @booked="booked"
+          @close="checkoutOpen = false"
+        />
+      </div>
+
       <dialog ref="photoDialog" class="photo-dialog">
         <button class="photo-close" aria-label="Close photo viewer" @click="closePhoto">×</button>
         <div class="photo-viewer">
@@ -169,7 +180,6 @@ function openCheckout() {
   </main>
   <SiteFooter />
 
-  <CheckoutDialog v-if="checkoutOpen && trip" :trip="trip" :requested-date="requestedBooking.get('date')" :requested-travelers="requestedBooking.get('adults')" @booked="booked" @close="checkoutOpen = false" />
   <VoucherDialog
     v-if="voucher"
     :booking="voucher.booking"

@@ -39,11 +39,9 @@
 .checkout-form-group { display: grid; gap: 13px; padding: 18px; border: 1px solid #e2e9ef; border-radius: 10px; background: white; }
 .checkout-form-group h3 { margin: 0; color: #243b50; font-size: 15px; }
 .room-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-.room-form-grid .card-number-field { grid-column: 1 / -1; }
 .room-checkout-layout label { display: grid; min-width: 0; gap: 6px; color: #354b5e; font-size: 12px; font-weight: 700; }
 .room-checkout-layout input, .room-checkout-layout select { min-width: 0; min-height: 43px; padding: 10px 11px; border: 1px solid #d5e0e7; border-radius: 6px; color: #243b50; background: white; font-size: 13px; }
 .room-checkout-layout input:focus, .room-checkout-layout select:focus { border-color: var(--blue); outline: 3px solid #0085fb20; }
-.room-checkout-layout input[name="cardNumber"] { letter-spacing: .06em; }
 .room-checkout-summary { position: sticky; top: 20px; overflow: hidden; padding: 0 18px 18px; border: 1px solid #dce5ed; border-radius: 11px; background: white; box-shadow: 0 8px 24px #17372b0b; }
 .room-checkout-summary > img { display: block; width: calc(100% + 36px); height: 175px; margin: 0 -18px 17px; object-fit: cover; object-position: center; }
 .room-checkout-summary .summary-kicker { color: #71818a; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
@@ -56,6 +54,7 @@
 .room-checkout-layout .promo-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
 .room-checkout-layout .promo-message { margin: -8px 0 0; color: #687975; font-size: 12px; }
 .room-checkout-layout .payment-note { margin: 0; color: #71818a; font-size: 11px; line-height: 1.5; }
+.room-checkout-layout .payment-option { width: 100%; }
 .room-checkout-layout .room-pay-button, .room-checkout-layout #room-pay-button { min-height: 48px; }
 @media (max-width: 720px) {
   .room-gallery { height: 340px; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) 110px; gap: 6px; }

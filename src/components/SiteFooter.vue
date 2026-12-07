@@ -8,7 +8,7 @@
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="rooms.html">Find a stay</a>
         <a href="packages.html">Explore trips</a>
-        <a href="bookings.html">My bookings</a>
+        <a href="panel.html#trips">My bookings</a>
         <a href="panel.html">My account</a>
       </nav>
     </div>

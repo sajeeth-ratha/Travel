@@ -1,0 +1,64 @@
+/* Shared checkout styling keeps package and room reservations in the same flow. */
+.checkout-progress { margin: 0 0 20px; }
+.checkout-progress ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.checkout-progress li { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; color: #788897; font-size: 10px; font-weight: 600; }
+.checkout-progress li::after { position: absolute; top: 50%; left: 28px; right: 0; height: 1px; background: #dce5ed; content: ""; transform: translateY(-50%); }
+.checkout-progress li:last-child::after { display: none; }
+.checkout-progress li button { z-index: 1; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; color: inherit; background: transparent; font-size: inherit; font-weight: inherit; text-align: left; }
+.checkout-progress li button:disabled { cursor: default; }
+.checkout-progress li button > span:first-child { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border: 1px solid #d5e0e8; border-radius: 50%; color: #71818a; background: #fff; font-size: 10px; }
+.checkout-progress li.is-complete button > span:first-child { border-color: var(--navy); color: white; background: var(--navy); }
+.checkout-progress li.is-current { color: var(--navy); }
+.checkout-progress li.is-current button > span:first-child { border-color: var(--blue); color: white; background: var(--blue); }
+
+/* Package and room forms share the same columns, field panels, and summary card. */
+.booking-checkout-columns { grid-template-columns: minmax(0, 1.25fr) minmax(280px, .78fr) !important; gap: 20px !important; }
+.booking-checkout-fields { display: grid; gap: 13px; min-width: 0; }
+.booking-checkout-fields > form,
+form.booking-checkout-fields { display: grid; gap: 13px; min-width: 0; }
+.booking-checkout-fields .checkout-form-group { gap: 13px; padding: 17px; border: 1px solid #e1e9ef; border-radius: 10px; background: white; }
+.booking-checkout-fields .checkout-form-group h3 { margin: 0; color: #243b50; font-size: 14px; }
+.trip-checkout-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; padding: 0; }
+.trip-checkout-header h2 { margin: 7px 0 5px; color: #24373b; font: 500 clamp(26px, 3vw, 34px)/1.15 var(--heading-font); }
+.trip-checkout-header p { margin: 0; color: #71818a; font-size: 13px; }
+.booking-checkout-fields label { color: #354b5e; font-size: 11px; }
+.booking-checkout-fields input:not([type="checkbox"]),
+.booking-checkout-fields select { min-height: 42px; padding: 9px 10px; border: 1px solid #d5e0e7; border-radius: 6px; color: #243b50; background: white; font-size: 12px; }
+.booking-checkout-fields input:focus,
+.booking-checkout-fields select:focus { border-color: var(--blue); outline: 3px solid #0085fb20; }
+.booking-summary { position: sticky; top: 0; overflow: hidden; align-self: start; padding: 0; border: 1px solid #dce5ed; border-radius: 11px; background: white; box-shadow: 0 8px 24px #17372b0b; }
+.booking-summary > img { display: block; width: 100%; height: 176px; margin: 0; object-fit: cover; }
+.booking-summary-content { padding: 16px; }
+.booking-summary-content .summary-kicker { color: #71818a; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
+.booking-summary-content h3 { margin: 5px 0 6px; color: #243b50; font: 600 17px/1.3 var(--heading-font); }
+.booking-summary-content > p { margin: 0 0 13px; color: #71818a; font-size: 10px; line-height: 1.5; }
+.booking-summary .checkout-summary { display: grid; gap: 9px; margin-top: 9px; padding-top: 13px; border-top: 1px solid #e8edf1; }
+.booking-summary .checkout-summary > div { display: flex; justify-content: space-between; gap: 12px; color: #617381; font-size: 10px; }
+.booking-summary .checkout-summary b { color: #344b5e; }
+.booking-summary .checkout-summary .checkout-total-row { padding-top: 10px; border-top: 1px solid #e8edf1; color: #18364b; font-size: 14px; }
+.booking-summary .checkout-total-row b { color: #18364b; font-size: 17px; }
+.booking-checkout-fields > .button { min-height: 48px; border-radius: 7px; color: white; background: var(--navy); font-size: 12px; }
+.booking-checkout-fields > .button:hover { background: var(--blue); }
+.trip-selected-item { display: flex; align-items: center; gap: 13px; }
+.trip-selected-item img { width: 92px; height: 70px; flex: 0 0 92px; border-radius: 7px; object-fit: cover; }
+.trip-selected-item div { display: grid; gap: 5px; }
+.trip-selected-item b { color: var(--navy); font-size: 13px; }
+.trip-selected-item span { color: #71818a; font-size: 11px; }
+.places-left-note { margin: -4px 0 0; color: #5e7282; font-size: 11px; }
+.places-sold-out { margin: 0; padding: 10px 12px; border-radius: 7px; color: #8a4d16; background: #fff4e5; font-size: 12px; }
+.trip-review-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #edf1f4; color: #71818a; font-size: 12px; }
+.trip-review-row:last-child { border-bottom: 0; }
+.trip-review-row b { color: #344b5e; text-align: right; }
+.checkout-back-button { justify-self: start; padding: 6px 0; border: 0; color: #47647c; background: transparent; font-size: 12px; font-weight: 700; }
+.checkout-back-button:hover { color: var(--blue); }
+
+@media (max-width: 720px) {
+  .booking-checkout-columns { grid-template-columns: 1fr !important; }
+  .booking-summary { position: static; grid-row: 1; }
+  .booking-summary > img { height: 145px; }
+}
+@media (max-width: 480px) {
+  .trip-checkout-header h2 { font-size: 23px; }
+  .checkout-progress li button { align-items: flex-start; flex-direction: column; font-size: 9px; }
+  .checkout-progress li::after { top: 13px; left: 29px; right: 0; }
+}

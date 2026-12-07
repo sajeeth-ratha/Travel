@@ -2,7 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import SiteHeader from '../components/SiteHeader.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import { createAccount, signIn } from '../lib/account.js'
+import { createAccount, getLoginDestination, signIn } from '../lib/account.js'
 import { currentUser, refreshUser } from '../lib/store.js'
 
 const mode = ref('login')
@@ -24,23 +24,18 @@ function setMode(value) {
 function fillDemo(email) {
   setMode('login')
   login.email = email
-  login.password = 'travel123'
+  login.password = email === 'admin@wanderlust.com' ? 'Admin123!' : 'travel123'
 }
 
-function finishLogin() {
-  const isMemberPage = nextPage && /^(package\.html\?|room\.html\?|bookings\.html$)/.test(nextPage)
-  if (isMemberPage) {
-    window.location.href = nextPage
-    return
-  }
-  window.location.href = 'panel.html'
+function finishLogin(signedInUser = currentUser.value) {
+  window.location.href = getLoginDestination(signedInUser, nextPage)
 }
 
 function submitLogin() {
   try {
-    signIn(login.email, login.password)
+    const signedInUser = signIn(login.email, login.password)
     refreshUser()
-    finishLogin()
+    finishLogin(signedInUser)
   } catch (error) {
     message.value = error.message
   }
@@ -58,7 +53,7 @@ function submitRegister() {
 
 onMounted(() => {
   if (currentUser.value && !nextPage) {
-    window.location.href = 'panel.html'
+    window.location.href = getLoginDestination(currentUser.value)
   }
 })
 </script>
@@ -154,17 +149,19 @@ onMounted(() => {
 
         <div class="demo-login">
           <div class="demo-login-header">
-            <b>Traveller demo account</b>
-            <small>Fill in the example details:</small>
+            <b>Sample sign-in accounts</b>
+            <small>Or create your own traveller account above.</small>
           </div>
           <div class="demo-actions">
-            <button type="button" class="button outline small" @click="fillDemo('alex@example.com')">Use traveller account</button>
+            <button type="button" class="button outline small" @click="fillDemo('alex@example.com')">Traveller</button>
+            <button type="button" class="button outline small" @click="fillDemo('admin@wanderlust.com')">Administrator</button>
           </div>
           <div class="demo-credentials">
             <span>Traveller: alex@example.com / travel123</span>
+            <span>Administrator: admin@wanderlust.com / Admin123!</span>
           </div>
         </div>
-        <p class="demo-note">Class project demo: account details are stored locally in this browser. Do not use a real password.</p>
+        <p class="demo-note">Class project only. Demo passwords and account data are stored in this browser, so do not use a password you use elsewhere.</p>
       </div>
     </section>
   </main>
